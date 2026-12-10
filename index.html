@@ -42,20 +42,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- stage ---------- */
 #stage{flex:1;min-height:170px;position:relative;overflow:hidden;margin:0 10px;border-radius:16px;
-  background:
-    radial-gradient(ellipse at 50% 115%, #ff9a3c30, transparent 60%),
-    linear-gradient(#0000 82%, #0006 82%),
-    repeating-linear-gradient(0deg, #0000 0 34px, #00000038 34px 37px),
-    repeating-linear-gradient(90deg, #0000 0 62px, #00000030 62px 65px),
-    linear-gradient(#2b2233, #1d1724);
-  border:1px solid #ffffff0d; box-shadow:inset 0 -30px 40px #0008}
-.torch{position:absolute;top:22%;width:14px;height:22px;border-radius:50% 50% 40% 40%;
-  background:radial-gradient(circle at 50% 70%, #fff6c0, #ffb347 45%, #ff5a1f 75%, transparent 80%);
-  filter:blur(.5px);animation:flick 1.3s infinite alternate}
-.torch::after{content:'';position:absolute;left:50%;top:100%;width:4px;height:22px;margin-left:-2px;background:#4a3423;border-radius:2px}
-.torch::before{content:'';position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(#ff9a3c33,transparent 65%)}
-.torch.l{left:16px}.torch.r{right:16px;animation-delay:-.6s}
-@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(.92,1.08)}100%{transform:scale(1.06,.94) translateY(1px)}}
+  background:linear-gradient(#000a, #0000 34%, #0000 72%, #0006), var(--arena) center 75%/cover no-repeat, #1d1724;
+  image-rendering:pixelated;border:1px solid #ffffff0d; box-shadow:inset 0 -30px 40px #0008, inset 0 0 40px #0009}
 
 #ehead{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70%;text-align:center;z-index:3}
 #eName{font-family:'Pirata One',serif;font-size:22px;line-height:1;text-shadow:0 2px 0 #000}
@@ -65,19 +53,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar .fill{transition:width .08s}
 .bar span{position:absolute;inset:0;font-size:10px;font-weight:800;display:grid;place-items:center;text-shadow:0 1px 2px #000}
 #eBar .fill{background:linear-gradient(#ff6b5e,#c0262a)}
-#eTraits{font-size:10px;color:var(--dim);margin-top:3px;min-height:12px}
+#eTraits{font-size:10px;color:#cfc3dc;margin:3px auto 0;min-height:12px;width:fit-content;padding:1px 8px;border-radius:9px;background:#0009}
+#eTraits:empty{background:none}
 #eTraits b{color:var(--gold)}
 
 #monsterWrap{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);width:min(44vw,180px,32dvh);aspect-ratio:1;z-index:2}
-#monster{width:100%;height:100%}
+#monster{position:relative;width:100%;height:100%}
 #monster .bob{width:100%;height:100%;animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
-#monster svg{width:100%;height:100%;display:block;overflow:visible}
-#monster.frozen .bob, #monster.frozen .eye{animation-play-state:paused}
-#monster.hitflash svg{filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff)}
-#monster.cursing svg{filter:drop-shadow(0 0 18px #c06cff)}
+#monster img{width:100%;height:100%;display:block;image-rendering:pixelated;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 4px 0 #0006)}
+#monster::before{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:7%;border-radius:50%;background:#0007}
+#monster.frozen .bob{animation-play-state:paused}
+#monster.hitflash img{filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff)}
+#monster.cursing img{filter:drop-shadow(0 0 18px #c06cff)}
 @keyframes bob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97) translateY(2px)}}
-.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 
 #intent{position:absolute;right:10px;bottom:14%;z-index:3;width:64px;text-align:center}
 #intent .ring{width:54px;height:54px;margin:0 auto;border-radius:50%;background:#000a;border:3px solid #ffffff30;display:grid;place-items:center;font-weight:900;font-size:24px;position:relative}
@@ -145,11 +133,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- board ---------- */
 #boardWrap{padding:4px 0 0}
 #board{position:relative;width:var(--bw);height:var(--bw);margin:0 auto;border-radius:16px;
-  background:linear-gradient(#1a1421,#150f1b);border:2px solid #ffffff12;box-shadow:inset 0 4px 20px #0009, 0 10px 30px #0006}
+  background:linear-gradient(var(--floorDim),var(--floorDim)), var(--floor) center/cover, #150f1b;image-rendering:pixelated;border:2px solid #ffffff12;box-shadow:inset 0 4px 20px #0009, 0 10px 30px #0006}
 .cell,.tile{position:absolute;left:var(--gap);top:var(--gap);
   width:calc((100% - 6*var(--gap))/5);height:calc((100% - 6*var(--gap))/5);
   transform:translate(calc(var(--x)*(100% + var(--gap))), calc(var(--y)*(100% + var(--gap))))}
-.cell{border-radius:12px;background:#ffffff07;box-shadow:inset 0 2px 6px #0007}
+.cell{border-radius:12px;background:#0000004d;box-shadow:inset 0 2px 6px #000a, 0 1px 0 #ffffff0d}
 .tile{transition:transform 95ms ease-out;z-index:1}
 .tile.pop{z-index:2}
 .face{width:100%;height:100%;border-radius:12px;display:grid;place-items:center;position:relative;
@@ -227,13 +215,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stats b{display:block;font-size:22px}
 .stats span{font-size:11px;color:var(--dim)}
 .seed{font-size:11px;color:#6f6380;margin-top:10px}
-/* world themes */
-#app[data-world="1"] #stage{background:radial-gradient(ellipse at 50% 115%, #7de3ff2e, transparent 60%),linear-gradient(#0000 82%, #0006 82%),
-  repeating-linear-gradient(0deg, #0000 0 34px, #00000038 34px 37px),repeating-linear-gradient(90deg, #0000 0 62px, #00000030 62px 65px),linear-gradient(#22304a,#141b2a)}
-#app[data-world="1"] .torch{filter:hue-rotate(185deg) saturate(1.4) blur(.5px)}
-#app[data-world="2"] #stage{background:radial-gradient(ellipse at 50% 115%, #ff4a1f55, transparent 62%),linear-gradient(#0000 82%, #0007 82%),
-  repeating-linear-gradient(0deg, #0000 0 34px, #00000045 34px 37px),repeating-linear-gradient(90deg, #0000 0 62px, #00000038 62px 65px),linear-gradient(#3d1c16,#1e0f0c)}
-#app[data-world="2"] .torch{filter:saturate(1.6) brightness(1.1) blur(.5px)}
+/* gear */
+.tile[data-t=vamp]{--h:340;--s:75%}
+.tile[data-t=aegis]{--h:210;--s:38%}
+.rar-common{--rc:#b9b2c4}.rar-rare{--rc:#5fb8ff}.rar-epic{--rc:#c07cff}
+.rar{display:block;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
+.gslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
+.gslot{border-radius:14px;padding:8px 6px;background:linear-gradient(#2e2539,#231b2c);border:2px solid var(--rc,var(--line));min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--bone)}
+.gslot.empty{border:2px dashed var(--line);background:transparent;color:var(--dim)}
+.gslot.pick{border-color:var(--torch);box-shadow:0 0 12px #ff9a3c88}
+.gslot .gi{font-size:28px;line-height:1}
+.gslot b{font-size:12px;line-height:1.2}
+.gslot small{font-size:10px;color:var(--dim)}
+.gsec{width:100%;max-width:400px;text-align:left;font-size:12px;letter-spacing:.08em;color:var(--dim);margin:12px 0 2px}
+.offer.gear{border:1px solid var(--rc)}
+.card.loot{border-color:var(--rc);box-shadow:0 0 28px color-mix(in srgb, var(--rc) 45%, transparent);animation:lootIn .45s cubic-bezier(.3,1.5,.6,1)}
+.card.loot .ic.mini{width:46px;height:46px;position:relative}
+@keyframes lootIn{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+.lootnote{font-size:12px;color:var(--dim);margin:10px 0 4px;max-width:320px}
+.rchip.gear{border-color:var(--rc)}
+#map i{position:relative}
+#map i.gift::after{content:'';position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:#c07cff;box-shadow:0 0 6px #c07cff}
+/* world themes: PixelLab arena + floor art (bg/) */
+#stage > *, #board > *{image-rendering:auto}   /* keep pixelated scaling to the backdrops only */
+#app{--arena:url(bg/arena-0.png);--floor:url(bg/board-0.png);--floorDim:#0009}
+#app[data-world="1"]{--arena:url(bg/arena-1.png);--floor:url(bg/board-1.png);--floorDim:#000b}
+#app[data-world="2"]{--arena:url(bg/arena-2.png);--floor:url(bg/board-2.png);--floorDim:#0009}
 .wtag{font-size:15px;margin-right:4px}
 #worldSel{display:flex;align-items:center;gap:8px;margin:10px 0 2px;width:100%;max-width:340px}
 .wArrow{width:38px;height:64px;border-radius:12px;background:var(--stone2);border:1px solid var(--line);font-size:14px;flex:none}
@@ -280,7 +287,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes flame{to{box-shadow:inset 0 -4px 0 #0005, 0 0 14px #ff8a3c, 0 0 2px #fff}}
 .titlebar{display:flex;gap:8px;align-items:center;justify-content:center;margin:4px 0 2px;font-size:13px;color:var(--dim)}
 .titlebar b{color:#9be7ff}
-#titleInv,#titleBag{font-size:12px;color:var(--dim);min-height:16px;margin-bottom:4px;max-width:340px}
+#titleInv,#titleBag,#titleGear{font-size:12px;color:var(--dim);min-height:16px;margin-bottom:4px;max-width:340px}
 .mini .tile{position:relative;left:auto;top:auto;width:100%;height:100%;transform:none}
 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
 .slot{aspect-ratio:1;border-radius:12px;border:none;padding:0;background:#ffffff08;position:relative}
@@ -293,6 +300,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mrow{display:flex;gap:8px;margin-top:10px}
 .mrow .btn{min-width:0;font-size:13px;padding:10px 14px}
 </style>
+<link rel="stylesheet" href="ui/ui.css">
 <script src="/playtest/shim.js" data-game="dungeonswipe"></script>
 <script src="/brand/splash.js"></script>
 </head>
@@ -307,8 +315,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 
   <div id="stage">
-    <div class="torch l"></div><div class="torch r"></div>
-    <div id="ehead">
+        <div id="ehead">
       <div id="eName">—</div>
       <div class="bar" id="eBar"><i class="ghost"></i><i class="fill"></i><i class="ward"></i><span></span></div>
       <div id="eTraits"></div>
@@ -344,26 +351,29 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="flash"></div>
 
   <div class="overlay" id="title">
+   <div id="titleBody">
     <h1>Dungeon<br>Swipe</h1>
-    <p>Prototype · The Knight · 3 worlds</p>
-    <ul>
-      <li><b>Swipe</b> (arrows / WASD / touch) to slide every tile.</li>
-      <li>Merge <b>swords</b> to hit. Chain sword merges for a <b>combo</b>.</li>
-      <li><b>Potions</b> heal. Healing past max becomes <b>overheal</b>, which soaks damage first.</li>
-      <li>Every swipe ticks the enemy countdown, so <b>efficient</b> merges beat big ones.</li>
-      <li>Swords stay on the board after they hit, so keep merging for bigger hits. 💎 <b>Items</b> (Smash, Blades, Potions) never use a turn.</li>
-    </ul>
     <div id="worldSel"><button class="wArrow" id="wPrev" title="Previous world">◀</button><div id="wCard"></div><button class="wArrow" id="wNext" title="Next world">▶</button></div>
+    <button class="btn" id="startBtn">ENTER DUNGEON</button>
     <div class="titlebar"><b id="titleGems">💎 0</b></div>
     <div id="titleBag"></div>
     <div id="titleInv"></div>
-    <button class="btn" id="startBtn">ENTER THE DUNGEON</button>
-    <button class="btn alt" id="bagBtn">👝 TILE BAG</button>
-    <button class="btn alt" id="marketBtn">🛒 MARKETPLACE</button>
+    <div id="titleGear"></div>
     <div class="seed" id="titleSeed"></div>
+   </div>
   </div>
+  <div class="overlay hidden" id="settings"></div>
+  <nav id="titleNav" aria-label="Main menu">
+    <button class="navbtn" data-tab="tiles" id="bagBtn" title="Tile bag" aria-label="Tile bag"><i class="ni"></i></button>
+    <button class="navbtn" data-tab="gear" id="gearBtn" title="Gear" aria-label="Gear"><i class="ni"></i></button>
+    <button class="navbtn fight on" data-tab="fight" id="fightTab" title="Home" aria-label="Home"><i class="ni"></i></button>
+    <button class="navbtn" data-tab="market" id="marketBtn" title="Marketplace" aria-label="Marketplace"><i class="ni"></i></button>
+    <button class="navbtn" data-tab="settings" id="settingsBtn" title="Settings" aria-label="Settings"><i class="ni"></i></button>
+  </nav>
   <div class="overlay market hidden" id="market"></div>
   <div class="overlay market hidden" id="bagEd"></div>
+  <div class="overlay market hidden" id="gearEd"></div>
+  <div class="overlay hidden" id="lootPick"></div>
   <div class="overlay hidden" id="pauseMenu"></div>
   <div class="overlay hidden" id="relicPick"></div>
   <div class="overlay hidden" id="endScreen"></div>
@@ -391,13 +401,15 @@ const ICON = {
   venom:`<svg viewBox="0 0 24 24"><path d="M12 2.5c3 5 6.5 8 6.5 12a6.5 6.5 0 0 1-13 0c0-4 3.5-7 6.5-12z" fill="currentColor"/><path d="M9 13.5l1.6 2.6L12 13.5l1.4 2.6 1.6-2.6" stroke="#0007" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>`,
   wild:`<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7.1L12 17.5l-6.2 3.7 1.6-7.1L2 9.3l7.1-.7z" fill="currentColor"/></svg>`,
   bomb:`<svg viewBox="0 0 24 24"><circle cx="11" cy="14" r="7" fill="currentColor"/><circle cx="8.5" cy="11.5" r="1.8" fill="#fff6"/><path d="M15.5 8.5l2.8-2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 2.5v1.6M21.5 4.5h-1.6M20.9 3.1l-1.1 1.1" stroke="#ffd35a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  vamp:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L9.5 14.5" stroke-width="3.4"/><path d="M6 11.5l6.5 6.5" stroke-width="2.6"/><path d="M8.6 15.4l-4.1 4.1" stroke-width="3"/><path d="M17.5 12.5c1 1.6 2.2 2.7 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.3 1.2-2.4 2.2-4z" fill="currentColor" stroke="none"/></svg>`,
+  aegis:`<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z" fill="currentColor"/><path d="M12 5.5v13M7.5 10.5h9" stroke="#0005" stroke-width="1.8" fill="none"/></svg>`,
   junk:`<svg viewBox="0 0 24 24"><path d="M12 3C7.3 3 4 6.4 4 10.6c0 2.6 1.3 4.3 3 5.2v3.7h10v-3.7c1.7-.9 3-2.6 3-5.2C20 6.4 16.7 3 12 3z" fill="currentColor"/><circle cx="9" cy="11" r="2.1" fill="#1b1520"/><circle cx="15" cy="11" r="2.1" fill="#1b1520"/><path d="M12 13.6l-1 2h2z" fill="#1b1520"/><path d="M9.5 19.5v-2M12 19.5v-2M14.5 19.5v-2" stroke="#1b1520" stroke-width="1.2"/></svg>`,
 };
 const MANA_MAX = 6, BOLT_DMG = 12;
 /* tile families: attack tiles hit; elements add an effect; wild & bomb bend the rules */
 const TYPE = {
   sword: { cat: 'attack' }, fire: { cat: 'attack', el: 'fire' }, ice: { cat: 'attack', el: 'ice' }, storm: { cat: 'attack', el: 'storm' }, venom: { cat: 'attack', el: 'venom' },
-  potion: { cat: 'potion' }, mana: { cat: 'mana' }, wild: { cat: 'wild' }, bomb: { cat: 'bomb' }, junk: { cat: 'junk' },
+  potion: { cat: 'potion' }, aegis: { cat: 'potion' }, vamp: { cat: 'attack' }, mana: { cat: 'mana' }, wild: { cat: 'wild' }, bomb: { cat: 'bomb' }, junk: { cat: 'junk' },
 };
 const isAtk = t => TYPE[t]?.cat === 'attack';
 const EL = {
@@ -431,44 +443,73 @@ const TILE_KINDS = {
   venom2:  { t: 'venom',  l: 2, name: 'Venom Fang II',  cost: 130, desc: '🐍 Spawns at tier 2. Stacks more venom.' },
   wild1:   { t: 'wild',   l: 1, name: 'Wild',           cost: 80,  desc: '🃏 Merges with any tile of the same tier and becomes that type.' },
   bomb1:   { t: 'bomb',   l: 1, name: 'Bomb',           cost: 45,  desc: '💣 Merge two to explode: clears the 8 tiles around it and hits for each one.' },
+  // drop-only tiles: never sold, found as gear
+  storm3:  { t: 'storm',  l: 3, name: 'Storm Blade III', dropOnly: true, desc: '⚡ Spawns at tier 3. Pierces armor and ward.' },
+  vamp1:   { t: 'vamp',   l: 1, name: 'Vampire Blade',   dropOnly: true, desc: '🩸 An attack tile whose hits heal you its tier in HP.' },
+  aegis1:  { t: 'aegis',  l: 1, name: 'Aegis',           dropOnly: true, desc: '🛡️ Merge two for 3 × tier overheal. A shield: it does not cure.' },
 };
 const DEFAULT_BAG = ['sword1', 'sword1', 'sword1', 'sword1', 'sword1', 'sword1', 'sword2', 'potion1', 'potion1', 'potion1'];
 
+/* ---- gear: each enemy drops one random item the first time it is beaten; kept forever ---- */
+const RARITY = { common: { name: 'Common', w: [60, 0] }, rare: { name: 'Rare', w: [32, 70] }, epic: { name: 'Epic', w: [8, 30] } };   // w: [normal enemy, boss]
+const SLOTNAME = { ring: 'Ring', armor: 'Armor', tile: 'Tile' };
+const gTile = (k, rar) => ({ slot: 'tile', tile: k, rar, name: `${TILE_KINDS[k].dropOnly ? '' : '+1 '}${TILE_KINDS[k].name}`, desc: TILE_KINDS[k].desc });
+const GEAR = {
+  emberRing:   { slot: 'ring',  ic: '🔥', rar: 'common', name: 'Ember Ring',      desc: 'Fire hits deal +2 damage.',                 fx: { elem: { fire: 2 } } },
+  frostRing:   { slot: 'ring',  ic: '❄️', rar: 'common', name: 'Frost Ring',      desc: 'Ice hits deal +2 damage.',                  fx: { elem: { ice: 2 } } },
+  stormRing:   { slot: 'ring',  ic: '⚡', rar: 'common', name: 'Storm Ring',      desc: 'Storm hits deal +2 damage.',                fx: { elem: { storm: 2 } } },
+  fangRing:    { slot: 'ring',  ic: '🐍', rar: 'common', name: 'Fang Ring',       desc: 'Venom hits stack +1 extra venom.',          fx: { venomPlus: 1 } },
+  healBand:    { slot: 'ring',  ic: '💚', rar: 'common', name: "Healer's Band",   desc: 'Potion merges heal 25% more.',              fx: { potionMult: 1.25 } },
+  sigil:       { slot: 'ring',  ic: '🔮', rar: 'rare',   name: 'Arcane Signet',   desc: 'Mana merges give +1 extra mana.',           fx: { manaPlus: 1 } },
+  slothRing:   { slot: 'ring',  ic: '🐌', rar: 'rare',   name: 'Ring of Sloth',   desc: 'Enemies attack 1 swipe later.',             fx: { cdPlus: 1 } },
+  rhythmRing:  { slot: 'ring',  ic: '🥁', rar: 'rare',   name: 'Ring of Rhythm',  desc: 'Combo multiplier cap +0.5.',                fx: { comboCap: .5 } },
+  infernoBand: { slot: 'ring',  ic: '🌋', rar: 'epic',   name: 'Inferno Band',    desc: 'Burns last 2 more swipes and deal +1 per swipe.', fx: { burnT: 2, burnDmg: 1 } },
+  glacierRing: { slot: 'ring',  ic: '🧊', rar: 'epic',   name: 'Glacier Signet',  desc: 'Each ice hit chills twice: +2 swipes instead of +1.', fx: { chillX: 2 } },
+  jerkin:      { slot: 'armor', ic: '🧥', rar: 'common', name: 'Leather Jerkin',  desc: '+5 max HP.',                                fx: { maxHp: 5 } },
+  chain:       { slot: 'armor', ic: '⛓️', rar: 'common', name: 'Chainmail',       desc: 'Enemy hits deal 1 less damage.',            fx: { armor: 1 } },
+  plate:       { slot: 'armor', ic: '🛡️', rar: 'rare',   name: 'Iron Plate',      desc: 'Enemy hits deal 2 less damage. +5 max HP.', fx: { armor: 2, maxHp: 5 } },
+  trollVest:   { slot: 'armor', ic: '🧌', rar: 'rare',   name: 'Troll-hide Vest', desc: '+15 max HP.',                               fx: { maxHp: 15 } },
+  wardRobe:    { slot: 'armor', ic: '👘', rar: 'rare',   name: 'Warded Robe',     desc: 'Start every fight with 6 overheal.',        fx: { startOh: 6 } },
+  dragonscale: { slot: 'armor', ic: '🐉', rar: 'epic',   name: 'Dragonscale',     desc: 'Enemy hits deal 3 less damage. Immune to burn.', fx: { armor: 3, burnImmune: true } },
+  t_fire2:  gTile('fire2', 'rare'),  t_ice2: gTile('ice2', 'rare'), t_storm2: gTile('storm2', 'rare'), t_sword3: gTile('sword3', 'rare'),
+  t_vamp:   gTile('vamp1', 'epic'),  t_aegis: gTile('aegis1', 'epic'), t_storm3: gTile('storm3', 'epic'),
+};
+
 const WORLDS = [
   { name:'Dungeon Depths', ic:'🏰', gems:{ room:5, boss:15 }, rooms:[
-    { enemy:{ name:'Cave Slime', weak:'fire', shape:'slime', color:'#6fd46a', hp:16, atk:0, cd:Infinity },
+    { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:16, atk:0, cd:Infinity },
       types:['attack'], tip:'Merge two <b>swords</b> to strike. This slime won\'t fight back.' },
-    { enemy:{ name:'Goblin Cutpurse', shape:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
+    { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
       tip:'It attacks on a countdown. Extra healing becomes <b>overheal</b>.' },
-    { enemy:{ name:'Plague Rat', weak:'storm', shape:'rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] },
+    { enemy:{ name:'Plague Rat', weak:'storm', sprite:'plague-rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] },
       tip:'<b>Poison</b> drains 1 HP per swipe. Merge a <b>potion</b> to cure.' },
-    { enemy:{ name:'Hex Witch', weak:'storm', shape:'witch', color:'#b37ad8', hp:52, atk:5, cd:4, abilities:['curse'] },
+    { enemy:{ name:'Hex Witch', weak:'storm', sprite:'hex-witch', color:'#b37ad8', hp:52, atk:5, cd:4, abilities:['curse'] },
       tip:'Her <b>curse</b> knocks your best sword down a tier. Spend big swords fast.' },
-    { enemy:{ name:'Iron Golem', weak:'ice', shape:'golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
+    { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
       tip:'BOSS · <b>Armored</b>: only tier-3 swords break through.' },
   ]},
   { name:'Frozen Crypt', ic:'❄️', gems:{ room:8, boss:25 }, rooms:[
-    { enemy:{ name:'Rattling Skeleton', weak:'fire', shape:'skeleton', color:'#e4e9f0', glow:'#7de3ff', hp:40, atk:5, cd:3 },
+    { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 },
       tip:'A new world: same rules, tougher foes.' },
-    { enemy:{ name:'Wailing Ghost', weak:'storm', shape:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] },
+    { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] },
       tip:'It <b>drains</b>: heals for the damage it deals. Keep overheal up.' },
-    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', shape:'goblin', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] },
+    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] },
       tip:'<b>Enrage</b>: each attack hits 1 harder. End it fast.' },
-    { enemy:{ name:'Ice Witch', weak:'fire', shape:'witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] },
+    { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] },
       tip:'Her <b>curse</b> knocks your best sword down a tier.' },
-    { enemy:{ name:'Lich King', weak:'fire', shape:'lich', color:'#e9eef5', glow:'#5ef0ff', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true },
+    { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true },
       tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
   ]},
   { name:'Ember Forge', ic:'🌋', gems:{ room:12, boss:40 }, rooms:[
-    { enemy:{ name:'Fire Imp', weak:'ice', shape:'imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
+    { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
       tip:'<b>Burn</b>: 2 damage per swipe for 3 swipes. Potions put it out.' },
-    { enemy:{ name:'Magma Slime', weak:'ice', shape:'slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
+    { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
       tip:'<b>Regenerates</b> 2 HP every swipe. Keep the pressure on.' },
-    { enemy:{ name:'Cinder Skeleton', weak:'ice', shape:'skeleton', color:'#5a4640', glow:'#ff8a3c', hp:70, atk:6, cd:3, abilities:['enrage'] },
+    { enemy:{ name:'Cinder Skeleton', weak:'ice', sprite:'cinder-skeleton', color:'#5a4640', hp:70, atk:6, cd:3, abilities:['enrage'] },
       tip:'Enraged bones: each attack hits harder.' },
-    { enemy:{ name:'Ash Witch', weak:'storm', shape:'witch', color:'#c0705a', hp:78, atk:7, cd:4, abilities:['curse','burn'] },
+    { enemy:{ name:'Ash Witch', weak:'storm', sprite:'ash-witch', color:'#c0705a', hp:78, atk:7, cd:4, abilities:['curse','burn'] },
       tip:'Curses <b>and</b> burns. Save a potion.' },
-    { enemy:{ name:'Magma Titan', weak:'ice', shape:'golem', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
+    { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
       tip:'BOSS · Armored, burning and enraged. Only tier-3 swords hurt.' },
   ]},
 ];
@@ -528,6 +569,41 @@ const canAdd = k => bag.length < BAG_SIZE && (TILE_KINDS[k].free || inBag(k) < (
 const bagSwords = () => bag.filter(k => isAtk(TILE_KINDS[k].t)).length;
 const bagValid = () => bag.length === BAG_SIZE && bagSwords() >= 2;
 const saveCos = () => store.set('dswipe_cos', JSON.stringify(cos));
+let gear = load('dswipe_gear', { owned: [], equip: { rings: [null, null], armor: null }, drops: {} });
+if (!Array.isArray(gear.owned)) gear.owned = [];
+if (!gear.equip || !Array.isArray(gear.equip.rings)) gear.equip = { rings: [null, null], armor: null };
+if (!gear.drops || typeof gear.drops !== 'object') gear.drops = {};
+const saveGear = () => store.set('dswipe_gear', JSON.stringify(gear));
+const equippedGear = () => [...gear.equip.rings, gear.equip.armor].filter(id => id && GEAR[id] && gear.owned.includes(id));
+function gearFx() {   // combined effect of the equipped gear; fixed for the whole run
+  const g = { elem: {}, venomPlus: 0, cdPlus: 0, potionMult: 1, manaPlus: 0, comboCap: 0, burnT: 0, burnDmg: 0, chillX: 1, armor: 0, maxHp: 0, startOh: 0, burnImmune: false };
+  for (const id of equippedGear()) for (const [k, v] of Object.entries(GEAR[id].fx)) {
+    if (k === 'elem') for (const [el, n] of Object.entries(v)) g.elem[el] = (g.elem[el] || 0) + n;
+    else if (k === 'potionMult') g.potionMult *= v;
+    else if (k === 'chillX') g.chillX = Math.max(g.chillX, v);
+    else if (typeof v === 'boolean') g[k] = g[k] || v;
+    else g[k] += v;
+  }
+  return g;
+}
+function rollGear(boss) {   // a random item not owned yet, weighted by rarity (bosses roll better)
+  const left = Object.keys(GEAR).filter(id => !gear.owned.includes(id));
+  if (!left.length) return null;
+  const has = r => left.some(id => GEAR[id].rar === r);
+  let rars = Object.keys(RARITY).filter(r => RARITY[r].w[boss ? 1 : 0] > 0 && has(r));
+  if (!rars.length) rars = Object.keys(RARITY).filter(has);
+  let roll = Math.random() * rars.reduce((n, r) => n + (RARITY[r].w[boss ? 1 : 0] || 1), 0), rar = rars[0];
+  for (const r of rars) { roll -= RARITY[r].w[boss ? 1 : 0] || 1; if (roll < 0) { rar = r; break; } }
+  const pool = left.filter(id => GEAR[id].rar === rar);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function grantGear(id) {   // returns true if it went straight into a free slot
+  const G = GEAR[id]; gear.owned.push(id); let worn = false;
+  if (G.slot === 'tile') { tilesOwned[G.tile] = (tilesOwned[G.tile] || 0) + 1; saveTiles(); }
+  else if (G.slot === 'ring') { const i = gear.equip.rings.indexOf(null); if (i >= 0) { gear.equip.rings[i] = id; worn = true; } }
+  else if (!gear.equip.armor) { gear.equip.armor = id; worn = true; }
+  saveGear(); return worn;
+}
 const saveInv = () => store.set(INV_KEY, JSON.stringify(inv));
 const saveBoost = () => store.set(BOOST_KEY, JSON.stringify(boost));
 const saveMeta = () => store.set(META_KEY, JSON.stringify(meta));
@@ -609,7 +685,7 @@ function spawnTile() {
 
 /* ================= combat numbers ================= */
 const swordDmg = l => Math.round((3 * 2 ** (l - 2) + (has('whetstone') ? 2 : 0)) * (1 + 0.1 * upg.sharp));
-const comboMult = c => { const step = (0.2 + 0.05 * upg.tempo) * (has('drum') ? 2 : 1); return Math.min(has('drum') ? 4 : 2.5, 1 + step * (c - 1)); };
+const comboMult = c => { const step = (0.2 + 0.05 * upg.tempo) * (has('drum') ? 2 : 1); return Math.min((has('drum') ? 4 : 2.5) + (RUN?.gear?.comboCap || 0), 1 + step * (c - 1)); };
 
 /* ================= DOM: board ================= */
 const boardEl = $('#board'), els = new Map(), cellEls = [];
@@ -658,26 +734,11 @@ function crumble(el) {
 const cellRect = i => cellEls[i].getBoundingClientRect();
 
 /* ================= DOM: monster ================= */
-function shade(hex, p) { const n = parseInt(hex.slice(1), 16); const f = c => Math.round(c * (1 - p)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
-function monsterSVG(shape, c, glow = '#7de3ff') {
-  const d = shade(c, .35), dd = shade(c, .6);
-  const shadow = `<ellipse cx="100" cy="186" rx="72" ry="10" fill="#0007"/>`;
-  const S = {
-    slime: `${shadow}<path d="M26 178C20 120 48 52 100 48c52 4 80 72 74 130-36 12-112 12-148 0z" fill="${c}"/><path d="M26 178c36 12 112 12 148 0-4 6-10 8-16 9-40 6-90 6-118 0-6-1-12-4-14-9z" fill="${d}"/><path d="M56 88c8-18 22-26 38-28" stroke="#fff7" stroke-width="9" fill="none" stroke-linecap="round"/><g class="eye"><ellipse cx="78" cy="118" rx="12" ry="16" fill="#1a1020"/><ellipse cx="122" cy="118" rx="12" ry="16" fill="#1a1020"/><circle cx="82" cy="111" r="4.5" fill="#fff"/><circle cx="126" cy="111" r="4.5" fill="#fff"/></g><path d="M86 146q14 10 28 0" stroke="#1a1020" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-    goblin: `${shadow}<path d="M58 182c0-30 18-44 42-44s42 14 42 44z" fill="#5a3b26"/><path d="M48 92L4 60l40 52zM152 92l44-32-40 52z" fill="${c}"/><path d="M44 96L16 72l30 32zM156 96l28-24-30 32z" fill="${d}"/><ellipse cx="100" cy="104" rx="56" ry="58" fill="${c}"/><path d="M62 82l28 10M138 82l-28 10" stroke="${dd}" stroke-width="7" stroke-linecap="round"/><g class="eye"><ellipse cx="78" cy="102" rx="13" ry="10" fill="#ffe14d"/><ellipse cx="122" cy="102" rx="13" ry="10" fill="#ffe14d"/><rect x="75" y="94" width="5" height="16" rx="2" fill="#111"/><rect x="119" y="94" width="5" height="16" rx="2" fill="#111"/></g><path d="M100 106l-9 20h13z" fill="${d}"/><path d="M64 134q36 30 72 0-36 14-72 0z" fill="#3a1010"/><path d="M74 138l5 8 4-6zM118 140l4 7 5-9z" fill="#fff"/>`,
-    rat: `${shadow}<circle cx="52" cy="62" r="28" fill="${c}"/><circle cx="148" cy="62" r="28" fill="${c}"/><circle cx="52" cy="62" r="16" fill="#e8a0a8"/><circle cx="148" cy="62" r="16" fill="#e8a0a8"/><path d="M100 178c-40 0-62-40-58-84 4-30 26-44 58-44s54 14 58 44c4 44-18 84-58 84z" fill="${c}"/><path d="M100 178c-22 0-34-22-32-44 10 8 54 8 64 0 2 22-10 44-32 44z" fill="${d}"/><g class="eye"><circle cx="78" cy="104" r="10" fill="#ff3b3b"/><circle cx="122" cy="104" r="10" fill="#ff3b3b"/><circle cx="80" cy="101" r="3" fill="#fff"/><circle cx="124" cy="101" r="3" fill="#fff"/></g><ellipse cx="100" cy="140" rx="10" ry="7" fill="#e8a0a8"/><path d="M94 150h12v14H94z" fill="#fff6dc"/><path d="M100 150v14" stroke="#c9b98f" stroke-width="1.5"/><path d="M84 138L40 128M84 144l-44 4M116 138l44-10M116 144l44 4" stroke="#0007" stroke-width="2"/><path d="M60 158q-4 10 2 16M146 152q4 10-2 14" stroke="#8fd14f" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-    witch: `${shadow}<path d="M52 186c4-40 20-58 48-58s44 18 48 58z" fill="#3a2350"/><ellipse cx="100" cy="112" rx="46" ry="52" fill="${c}"/><path d="M58 96c-6 30 0 60 8 76M142 96c6 30 0 60-8 76" stroke="#2a1838" stroke-width="12" fill="none" stroke-linecap="round"/><g class="eye"><ellipse cx="82" cy="110" rx="9" ry="7" fill="#7dff8a"/><ellipse cx="118" cy="110" rx="9" ry="7" fill="#7dff8a"/><circle cx="82" cy="110" r="3" fill="#0a2a0e"/><circle cx="118" cy="110" r="3" fill="#0a2a0e"/></g><path d="M100 112c4 10 14 22 6 30-4 2-8 0-10-2z" fill="${d}"/><path d="M80 150q14 8 30-2" stroke="#2a1838" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="114" cy="128" r="3" fill="${dd}"/><ellipse cx="100" cy="76" rx="76" ry="12" fill="#22142e"/><path d="M52 76L112 4l-4 30 24 42z" fill="#2c1a3c"/><path d="M62 70h76v8H62z" fill="#c9a24a"/>`,
-    golem: `${shadow}<rect x="14" y="96" width="38" height="74" rx="12" fill="${d}"/><rect x="148" y="96" width="38" height="74" rx="12" fill="${d}"/><rect x="42" y="78" width="116" height="106" rx="18" fill="${c}"/><rect x="62" y="22" width="76" height="66" rx="14" fill="${c}"/><rect x="62" y="74" width="76" height="12" fill="${d}"/><rect x="72" y="46" width="56" height="12" rx="6" fill="#1a1020"/><g class="eye"><rect x="78" y="49" width="16" height="6" rx="3" fill="#ffae3c"/><rect x="106" y="49" width="16" height="6" rx="3" fill="#ffae3c"/></g><path d="M70 110l18 14-6 18M136 100l-14 22 10 12M96 150l8 18" stroke="${dd}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="100" cy="128" r="12" fill="#ffae3c" opacity=".85"/><circle cx="100" cy="128" r="20" fill="#ffae3c" opacity=".2"/><path d="M48 92h104" stroke="#fff3" stroke-width="4"/>`,
-    skeleton: `${shadow}<rect x="92" y="122" width="16" height="62" rx="6" fill="${c}"/><path d="M60 134q40-12 80 0M58 150q42-12 84 0M62 166q38-10 76 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M60 134l-26 30M140 134l26 30" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M100 28c-34 0-56 22-56 52 0 18 9 30 20 36v16h72v-16c11-6 20-18 20-36 0-30-22-52-56-52z" fill="${c}"/><path d="M58 70c6-20 20-30 36-32" stroke="#fff6" stroke-width="6" fill="none" stroke-linecap="round"/><g class="eye"><ellipse cx="80" cy="82" rx="13" ry="15" fill="#140c18"/><ellipse cx="120" cy="82" rx="13" ry="15" fill="#140c18"/><circle cx="80" cy="84" r="4.5" fill="${glow}"/><circle cx="120" cy="84" r="4.5" fill="${glow}"/></g><path d="M100 96l-6 12h12z" fill="#140c18"/><path d="M74 118v12M86 120v12M100 120v12M114 120v12M126 118v12" stroke="#140c18" stroke-width="3"/>`,
-    ghost: `<ellipse cx="100" cy="188" rx="56" ry="8" fill="#0005"/><path d="M44 120q-22 6-28 24M156 120q22 6 28 24" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round" opacity=".85"/><path d="M44 176V96c0-36 26-60 56-60s56 24 56 60v80l-14-12-14 14-14-14-14 14-14-14-14 14-14-14z" fill="${c}" opacity=".93"/><path d="M60 86c4-22 18-34 34-36" stroke="#fff9" stroke-width="7" fill="none" stroke-linecap="round"/><g class="eye"><ellipse cx="82" cy="98" rx="10" ry="14" fill="#140c18"/><ellipse cx="118" cy="98" rx="10" ry="14" fill="#140c18"/></g><ellipse cx="100" cy="134" rx="12" ry="17" fill="#140c18"/>`,
-    imp: `${shadow}<path d="M62 112L8 70l14 52 20-10 6 24zM138 112l54-42-14 52-20-10-6 24z" fill="${dd}"/><path d="M132 168q30 10 40-16l-4 16 14-4" stroke="${d}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="152" rx="34" ry="32" fill="${d}"/><circle cx="100" cy="100" r="46" fill="${c}"/><path d="M68 70L56 28l28 32zM132 70l12-42-28 32z" fill="#2a1410"/><path d="M70 84l22 6M130 84l-22 6" stroke="#2a1410" stroke-width="5" stroke-linecap="round"/><g class="eye"><ellipse cx="82" cy="98" rx="10" ry="9" fill="#ffe14d"/><ellipse cx="118" cy="98" rx="10" ry="9" fill="#ffe14d"/><circle cx="84" cy="98" r="4" fill="#111"/><circle cx="120" cy="98" r="4" fill="#111"/></g><path d="M78 120q22 18 44 0" stroke="#2a1410" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M86 124l4 7 4-5zM108 125l4 6 4-7z" fill="#fff"/>`,
-    lich: `${shadow}<path d="M168 60v128" stroke="#5a4030" stroke-width="7"/><circle cx="168" cy="54" r="22" fill="${glow}" opacity=".25"/><circle cx="168" cy="54" r="12" fill="${glow}"/><path d="M40 188c6-60 26-92 60-92s54 32 60 92z" fill="#2a1c4a"/><path d="M100 104v84" stroke="${glow}" stroke-width="3" opacity=".6"/><path d="M48 124c0-60 22-94 52-94s52 34 52 94c-14-14-30-20-52-20s-38 6-52 20z" fill="#3a2766"/><path d="M100 54c-24 0-40 16-40 38 0 13 7 22 15 26v12h50v-12c8-4 15-13 15-26 0-22-16-38-40-38z" fill="${c}"/><g class="eye"><ellipse cx="86" cy="92" rx="9" ry="10" fill="#140c18"/><ellipse cx="114" cy="92" rx="9" ry="10" fill="#140c18"/><circle cx="86" cy="93" r="4" fill="${glow}"/><circle cx="114" cy="93" r="4" fill="${glow}"/></g><path d="M84 122v8M94 123v8M106 123v8M116 122v8" stroke="#140c18" stroke-width="2.5"/><path d="M70 54l8-26 12 16 10-22 10 22 12-16 8 26z" fill="#e8c14a"/><circle cx="100" cy="38" r="4" fill="${glow}"/>`,
-  };
-  return `<svg viewBox="0 0 200 200">${S[shape]}</svg>`;
-}
+const spriteURL = name => `enemies/${name}.png`;
+WORLDS.forEach(w => w.rooms.forEach(r => { new Image().src = spriteURL(r.enemy.sprite); }));   // preload so enemies never pop in
 const monsterEl = $('#monster');
 function mountMonster() {
-  monsterEl.querySelector('.bob').innerHTML = monsterSVG(F.enemy.shape, F.enemy.color, F.enemy.glow);
+  monsterEl.querySelector('.bob').innerHTML = `<img src="${spriteURL(F.enemy.sprite)}" alt="${F.enemy.name}" draggable="false">`;
   monsterEl.style.opacity = 1;
   monsterEl.animate([{ transform: 'translateY(-140%) scale(.7)', opacity: 0 }, { transform: 'translateY(4%) scale(1.05,.92)', opacity: 1, offset: .75 }, { transform: 'none' }], { duration: 520, easing: 'ease-in' });
 }
@@ -731,23 +792,24 @@ function hud() {
   boardEl.classList.toggle('smashing', smashMode);
   const nx = $('#next .tile'); styleTile(nx, F.next); nx.querySelector('.face').innerHTML = faceHTML(F.next);
   renderRelics();
-  $('#map').innerHTML = `<span class="wtag" title="World ${RUN.world + 1}: ${WORLDS[RUN.world].name}">${WORLDS[RUN.world].ic}</span>` + ROOMS.map((r, i) => `<i class="${i < RUN.room ? 'done' : i === RUN.room ? 'cur' : ''}">${r.enemy.boss ? '☠' : i + 1}</i>`).join('<b></b>');
+  $('#map').innerHTML = `<span class="wtag" title="World ${RUN.world + 1}: ${WORLDS[RUN.world].name}">${WORLDS[RUN.world].ic}</span>` + ROOMS.map((r, i) => `<i class="${i < RUN.room ? 'done' : i === RUN.room ? 'cur' : ''}${gear.drops[`${RUN.world}-${i}`] ? '' : ' gift'}"${gear.drops[`${RUN.world}-${i}`] ? '' : ' title="Gear drop on first defeat"'}>${r.enemy.boss ? '☠' : i + 1}</i>`).join('<b></b>');
 }
 /* relic chips: tap to read, pulse when they trigger */
 let relicTipTimer = 0;
 function renderRelics() {
-  const bar = $('#relicBar'), have = RUN.relics.join(',');
+  const bar = $('#relicBar'), have = RUN.relics.join(',') + '|' + RUN.gearIds.join(',');
   if (bar.dataset.have === have) return;          // only rebuild when the set changes
   bar.dataset.have = have;
-  bar.innerHTML = RUN.relics.map(k => `<button class="rchip" data-relic="${k}" title="${RELICS[k].name}: ${RELICS[k].desc}" aria-label="${RELICS[k].name}">${RELICS[k].ic}</button>`).join('');
+  bar.innerHTML = RUN.gearIds.map(k => `<button class="rchip gear rar-${GEAR[k].rar}" data-gear="${k}" title="${GEAR[k].name}: ${GEAR[k].desc}" aria-label="${GEAR[k].name}">${GEAR[k].ic}</button>`).join('')
+    + RUN.relics.map(k => `<button class="rchip" data-relic="${k}" title="${RELICS[k].name}: ${RELICS[k].desc}" aria-label="${RELICS[k].name}">${RELICS[k].ic}</button>`).join('');
   bar.querySelectorAll('.rchip').forEach(b => b.onclick = e => { e.stopPropagation(); showRelicTip(b); });
   $('#relicTip').hidden = true;
 }
 function showRelicTip(btn) {
-  const tip = $('#relicTip'), k = btn.dataset.relic, same = !tip.hidden && tip.dataset.k === k;
+  const tip = $('#relicTip'), k = btn.dataset.relic || btn.dataset.gear, D = btn.dataset.relic ? RELICS[k] : GEAR[k], same = !tip.hidden && tip.dataset.k === k;
   document.querySelectorAll('.rchip.on').forEach(c => c.classList.remove('on'));
   if (same) { tip.hidden = true; return; }
-  tip.dataset.k = k; tip.innerHTML = `<b>${RELICS[k].ic} ${RELICS[k].name}</b>${RELICS[k].desc}`;
+  tip.dataset.k = k; tip.innerHTML = `<b>${D.ic} ${D.name}</b>${D.desc}`;
   const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
   tip.style.top = Math.min(br.top - sr.top, sr.height - 80) + 'px'; tip.hidden = false; btn.classList.add('on');
   clearTimeout(relicTipTimer); relicTipTimer = setTimeout(() => { tip.hidden = true; btn.classList.remove('on'); }, 3000);
@@ -844,14 +906,51 @@ function noise(dur, vol, freq = 1500, delay = 0) {
   const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
   s.connect(f).connect(g).connect(a.destination); s.start(t0);
 }
+let NB = null;
+function noiseBuffer(a) {   // 2 s of white noise, shared by sound effects and music
+  if (!NB) { NB = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const ch = NB.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  return NB;
+}
+// filtered noise burst: o = { type, freq, freqTo, q, attack, delay }
+function nz(dur, vol, o = {}) {
+  const a = ac(); if (!a || muted) return; const t0 = a.currentTime + (o.delay || 0);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = noiseBuffer(a); f.type = o.type || 'lowpass'; f.Q.value = o.q ?? .7;
+  f.frequency.setValueAtTime(o.freq || 1500, t0); if (o.freqTo) f.frequency.exponentialRampToValueAtTime(o.freqTo, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(o.attack || .005, dur / 2)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t0, Math.random(), dur + .05);
+}
 const sfx = {
   swipe() { noise(.05, .06, 2500); },
-  merge(l) { tone(260 + l * 70, .09, 'triangle', .1); },
+  // a merge sounds like its tile; higher tiers ring higher
+  tile(t, l) {
+    const p = 1 + (l - 1) * .09;
+    switch (t) {
+      case 'sword':  tone(900 * p, .12, 'triangle', .07, 1800 * p); nz(.12, .14, { type: 'highpass', freq: 4000, freqTo: 9000 }); tone(2400 * p, .25, 'sine', .03, null, .03); break;   // blade shing
+      case 'fire':   nz(.32, .22, { type: 'bandpass', freq: 500, freqTo: 2400, q: 1.2, attack: .06 }); tone(110 * p, .25, 'sine', .12, 220 * p);
+                     for (let i = 0; i < 4; i++) nz(.02, .12, { type: 'highpass', freq: 3000, delay: .05 + i * .06 + Math.random() * .03 }); break;          // whoosh + crackle
+      case 'ice':    [1568, 2093, 2637].forEach((f, i) => tone(f * p, .35, 'sine', .05, null, i * .04)); nz(.06, .14, { type: 'highpass', freq: 7000 }); break;   // crystal chime
+      case 'storm':  tone(1800 * p, .16, 'sawtooth', .06, 180); nz(.18, .2, { type: 'highpass', freq: 2500, freqTo: 600 }); tone(60, .3, 'square', .05, 40, .05); break;   // zap
+      case 'venom':  [0, .07, .14].forEach((d, i) => tone((240 + i * 90) * p, .08, 'sine', .09, (480 + i * 120) * p, d)); nz(.1, .06, { type: 'lowpass', freq: 600, delay: .02 }); break;   // bubbles
+      case 'potion': tone(330 * p, .1, 'sine', .1, 620 * p); tone(400 * p, .12, 'sine', .08, 760 * p, .09); tone(1200 * p, .2, 'sine', .03, null, .16); break;   // glug + sparkle
+      case 'mana':   [784, 988, 1175, 1568].forEach((f, i) => tone(f * p, .18, 'triangle', .045, null, i * .035)); break;   // arcane arpeggio
+      case 'wild':   [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f * p, .2, i % 2 ? 'triangle' : 'sine', .05, null, i * .03)); nz(.25, .05, { type: 'highpass', freq: 8000, attack: .1 }); break;
+      case 'bomb':   nz(.35, .1, { type: 'highpass', freq: 5000, freqTo: 3000 }); tone(140, .12, 'square', .05, 90); break;   // fuse hiss
+      case 'vamp':   tone(700 * p, .12, 'triangle', .07, 1400 * p); nz(.12, .12, { type: 'highpass', freq: 4000, freqTo: 9000 }); tone(110, .22, 'sine', .14, 70, .05); break;   // blade + heartbeat
+      case 'aegis':  tone(520 * p, .45, 'triangle', .06); tone(780 * p, .4, 'sine', .04, null, .02); nz(.06, .15, { type: 'bandpass', freq: 3000, q: 3 }); break;   // shield ring
+      default:       tone(180 * p, .1, 'square', .08, 90); nz(.08, .18, { type: 'lowpass', freq: 500 });   // junk clunk
+    }
+  },
   whoosh() { noise(.14, .12, 3500); },
-  hit(d, c) { tone(150, .22, 'sine', .55, 45); noise(.16, .5, 900 + c * 250); tone(420 + c * 90, .07, 'square', .07); if (d >= 12) tone(70, .35, 'sawtooth', .18, 35); },
+  hit(d, c, el) {
+    tone(150, .22, 'sine', .55, 45); noise(.16, .5, 900 + c * 250); tone(420 + c * 90, .07, 'square', .07); if (d >= 12) tone(70, .35, 'sawtooth', .18, 35);
+    if (el === 'fire') { nz(.45, .3, { type: 'bandpass', freq: 300, freqTo: 1800, q: .8, attack: .03 }); tone(90, .3, 'sawtooth', .08, 50); }   // flame burst
+    else if (el === 'ice') { [2637, 3136, 3951, 2349].forEach((f, i) => tone(f, .25, 'sine', .05, f * .9, i * .03)); nz(.12, .25, { type: 'highpass', freq: 5000 }); }   // shatter
+    else if (el === 'storm') { nz(.05, .4, { type: 'highpass', freq: 3000 }); nz(.6, .3, { type: 'lowpass', freq: 220, delay: .04, attack: .05 }); }   // thunder crack + roll
+    else if (el === 'venom') { nz(.15, .3, { type: 'lowpass', freq: 900, freqTo: 250 }); tone(320, .12, 'sine', .08, 160, .04); }   // splat
+  },
   clang() { tone(1700, .18, 'square', .06); tone(2500, .14, 'triangle', .06); noise(.05, .2, 6000); },
   heal() { [523, 659, 784].forEach((f, i) => tone(f, .14, 'sine', .09, null, i * .05)); },
-  mana() { tone(880, .12, 'sine', .07, 1320); },
   coin() { tone(1320, .08, 'square', .05); tone(1760, .12, 'square', .05, null, .06); },
   roar() { tone(110, .38, 'sawtooth', .16, 55); noise(.3, .15, 500); },
   hurt() { noise(.22, .45, 700); tone(200, .2, 'square', .08, 90); },
@@ -862,6 +961,183 @@ const sfx = {
   win() { [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .08)); },
   lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, .3, 'triangle', .1, null, i * .14)); },
 };
+
+/* ================= music: one synthesized loop per world ================= */
+// Tracks are 8 bars of 16 steps. Lead melodies are written in eighth notes ('-' holds, '.' rests);
+// the A and B melodies alternate every loop. Each world has its own reverb space.
+const midi = n => typeof n === 'number' ? n : 12 * (+n.slice(-1) + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[n[0]] + (n[1] === '#' ? 1 : n[1] === 'b' ? -1 : 0);
+const notes = s => s.split(' ').map(midi);
+const melody = src => {
+  const out = [];
+  src.split('|').forEach((bar, b) => bar.trim().split(/\s+/).forEach((t, i) => {
+    if (t === '-') { if (out.length) out[out.length - 1].len += 2; }
+    else if (t !== '.') out.push({ step: b * 16 + i * 2, m: midi(t), len: 2 });
+  }));
+  return out;
+};
+const MUSIC = [
+  { // Dungeon Depths: slow D minor dread. Drone, choir pad, a tolling bell, heartbeat drum, drips and chains in a cave
+    bpm: 60, verb: { time: 3.8, decay: 2.2, tone: 2000, wet: .6 },
+    roots: notes('D2 D2 Eb2 D2 Bb1 G1 A1 A1'),
+    chords: ['D3 F3 A3', 'D3 F3 A3', 'Eb3 G3 Bb3', 'D3 F3 A3', 'Bb2 D3 F3', 'G2 Bb2 D3', 'A2 C#3 E3', 'A2 C#3 E3'].map(notes),
+    A: melody('D4 - - - - - F4 E4|D4 - - - - - . .|Eb4 - - - D4 - C4 -|D4 - - - - - . .|F4 - - - E4 - D4 -|Bb3 - - - D4 - - -|C#4 - - - E4 - A3 -|A3 - - - - - . .'),
+    B: melody('A4 - - - - - - -|. . . . G4 - F4 -|G4 - - - - - - -|. . . . F4 - Eb4 -|D4 - - - - - - -|. . . . Bb3 - D4 -|E4 - - - - - - -|C#4 - - - - - . .'),
+    leadA: { wave: 'triangle', cut: 1300, vol: .09, attack: .04 },
+    leadB: { wave: 'square', cut: 650, vol: .04, pad: 1, attack: .25, release: .5 },
+    drips: [[0, 10, 'A6'], [1, 6, 'E6'], [2, 13, 'C7'], [3, 4, 'F6'], [4, 11, 'D7'], [5, 7, 'A6'], [6, 14, 'G6'], [7, 9, 'E6']].map(([b, s, n]) => ({ step: b * 16 + s, m: midi(n) })),
+    step(P, t, s, bar, loop, sd) {
+      const bl = sd * 16, r = this.roots[bar];
+      if (s === 0) {
+        P.note(t, r, bl + .6, { wave: 'sawtooth', cut: 170, vol: .13, pad: 1, attack: .8, release: .8, detune: 7 });
+        P.note(t, r + 7, bl + .6, { wave: 'sawtooth', cut: 210, vol: .05, pad: 1, attack: 1, release: .8, detune: 5 });
+        for (const m of this.chords[bar]) P.note(t, m, bl + .8, { wave: 'sawtooth', cut: 520, vol: .02, pad: 1, attack: 1.6, release: 1, detune: 9 });
+        P.kick(t, 85, 36, .42, .5);                                     // heartbeat: lub…
+        if (bar % 4 === 0) { P.note(t, r + 12, 5, { wave: 'bell', vol: .12 }); P.note(t, r + 24, 4, { wave: 'bell', vol: .05 }); }
+      }
+      if (s === 3) P.kick(t, 75, 34, .22, .4);                          // …dub
+      if (s === 8 && (bar === 3 || bar === 7)) P.noise(t, { type: 'lowpass', freq: 160, vol: .28, dur: 1.8, attack: .08 });   // distant rumble
+      if ((bar === 1 && s === 14) || (bar === 5 && s === 12)) for (let i = 0; i < 4; i++) P.noise(t + i * .05, { type: 'bandpass', freq: 5200 + i * 350, q: 5, vol: .05, dur: .05 });   // chains
+      for (const d of this.drips) if (d.step === bar * 16 + s) P.note(t, d.m, .12, { wave: 'sine', vol: .045, glideTo: d.m - 12, attack: .003 });
+    },
+  },
+  { // Frozen Crypt: high open chords that shimmer, howling wind, glassy music-box notes and ice cracks. No drums.
+    bpm: 72, verb: { time: 5, decay: 1.5, tone: 9000, wet: .65 },
+    chords: ['E4 B4 D5 F#5', 'C4 G4 B4 E5', 'A3 E4 B4 C5', 'B3 E4 F#4 B4'].map(notes),     // Em9 · Cmaj7 · Am9 · Bsus4, two bars each
+    subs: notes('E2 C2 A1 B1'),
+    A: melody('B5 - - - - - G5 -|F#5 - - - - - . .|E5 - - - G5 - B5 -|E6 - - - - - . .|C6 - - - B5 - A5 -|E5 - - - - - . .|F#5 - - - E5 - - -|D#5 - - - B4 - . .'),
+    B: [],
+    leadA: { wave: 'glass', vol: .07, echo: [[3, .35], [6, .15]] },
+    cracks: [[1, 9], [3, 13], [5, 3], [6, 5]],
+    step(P, t, s, bar, loop, sd) {
+      const bl = sd * 16, pair = bar >> 1, ch = this.chords[pair];
+      if (s === 0 && bar % 2 === 0) {
+        for (const m of ch) P.note(t, m, bl * 2 + 1, { wave: 'sine', vol: .03, pad: 1, attack: 1.5, release: 1.5, detune: 6 });
+        for (const m of ch) P.note(t, m + 12, bl * 2 + 1, { wave: 'triangle', vol: .007, pad: 1, attack: 2.5, release: 1.5, detune: 11 });
+        P.note(t, this.subs[pair], bl * 2 + .5, { wave: 'sine', vol: .09, pad: 1, attack: 1.2, release: 1.2 });
+        P.noise(t, { type: 'bandpass', q: 3, vol: .07, dur: bl * 2 + 1, swell: 1, freqs: [320, 900, 1500, 800, 420] });   // wind
+      }
+      if (bar === 7 && s === 0) P.note(t, midi('D#5'), 3, { wave: 'glass', vol: .03 });   // sus4 resolves
+      const ap = [0, 3, 6, 10, 12].indexOf(s);
+      if (ap >= 0) {
+        const m = ch[(bar * 5 + ap) % ch.length] + 12;
+        P.note(t, m, 1.6, { wave: 'glass', vol: loop % 2 ? .03 : .018 });
+        P.note(t + sd * 3, m, 1.6, { wave: 'glass', vol: .008 });
+      }
+      if (this.cracks.some(([b, st]) => b === bar && st === s) && (loop % 2 || bar > 4)) {
+        P.noise(t, { type: 'highpass', freq: 6000, vol: .1, dur: .03 });
+        P.note(t, 107 + (bar % 3), .6, { wave: 'sine', vol: .015 });
+      }
+    },
+  },
+  { // Ember Forge: fast phrygian chug, anvil hits and a hard square lead
+    bpm: 138, verb: { time: 1.2, decay: 3, tone: 4000, wet: .15 },
+    chords: ['E3 B3 E4', 'E3 B3 E4', 'F3 C4 F4', 'E3 B3 E4', 'E3 B3 E4', 'E3 B3 E4', 'G3 D4 G4', 'F3 C4 F4'].map(notes),
+    roots: notes('E2 E2 F2 E2 E2 E2 G2 F2'),
+    A: melody('E5 - - F5 E5 - D5 -|B4 - - - . . E5 F5|G5 - F5 - E5 - C5 -|B4 - - - - - . .|E5 - G5 - B5 - A5 G5|F5 - E5 - D5 - B4 -|D5 - G5 - B5 - D6 -|C6 - B5 - A5 - F5 -'),
+    B: melody('E4 E4 F4 E4 G4 - F4 E4|E4 E4 F4 E4 B4 - A4 G4|F4 F4 G4 F4 A4 - G4 F4|E4 E4 F4 E4 G4 - F4 E4|E4 E4 F4 E4 G4 - F4 E4|E4 E4 F4 E4 B4 - A4 G4|G4 G4 A4 G4 B4 - A4 G4|F4 F4 G4 F4 A4 - C5 B4'),
+    leadA: { wave: 'square', cut: 3000, vol: .06 },
+    leadB: { wave: 'square', cut: 1800, vol: .05 },
+    step(P, t, s, bar, loop, sd) {
+      const r = this.roots[bar];
+      if (s === 0) for (const m of this.chords[bar]) P.note(t, m, sd * 16, { wave: 'sawtooth', cut: 500, vol: .03, pad: 1, attack: sd * 3, release: .1 });
+      if ('x.xxx.xxx.xxx.xx'[s] === 'x') P.note(t, r + (s >= 14 ? 12 : 0), sd * .9, { wave: 'sawtooth', cut: 520, vol: .15 });
+      if (s % 4 === 0) P.kick(t, 130, 42, .5, .18);
+      const snare = bar === 7 ? '....x.x.x.xxxxxx' : '....x.......x...';
+      if (snare[s] === 'x') P.noise(t, { type: 'bandpass', freq: 1400, vol: .22, dur: .14 });
+      if (s % 2 === 0) P.noise(t, { type: 'highpass', freq: 7000, vol: .06, dur: .04 });
+      if (s === 6 && bar % 2) { P.note(t, 98, .25, { wave: 'square', cut: 4000, vol: .03 }); P.note(t, 105, .18, { wave: 'triangle', vol: .04 }); }   // anvil
+    },
+  },
+];
+(() => {   // music player: plays the current run's world track only (home screen and menus are silent), honors mute, silent while the tab is hidden
+  const VOL = .34, AHEAD = .2;
+  let bus = null, chains = [], out = null, cur = -1, step = 0, loop = 0, next = 0, fadingTo = null;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  const PARTIALS = { bell: [[1, 1], [2.76, .25], [5.4, .08]], glass: [[1, 1], [3, .3], [4.2, .12]] };
+  function impulse(a, secs, decay) {
+    const len = Math.round(a.sampleRate * secs), b = a.createBuffer(2, len, a.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** decay; }
+    return b;
+  }
+  function setup(a) {
+    bus = a.createGain(); bus.gain.value = 0; bus.connect(a.destination);
+    chains = MUSIC.map(T => {
+      const inp = a.createGain(), cv = a.createConvolver(), lp = a.createBiquadFilter(), wet = a.createGain();
+      cv.buffer = impulse(a, T.verb.time, T.verb.decay); lp.type = 'lowpass'; lp.frequency.value = T.verb.tone; wet.gain.value = T.verb.wet;
+      inp.connect(bus); inp.connect(cv).connect(lp).connect(wet).connect(bus);
+      return inp;
+    });
+  }
+  const P = {
+    // o: wave, cut, q, vol, attack, release, pad (linear swell instead of a pluck), detune (cents, doubles the oscillator), glideTo
+    note(t, m, dur, o = {}) {
+      const a = AC, g = a.createGain(), vol = o.vol ?? .1, att = o.attack ?? .01;
+      let dst = g; if (o.cut) { const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.cut; f.Q.value = o.q ?? .7; g.connect(f); dst = f; }
+      dst.connect(out);
+      const parts = PARTIALS[o.wave] || [[1, 1]], wave = PARTIALS[o.wave] ? 'sine' : (o.wave || 'triangle');
+      const dets = o.detune ? [-o.detune, o.detune] : [0];
+      for (const [mul, lv] of parts) for (const dc of dets) {
+        const osc = a.createOscillator(), og = a.createGain(); osc.type = wave; osc.detune.value = dc;
+        osc.frequency.setValueAtTime(hz(m) * mul, t);
+        if (o.glideTo) osc.frequency.exponentialRampToValueAtTime(hz(o.glideTo) * mul, t + dur * .6);
+        og.gain.value = lv / dets.length; osc.connect(og).connect(g); osc.start(t); osc.stop(t + dur + .05);
+      }
+      if (o.pad) {
+        const rel = Math.min(o.release ?? .3, dur / 2);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(att, dur - rel));
+        g.gain.setValueAtTime(vol, t + dur - rel); g.gain.linearRampToValueAtTime(0, t + dur);
+      } else {
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + att);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      }
+    },
+    // o: type, freq, freqs (swept over the duration), q, vol, dur, attack, swell
+    noise(t, o) {
+      const a = AC, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      s.buffer = noiseBuffer(a); s.loop = true; f.type = o.type; f.Q.value = o.q ?? .7;
+      if (o.freqs) f.frequency.setValueCurveAtTime(Float32Array.from(o.freqs), t, o.dur); else f.frequency.value = o.freq;
+      if (o.swell) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.vol, t + o.dur * .45); g.gain.linearRampToValueAtTime(0, t + o.dur); }
+      else { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol, t + (o.attack || .004)); g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur); }
+      s.connect(f).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + o.dur + .05);
+    },
+    kick(t, from, to, vol, dur) {
+      const a = AC, o = a.createOscillator(), g = a.createGain();
+      o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + dur * .7);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
+    },
+  };
+  function playStep(T, t) {
+    const sd = 60 / T.bpm / 4, bar = step >> 4, s = step & 15;
+    T.step(P, t, s, bar, loop, sd);
+    const odd = loop % 2, mel = odd ? T.B : T.A, lo = odd ? T.leadB : T.leadA;
+    if (lo) for (const n of mel) if (n.step === step) {
+      P.note(t, n.m, sd * n.len * .95, lo);
+      for (const [d, v] of lo.echo || []) P.note(t + sd * d, n.m, sd * n.len * .95, { ...lo, vol: lo.vol * v });
+    }
+  }
+  function tick() {
+    const a = AC;
+    if (!a || a.state !== 'running') return;
+    if (!bus) setup(a);
+    const want = +(app.dataset.world || 0), now = a.currentTime;
+    if (muted || document.hidden || !inRun()) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
+    if (cur !== want && fadingTo === null) {
+      fadingTo = want; bus.gain.cancelScheduledValues(now); bus.gain.setTargetAtTime(0, now, .12);
+      setTimeout(() => {
+        cur = fadingTo; fadingTo = null; out = chains[cur]; step = 0; loop = 0; next = AC.currentTime + .05;
+        bus.gain.cancelScheduledValues(AC.currentTime); bus.gain.setTargetAtTime(VOL, AC.currentTime, .3);
+      }, cur < 0 ? 0 : 450);
+      return;
+    }
+    if (cur < 0 || fadingTo !== null) return;
+    const T = MUSIC[cur], sd = 60 / T.bpm / 4;
+    if (next < now) next = now + .02;   // fell behind (e.g. a stalled timer): resync instead of a burst of notes
+    while (next < now + AHEAD) { playStep(T, next); next += sd; if (++step >= 128) { step = 0; loop++; } }
+  }
+  setInterval(tick, 40);
+  addEventListener('pointerdown', () => ac(), { once: true });   // unlock audio on the first touch
+})();
 
 /* ================= hits ================= */
 async function impact(h) {
@@ -876,7 +1152,7 @@ async function impact(h) {
   RUN.stats.biggest = Math.max(RUN.stats.biggest, h.dmg); RUN.stats.dmg += h.dmg;
   const stop = 40 + Math.min(120, h.dmg * 4);                       // hit-stop scales with damage
   monsterEl.classList.add('hitflash', 'frozen');
-  sfx.hit(h.dmg, F.combo);
+  sfx.hit(h.dmg, F.combo, h.el);
   setBar('#eBar', e.hp, e.maxHp, `${Math.ceil(e.hp)} / ${e.maxHp}`);
   $('#eBar .fill').style.width = clamp(e.hp / e.maxHp * 100, 0, 100) + '%';
   await wait(stop);
@@ -889,6 +1165,7 @@ async function impact(h) {
   shake(app, clamp(3 + h.dmg * .7, 3, 18));
   knockback(clamp(6 + h.dmg, 6, 26));
   if (h.kind === 'sword') { pulseRelic('whetstone'); if (h.exec) pulseRelic('executioner'); }
+  if (h.kind === 'sword' && h.tile?.t === 'vamp') { RUN.hp = Math.min(RUN.maxHp, RUN.hp + h.tile.l); floatAtHero(`🩸 +${h.tile.l}`, 'heal', 10); }
   if (has('leech') && h.kind === 'sword') { pulseRelic('leech'); RUN.hp = Math.min(RUN.maxHp, RUN.hp + 1); floatAtHero('+1', 'heal', 30); }
   hud();
 }
@@ -920,7 +1197,7 @@ async function doSwipe(dir) {
   renderBoard({ pop: res.merges.map(m => m.tile.id) });
 
   // support merges fly into the HUD. Spent types also leave the board; kept types stay and can merge again.
-  const SINK = { potion: '#hBar', mana: '#skill' };
+  const SINK = { potion: '#hBar', aegis: '#hBar', mana: '#skill' };
   for (const m of res.merges) if (SINK[m.tile.t]) {
     const el = els.get(m.tile.id); if (!el) continue;
     const r = el.getBoundingClientRect();
@@ -932,7 +1209,7 @@ async function doSwipe(dir) {
   const hits = [], bombs = []; let potion = false, anySword = false;
   for (const m of res.merges) {
     const { t, l } = m.tile, v = 3 * 2 ** (l - 2);   // tier 2 → 3, tier 3 → 6 …
-    sfx.merge(l);
+    sfx.tile(t, l);
     if (isAtk(t)) {
       anySword = true;
       const el = TYPE[t].el, pot = m.tile.d ? 0.5 : 1, em = elemMult(el, F.enemy, pot);
@@ -940,16 +1217,18 @@ async function doSwipe(dir) {
       if (!blocked) F.combo++;
       const exec = has('executioner') && F.enemy.hp < F.enemy.maxHp * 0.3 ? 1.5 : 1;
       if (has('drum') && F.combo >= 2) pulseRelic('drum');
-      const base = swordDmg(l) * (el === 'venom' ? 0.5 : 1);
+      const base = swordDmg(l) * (el === 'venom' ? 0.5 : 1) + (RUN.gear.elem[el] || 0);   // gear rings add flat elemental damage
       const mult = comboMult(F.combo) * exec * em, dmg = Math.max(1, Math.round(base * mult));
       RUN.stats.maxCombo = Math.max(RUN.stats.maxCombo, F.combo);
       hits.push({ kind: 'sword', el, em, pot, pierce: el === 'storm', exec: exec > 1, tile: m.tile, rect: els.get(m.tile.id).getBoundingClientRect(), dmg, mult, blocked, crit: F.combo >= 3, color: '#ffcf6a', combo: F.combo });
     } else if (t === 'bomb') {
       bombs.push(m);
     } else if (t === 'mana') {
-      const g = 2 ** (l - 1); F.mana = Math.min(MANA_MAX, F.mana + g); floatAtCell(m.at, `+${g} mana`, 'mana'); sfx.mana();
+      const g = 2 ** (l - 1) + RUN.gear.manaPlus; F.mana = Math.min(MANA_MAX, F.mana + g); floatAtCell(m.at, `+${g} mana`, 'mana');
+    } else if (t === 'aegis') {
+      shield(3 * l, m.at);
     } else if (t === 'potion') {
-      potion = true; heal(Math.round((v + 1) * (has('alchemist') ? 1.5 : 1) * (1 + 0.15 * upg.brew)), m.at);
+      potion = true; heal(Math.round((v + 1) * (has('alchemist') ? 1.5 : 1) * (1 + 0.15 * upg.brew) * RUN.gear.potionMult), m.at);
     }
   }
   // bombs: clear the 8 surrounding tiles and the bomb, hit for each tile cleared
@@ -1006,12 +1285,13 @@ async function doSwipe(dir) {
 
 function applyElement(el, l, pot = 1) {
   const e = F.enemy;
-  if (el === 'fire') { e.burnT = 3; e.burnDmg = Math.max(e.burnDmg || 0, Math.ceil(l * pot)); }
+  if (el === 'fire') { e.burnT = 3 + RUN.gear.burnT; e.burnDmg = Math.max(e.burnDmg || 0, Math.ceil(l * pot) + RUN.gear.burnDmg); }
   else if (el === 'ice' && isFinite(e.cdMax)) {
-    e.chill = (e.chill || 0) + pot;                                               // diluted ice builds half a chill per hit
-    if (e.chill >= 1 && e.cd < e.cdMax + 2) { e.chill -= 1; e.cd++; dmgNumber('CHILLED +1', 'warded', 18); }
+    e.chill = (e.chill || 0) + pot * RUN.gear.chillX;                                               // diluted ice builds half a chill per hit
+    let n = 0; while (e.chill >= 1 && e.cd < e.cdMax + 2) { e.chill -= 1; e.cd++; n++; }
+    if (n) dmgNumber(`CHILLED +${n}`, 'warded', 18);
   }
-  else if (el === 'venom') { e.venom = (e.venom || 0) + Math.ceil(l * pot); }
+  else if (el === 'venom') { e.venom = (e.venom || 0) + Math.ceil(l * pot) + RUN.gear.venomPlus; }
   hud();
 }
 function enemyDot(n, ic) {
@@ -1026,7 +1306,9 @@ async function enemyAttack() {
   sfx.roar();
   monsterEl.animate([{ transform: 'none' }, { transform: 'translateY(-12px) scale(.94)', offset: .35 }, { transform: 'translateY(46px) scale(1.25)', offset: .65 }, { transform: 'none' }], { duration: 380, easing: 'ease-in-out' });
   await wait(250);
-  const absorbed = Math.min(F.oh, e.atk), taken = e.atk - absorbed;
+  const hit = e.atk > 0 && RUN.gear.armor ? Math.max(1, e.atk - RUN.gear.armor) : e.atk;   // armor never takes a hit below 1
+  if (hit < e.atk) floatAtHero(`🛡 −${e.atk - hit}`, 'oh', -60);
+  const absorbed = Math.min(F.oh, hit), taken = hit - absorbed;
   F.oh -= absorbed;                                                   // overheal soaks damage first
   RUN.hp -= taken;
   if (absorbed) { sfx.block(); floatAtHero(`✚ soaked ${absorbed}`, 'oh', -30); }
@@ -1039,7 +1321,7 @@ async function enemyAttack() {
   if (ab('drain') && taken > 0) { enemyHeal(Math.ceil(taken * 0.6)); await wait(150); }
   if (ab('enrage')) { e.atk += 1; dmgNumber('ENRAGED ⚔+1', 'rage', 20); hud(); await wait(150); }
   if (ab('ward')) { e.ward = (e.ward || 0) + e.wardAmt; dmgNumber(`WARD +${e.wardAmt}`, 'warded', 20); tone(700, .2, 'sine', .08, 1200); hud(); await wait(150); }
-  if (ab('burn')) { F.burn = 3; floatAtHero('burning!', 'hurt'); hud(); await wait(120); }
+  if (ab('burn')) { if (RUN.gear.burnImmune) floatAtHero('burn immune', 'oh'); else { F.burn = 3; floatAtHero('burning!', 'hurt'); } hud(); await wait(120); }
   if (ab('poison') && !F.poison) {
     F.poison = true; floatAtHero('poisoned!', 'poison'); hud(); await wait(150);
   }
@@ -1081,9 +1363,9 @@ function undo() {
 /* ================= flow ================= */
 function startRun(seed, world = selWorld) {
   ROOMS = WORLDS[world].rooms; app.dataset.world = world;
-  const hp0 = 40 + 5 * upg.vigor;
+  const gfx = gearFx(), hp0 = 40 + 5 * upg.vigor + gfx.maxHp;
   const runBag = bagValid() ? bag.slice() : DEFAULT_BAG.slice();
-  RUN = { seed, world, rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
+  RUN = { seed, world, gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
     stats: { swipes: 0, maxCombo: 0, biggest: 0, dmg: 0, undos: 0, t0: Date.now() } };
   // consume next-run boosts bought in the marketplace
   if (boost.ration) { RUN.maxHp += 10; RUN.hp += 10; }
@@ -1097,11 +1379,12 @@ function startRun(seed, world = selWorld) {
 function startFight(r) {
   RUN.room = r;
   const def = ROOMS[r].enemy;
-  const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) : Infinity;
+  const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) + RUN.gear.cdPlus : Infinity;
   F = { grid: Array(N * N).fill(null), enemy: { ...def, resist: def.weak ? OPP[def.weak] : undefined, abilities: def.abilities || [], ward: 0, maxHp: def.hp, cdMax, cd: cdMax }, oh: 0, poison: false, burn: 0, combo: 0, mana: 0,
     pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false };
   smashMode = false;
   if (RUN.elixir && r > 0) F.oh = 6;
+  if (RUN.gear.startOh) F.oh = Math.max(F.oh, RUN.gear.startOh);
   F.next = rollTile(); spawnTile(); spawnTile();
   for (const el of els.values()) el.remove(); els.clear();
   renderBoard(); mountMonster(); hud(); showCombo(0);
@@ -1126,8 +1409,31 @@ async function victory() {
   }
   setGems(gems + earned); sfx.coin();
   await banner('Victory', `${F.swipes} swipes · +${earned} 💎`, 600);
+  const dropKey = `${RUN.world}-${RUN.room}`;
+  if (!gear.drops[dropKey]) {               // first defeat of this enemy: claim its drop and save before any screen
+    const id = rollGear(!!F.enemy.boss);
+    gear.drops[dropKey] = id || 'none';
+    if (id) await lootScreen(id, grantGear(id)); else saveGear();
+  }
   if (RUN.room >= ROOMS.length - 1) return endScreen(true);
   relicScreen();
+}
+function gearIcon(id, cls = 'ic') {
+  const G = GEAR[id];
+  return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${G.ic}</div>`;
+}
+function lootScreen(id, worn) {
+  return new Promise(done => {
+    const G = GEAR[id], o = $('#lootPick');
+    const note = G.slot === 'tile' ? 'Added to your Tile Bag inventory. Put it in your bag from 👝 Tile Bag.'
+      : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
+    o.innerHTML = `<h2>Loot!</h2><p>${F.enemy.name} dropped</p>
+      <div class="cards"><div class="card loot rar-${G.rar}">${gearIcon(id)}<div><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div></div></div>
+      <p class="lootnote">${note}</p><button class="btn" id="lootOk">CONTINUE</button>`;
+    o.classList.remove('hidden');
+    [784, 988, 1318, 1568].forEach((f, i) => tone(f, .25, 'triangle', .06, null, .1 + i * .07));
+    $('#lootOk').onclick = () => { o.classList.add('hidden'); done(); };
+  });
 }
 function relicScreen() {
   const pool = Object.keys(RELICS).filter(k => !RUN.relics.includes(k)), opts = [];
@@ -1224,6 +1530,10 @@ function heal(amount, at) {
   sfx.heal();
   if (F.poison || F.burn > 0) { F.poison = false; F.burn = 0; floatAtHero('cured!', 'heal'); }
 }
+function shield(amount, at) {   // Aegis merge: overheal only, no cure
+  const cap = Math.round(RUN.maxHp * OH_CAP), add = Math.max(0, Math.min(amount, cap - F.oh));
+  F.oh += add; floatAtCell(at, add ? `+${add} ✚` : 'shield full', 'oh'); sfx.block();
+}
 /* item: drop two tier-2 tiles on adjacent empty cells */
 function adjPair() {
   const out = [];
@@ -1300,11 +1610,13 @@ function renderWorldSel() {
   const w = WORLDS[selWorld], locked = selWorld > prog.unlocked, cleared = prog.cleared[selWorld], best = prog.best[selWorld];
   const card = $('#wCard');
   card.className = locked ? 'locked' : cleared ? 'cleared' : '';
-  card.innerHTML = `<div class="wic">${locked ? '🔒' : w.ic}</div><div style="min-width:0"><b>World ${selWorld + 1} · ${w.name}</b><span>${
-    locked ? `Beat the World ${selWorld} boss to unlock` : cleared ? `✔ Cleared · rooms 💎${w.gems.room} · boss 💎${w.gems.boss}` : best ? `Best: room ${best} of ${w.rooms.length}` : `New · boss 💎${w.gems.boss}${selWorld ? ` + ${FIRST_CLEAR_BONUS} first clear` : ''}`}</span></div>`;
+  const boss = (w.rooms.find(r => r.enemy.boss) || w.rooms[w.rooms.length - 1]).enemy;
+  card.title = locked ? `Beat the World ${selWorld} boss to unlock` : '';
+  card.innerHTML = `<div class="wboss"><img src="${spriteURL(boss.sprite)}" alt="${locked ? 'Locked boss' : boss.name}" draggable="false">${locked ? '<i class="wlock"></i>' : cleared ? '<i class="wclear" title="Beaten"></i>' : ''}</div><b>${w.name}</b>`;
   $('#wPrev').disabled = selWorld === 0; $('#wNext').disabled = selWorld === WORLDS.length - 1;
-  const sb = $('#startBtn'); sb.disabled = locked; sb.style.opacity = locked ? .4 : 1;
-  sb.textContent = locked ? 'LOCKED' : `ENTER WORLD ${selWorld + 1}`;
+  const sb = $('#startBtn'); sb.disabled = locked;
+  sb.textContent = locked ? 'LOCKED' : 'ENTER DUNGEON';
+  sb.title = locked ? `Beat the World ${selWorld} boss to unlock` : `Enter World ${selWorld + 1} (Enter)`;
   app.dataset.world = selWorld;
 }
 function stepWorld(d) { selWorld = clamp(selWorld + d, 0, WORLDS.length - 1); renderWorldSel(); tone(500 + selWorld * 120, .06, 'triangle', .06); }
@@ -1316,7 +1628,45 @@ function bagSummary() {
   const c = {}; for (const k of bag) c[k] = (c[k] || 0) + 1;
   return '👝 ' + Object.keys(TILE_KINDS).filter(k => c[k]).map(k => `${TILE_KINDS[k].name}${c[k] > 1 ? ` ×${c[k]}` : ''}`).join(' · ');
 }
-function refreshTitle() { $('#titleBag').textContent = bagSummary(); $('#titleInv').textContent = invSummary(); }
+function refreshTitle() {
+  $('#titleBag').textContent = bagSummary(); $('#titleInv').textContent = invSummary();
+  const worn = equippedGear(); $('#titleGear').textContent = worn.length ? '🎒 ' + worn.map(id => `${GEAR[id].ic} ${GEAR[id].name}`).join(' · ') : '';
+}
+let gearPick = null;   // empty slot chosen in the gear screen: 'r0' | 'r1' | 'a'
+function openGear() { gearPick = null; renderGear(); $('#gearEd').classList.remove('hidden'); }
+function closeGear() { $('#gearEd').classList.add('hidden'); refreshTitle(); }
+function equipGear(id) {
+  const E = gear.equip;
+  if (GEAR[id].slot === 'armor') E.armor = id;
+  else { let i = gearPick === 'r0' ? 0 : gearPick === 'r1' ? 1 : E.rings.indexOf(null); if (i < 0) i = 1; E.rings[i] = id; }
+  gearPick = null; saveGear(); tone(660, .08, 'triangle', .07); tone(990, .1, 'triangle', .05, null, .05); renderGear();
+}
+function unequipGear(id) {
+  const E = gear.equip; if (E.armor === id) E.armor = null; E.rings = E.rings.map(x => x === id ? null : x);
+  saveGear(); tone(330, .07, 'triangle', .06); renderGear();
+}
+function renderGear() {
+  const o = $('#gearEd'), E = gear.equip, worn = equippedGear();
+  const slot = (key, id, label) => id && GEAR[id]
+    ? `<button class="gslot rar-${GEAR[id].rar}" data-off="${id}" title="Unequip ${GEAR[id].name}"><span class="gi">${GEAR[id].ic}</span><b>${GEAR[id].name}</b><small>${label} · tap to remove</small></button>`
+    : `<button class="gslot empty${gearPick === key ? ' pick' : ''}" data-pick="${key}"><span class="gi">＋</span><small>${label}${gearPick === key ? ' · pick below' : ''}</small></button>`;
+  const row = id => {
+    const G = GEAR[id], on = worn.includes(id);
+    const btn = G.slot === 'tile' ? '<button class="buy owned" disabled>IN BAG</button>'
+      : on ? `<button class="buy owned" data-off="${id}">WORN</button>` : `<button class="buy equip" data-on="${id}">EQUIP</button>`;
+    return `<div class="offer gear rar-${G.rar}">${gearIcon(id, G.slot === 'tile' ? 'ic' : 'ic')}<div class="tx"><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div>${btn}</div>`;
+  };
+  const sec = (title, kind) => { const ids = gear.owned.filter(id => GEAR[id]?.slot === kind); return ids.length ? `<div class="gsec">${title}</div><div class="offers">${ids.map(row).join('')}</div>` : ''; };
+  o.innerHTML = `<div class="mhead"><button class="mback" id="gBack" title="Back (Esc)">←</button><h2>Gear</h2></div>
+    <div class="bagmeta"><span>Wear 2 rings and 1 armor. Changes apply from your next run.</span></div>
+    <div class="gslots">${slot('r0', E.rings[0], 'Ring 1')}${slot('r1', E.rings[1], 'Ring 2')}${slot('a', E.armor, 'Armor')}</div>
+    ${gear.owned.length ? sec('RINGS', 'ring') + sec('ARMOR', 'armor') + sec('TILES', 'tile')
+      : '<p class="mnote">No gear yet. Every enemy drops one item the first time you beat it. Look for the glowing dot on the room map.</p>'}`;
+  $('#gBack').onclick = closeGear;
+  o.querySelectorAll('[data-off]').forEach(b => b.onclick = () => unequipGear(b.dataset.off));
+  o.querySelectorAll('[data-on]').forEach(b => b.onclick = () => equipGear(b.dataset.on));
+  o.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { gearPick = gearPick === b.dataset.pick ? null : b.dataset.pick; renderGear(); });
+}
 function openBag() { renderBag(); $('#bagEd').classList.remove('hidden'); }
 function closeBag() { $('#bagEd').classList.add('hidden'); refreshTitle(); }
 function renderBag() {
@@ -1326,7 +1676,7 @@ function renderBag() {
     : `<div class="slot empty"></div>`).join('');
   const counts = { attack: 0, potion: 0, mana: 0, wild: 0, bomb: 0 }; for (const k of bag) counts[TYPE[TILE_KINDS[k].t].cat]++;
   const warn = bag.length < BAG_SIZE ? `Fill all ${BAG_SIZE} slots to start a run.` : bagSwords() < 2 ? 'Needs at least 2 attack tiles.' : '';
-  const rows = Object.entries(TILE_KINDS).map(([k, K]) => {
+  const rows = Object.entries(TILE_KINDS).filter(([k, K]) => !K.dropOnly || tilesOwned[k] > 0).map(([k, K]) => {
     const owned = K.free ? '∞' : (tilesOwned[k] || 0), left = K.free ? '∞' : (tilesOwned[k] || 0) - inBag(k);
     const btn = !K.free && !(tilesOwned[k] > 0) ? `<button class="buy" data-goto="1">SHOP</button>` : `<button class="buy add" data-add="${k}" ${canAdd(k) ? '' : 'disabled'} title="Add to bag">+</button>`;
     return `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>In bag ${inBag(k)} · owned ${owned}${K.free ? '' : ` · spare ${left}`}</em></div>${btn}</div>`;
@@ -1358,7 +1708,7 @@ function renderMarket() {
   if (meta.adDay !== today) { meta.adDay = today; meta.ads = 0; saveMeta(); }
   let body = '';
   if (mTab === 'tiles') {
-    body = Object.entries(TILE_KINDS).filter(([, K]) => !K.free).map(([k, K]) =>
+    body = Object.entries(TILE_KINDS).filter(([, K]) => !K.free && !K.dropOnly).map(([k, K]) =>
       `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>Owned ${tilesOwned[k] || 0} · in bag ${inBag(k)}</em></div>
         <button class="buy" data-tile="${k}" ${gems < K.cost ? 'disabled' : ''}>💎 ${K.cost}</button></div>`).join('');
   } else if (mTab === 'items') {
@@ -1478,18 +1828,19 @@ function randomSeed() { return Math.random().toString(36).slice(2, 8); }
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', A: 'left', D: 'right', W: 'up', S: 'down' };
 addEventListener('keydown', e => {
   ac();
-  const onTitle = !$('#title').classList.contains('hidden') && $('#market').classList.contains('hidden') && $('#bagEd').classList.contains('hidden');
+  const onTitle = !$('#title').classList.contains('hidden') && $('#market').classList.contains('hidden') && $('#bagEd').classList.contains('hidden') && $('#gearEd').classList.contains('hidden');
   if (onTitle && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepWorld(e.key === 'ArrowLeft' ? -1 : 1); }
   else if (KEYS[e.key]) { e.preventDefault(); doSwipe(KEYS[e.key]); }
   else if (e.key === 'z' || e.key === 'Z' || e.key === 'u') undo();
   else if (e.key === 'x' || e.key === 'X') setSmash(!smashMode);
   else if (e.key === ' ') { e.preventDefault(); castBolt(); }
+  else if (e.key === 'Escape' && !$('#gearEd').classList.contains('hidden')) closeGear();
   else if (e.key === 'Escape' && !$('#bagEd').classList.contains('hidden')) closeBag();
   else if (e.key === 'Escape' && smashMode) setSmash(false);
   else if (e.key === 'Escape' && paused) closePause();
   else if (e.key === 'Escape' && inRun() && $('#market').classList.contains('hidden') && $('#bagEd').classList.contains('hidden')) openPause();
   else if (e.key === 'Escape' && !$('#market').classList.contains('hidden')) closeMarket();
-  else if (e.key === 'Enter' && !$('#title').classList.contains('hidden') && $('#market').classList.contains('hidden')) $('#startBtn').click();
+  else if (e.key === 'Enter' && onTitle) $('#startBtn').click();
 });
 let p0 = null;
 app.addEventListener('pointerdown', e => { ac(); if (e.target.closest('button,.overlay')) return; p0 = { x: e.clientX, y: e.clientY }; });
@@ -1517,11 +1868,47 @@ $('#wNext').onclick = () => stepWorld(1);
 renderWorldSel();
 $('#marketBtn').onclick = () => { ac(); openMarket('tiles'); };
 $('#bagBtn').onclick = () => { ac(); openBag(); };
+$('#gearBtn').onclick = () => { ac(); openGear(); };
+function openSettings() {
+  const o = $('#settings');
+  o.innerHTML = `<h2>Settings</h2>
+    <button class="btn alt" id="sSound">${muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'}</button>
+    <button class="btn" id="sBack">BACK</button>
+    <p class="seed">${$('#titleSeed').textContent}</p>`;
+  o.classList.remove('hidden');
+  $('#sSound').onclick = () => { $('#muteBtn').click(); $('#sSound').textContent = muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'; };
+  $('#sBack').onclick = () => o.classList.add('hidden');
+}
+/* ---- bottom tab bar: home (fight) + sub-screens; shown whenever the title screen is up ---- */
+const TABS = {
+  tiles:    ['#bagEd',    openBag,                 closeBag],
+  gear:     ['#gearEd',   openGear,                closeGear],
+  market:   ['#market',   () => openMarket('tiles'), closeMarket],
+  settings: ['#settings', openSettings,            () => $('#settings').classList.add('hidden')],
+};
+const curTab = () => Object.keys(TABS).find(k => !$(TABS[k][0]).classList.contains('hidden')) || 'fight';
+function navSync() {
+  $('#titleNav').classList.toggle('hidden', $('#title').classList.contains('hidden'));
+  const cur = curTab();
+  document.querySelectorAll('#titleNav .navbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === cur));
+}
+function goTab(k) {
+  const cur = curTab();
+  if (k === cur) return;
+  ac();
+  if (cur !== 'fight') TABS[cur][2]();
+  if (k !== 'fight') TABS[k][1]();
+  tone(420 + Object.keys(TABS).indexOf(k) * 60, .05, 'triangle', .05);
+}
+document.querySelectorAll('#titleNav .navbtn').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+const navObs = new MutationObserver(navSync);
+for (const id of ['#title', ...Object.values(TABS).map(t => t[0])]) navObs.observe($(id), { attributes: true, attributeFilter: ['class'] });
+navSync();
 $('#skill').onclick = castBolt;
 refreshTitle();
 
 // debug hooks for playtesting / automated checks
-window.DS = { get F() { return F; }, get RUN() { return RUN; }, N, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
+window.DS = { get F() { return F; }, get RUN() { return RUN; }, N, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
 })();
 </script>
 </body>

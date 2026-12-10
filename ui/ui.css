@@ -1,0 +1,138 @@
+/* Dungeon Swipe UI skin: concrete slabs with gold trim.
+   Every piece is a pixel-art 9-slice sprite from ui/ (generated), drawn at 2x with border-image.
+   Loaded after the game's inline <style>, so these rules win on equal specificity. */
+
+/* ---------- backgrounds ---------- */
+html{background:#120e17 url(wall.png) 0 0/64px 64px;image-rendering:pixelated}
+body{background:radial-gradient(circle at 50% 0%, #2a1f3640 0, #0b0810c0 70%);image-rendering:auto}
+.overlay{background:linear-gradient(#0b0810d0,#0b0810f0), url(wall.png) 0 0/64px 64px;backdrop-filter:none}
+.overlay.market{background:linear-gradient(#0b0810e0,#0b0810f6), url(wall.png) 0 0/64px 64px}
+
+/* sprite-skinned elements must scale their own sprite crisply */
+.btn,.iconbtn,.sq,.item,.wArrow,.mback,.tabs button,.buy,.navbtn,
+.card,.offer,#wCard,.stats div,#stage,#board{image-rendering:pixelated}
+/* ...but their contents keep smooth scaling (enemy sprites opt back in below) */
+.btn > *,.card > *,.offer > *,#wCard > *,.item > *,.navbtn > *{image-rendering:auto}
+
+/* ---------- frames: arena and board ---------- */
+#stage{border-radius:0;border:8px solid transparent;border-image:url(frame.png) 4 / 8px;background-clip:padding-box;margin:0 10px}
+#board{border-radius:0;border:8px solid transparent;border-image:url(frame.png) 4 / 8px;background-clip:padding-box}
+
+/* ---------- big buttons ---------- */
+.btn{border-radius:0;border:solid transparent;border-width:12px 12px 16px;padding:2px 12px;
+  border-image:url(btn.png) 6 6 8 6 fill / 12px 12px 16px 12px repeat;
+  background:none;box-shadow:none;color:var(--bone);text-shadow:0 2px 0 #000c;filter:drop-shadow(0 4px 6px #0009)}
+.btn:active{transform:none;box-shadow:none;border-width:16px 12px 12px;
+  border-image:url(btn-down.png) 8 6 6 6 fill / 16px 12px 12px 12px repeat}
+.btn:not(.alt):not(.ad){border-image-source:url(btn-hi.png);color:#ffe27a}
+.btn:not(.alt):not(.ad):active{border-image-source:url(btn-hi-down.png)}
+.btn.alt{background:none;box-shadow:none;color:var(--bone)}
+.btn.ad{background:none;box-shadow:none;color:#8dffae}
+.btn:disabled{filter:grayscale(1) brightness(.7)}
+
+/* ---------- small buttons ---------- */
+.iconbtn,.sq,.item,.wArrow,.mback,.tabs button,.buy{
+  border-radius:0;border:solid transparent;border-width:8px 8px 10px;
+  border-image:url(btn-sm.png) 4 4 5 4 fill / 8px 8px 10px 8px repeat;
+  background:none;box-shadow:none;color:var(--bone);text-shadow:0 1px 0 #000c}
+.iconbtn:active,.sq:active:not(:disabled),.item:active:not(:disabled),.wArrow:active:not(:disabled),.mback:active,.tabs button:active,.buy:active:not(:disabled){
+  border-width:10px 8px 8px;border-image:url(btn-sm-down.png) 5 4 4 4 fill / 10px 8px 8px 8px repeat}
+.iconbtn{width:32px;height:32px;font-size:12px;padding:0;line-height:1}
+#top{height:44px}
+.sq{padding:0}
+.item{padding:0 4px}
+.tabs button{padding:2px 0;color:var(--dim)}
+.tabs button.on,.item.on{border-image-source:url(btn-sm-on.png);color:#fff3c4;background:none;box-shadow:none}
+.item.on{filter:drop-shadow(0 0 8px #e2403f)}
+.buy{padding:2px 6px;min-width:74px;color:#9be7ff}
+.buy.cash{background:none;box-shadow:none;color:#8dffae}
+.buy.equip{background:none;box-shadow:none;color:#ffe27a}
+.buy.owned{background:none;box-shadow:none;color:var(--dim);border-image-source:url(btn-sm-down.png);border-width:10px 8px 8px;border-image-slice:5 4 4 4 fill;border-image-width:10px 8px 8px 8px}
+
+/* ---------- panels ---------- */
+.card,.offer,#wCard,.stats div{
+  border-radius:0;border:14px solid transparent;
+  border-image:url(panel.png) 7 fill / 14px repeat;background:none;box-shadow:none}
+.card,.offer{padding:0 2px}
+.stats div{padding:0}
+.card:hover,.card:focus,.offer.featured{border-image-source:url(panel-hi.png)}
+.offer.featured{background:none;box-shadow:0 0 22px #ffd35a33}
+/* rarity: a coloured hairline inside the gold trim */
+/* gear list: plain rows, no frame; rarity reads from the coloured label */
+.offer.gear{border:0;border-image:none;box-shadow:none;background:#0000004d;border-radius:6px;padding:8px 10px}
+.offer.gear .rar{color:var(--rc)}
+.card.loot{box-shadow:inset 0 0 0 2px var(--rc), 0 0 28px color-mix(in srgb, var(--rc) 40%, transparent)}
+
+/* ---------- world select:  <  boss  >  with the world name centred underneath ---------- */
+#worldSel{max-width:360px;align-items:flex-start;justify-content:center;gap:4px;margin:14px 0 6px}
+#wCard{flex:none;width:200px;min-width:0;height:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;
+  border:0;border-image:none;background:none;box-shadow:none;text-align:center}
+#wCard .wboss{width:192px;height:192px;position:relative;image-rendering:pixelated}
+#wCard .wboss::before{content:'';position:absolute;left:20%;right:20%;bottom:3%;height:8%;border-radius:50%;background:#0008}
+#wCard .wboss img{position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;
+  filter:drop-shadow(0 4px 0 #0008);animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
+#wCard b{font-family:'Pirata One',serif;font-size:28px;font-weight:400;line-height:1;white-space:nowrap;color:var(--bone);text-shadow:0 3px 0 #000}
+#wCard.cleared b{color:#ffe27a}
+#wCard.locked{filter:none;opacity:1}
+#wCard.locked .wboss img{filter:brightness(0) drop-shadow(0 0 2px #ffd35a66);animation:none}
+#wCard.locked b{color:var(--dim)}
+#wCard .wlock{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-40%);
+  background:url(ic-lock.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #000)}
+/* plain chevrons, centred on the sprite (not on sprite + name) */
+#worldSel .wArrow{flex:none;width:44px;height:64px;margin-top:64px;padding:0;border:0;border-image:none;font-size:0;color:transparent;text-shadow:none;
+  background:center/30px 42px no-repeat;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #000a);transition:transform .1s}
+#wPrev{background-image:url(chev-l.png)!important}
+#wNext{background-image:url(chev-r.png)!important}
+#worldSel .wArrow:active:not(:disabled){transform:scale(.88);border:0;border-image:none}
+#worldSel .wArrow:disabled{opacity:.18}
+#worldSel .wArrow:not(:disabled):hover{filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 6px #ffd35a88)}
+
+/* ---------- title screen + bottom tab bar ----------
+   The bar stays up over the title and its sub-screens (tiles, gear, market, settings), icon-only.
+   The active tab grows into a raised gold plate and its icon pops above the bar. */
+:root{--navH:64px}
+#title{padding:0 0 calc(var(--navH) + 10px + env(safe-area-inset-bottom));justify-content:stretch;overflow:hidden}
+#titleBody{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:20px 20px 10px}
+.overlay.market,#settings{padding-bottom:calc(var(--navH) + 24px + env(safe-area-inset-bottom))}
+#titleNav{position:absolute;left:0;right:0;bottom:0;z-index:48;display:flex;align-items:stretch;
+  height:calc(var(--navH) + 10px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);
+  border-top:10px solid transparent;border-image:url(navbar.png) 5 0 0 0 fill / 10px 0 0 0 repeat;image-rendering:pixelated}
+.navbtn{flex:1 1 0;min-width:0;position:relative;z-index:0;border:0;padding:0;background:none;display:grid;place-items:center;transition:flex-grow .18s ease-out}
+.navbtn.fight{flex-grow:1.25}
+.navbtn.on{flex-grow:1.8}
+/* bevelled dividers between idle tabs */
+.navbtn + .navbtn::before{content:'';position:absolute;left:-1px;top:14px;bottom:14px;width:2px;background:linear-gradient(90deg,#000a 50%,#ffffff18 50%)}
+.navbtn.on::before,.navbtn.on + .navbtn::before{display:none}
+/* the raised gold plate */
+.navbtn.on::after{content:'';position:absolute;left:1px;right:1px;top:-14px;bottom:0;z-index:-1;
+  border:solid transparent;border-width:8px 8px 0;border-image:url(tab-on.png) 4 4 0 4 fill / 8px 8px 0 8px repeat stretch;
+  image-rendering:pixelated;filter:drop-shadow(0 -2px 6px #ffd35a55)}
+.navbtn .ni{display:block;width:32px;height:32px;background:center/contain no-repeat;image-rendering:pixelated;
+  filter:drop-shadow(0 2px 0 #000b);transition:transform .18s cubic-bezier(.3,1.6,.6,1)}
+.navbtn:not(.on) .ni{opacity:.8}
+.navbtn.fight .ni{width:40px;height:40px}            /* 20px art at 2x */
+.navbtn.on .ni{transform:translateY(-16px) scale(1.5)}   /* 3x: icon pops out of the plate */
+.navbtn:active .ni{transform:translateY(2px)}
+.navbtn.on:active .ni{transform:translateY(-13px) scale(1.42)}
+#bagBtn .ni{background-image:url(ic-tiles.png)}
+#gearBtn .ni{background-image:url(ic-gear.png)}
+#fightTab .ni{background-image:url(ic-fight.png)}
+#marketBtn .ni{background-image:url(ic-market.png)}
+#settingsBtn .ni{background-image:url(ic-settings.png)}
+.navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+#settings{z-index:46}
+
+/* beaten world: gold medal on the boss + gold name */
+#wCard .wclear{position:absolute;right:4px;top:6px;width:48px;height:48px;z-index:1;
+  background:url(ic-cleared.png) center/contain no-repeat;image-rendering:pixelated;
+  filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 8px #ffd35a66);animation:wclearIn .4s cubic-bezier(.3,1.6,.6,1)}
+@keyframes wclearIn{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+
+/* home screen call to action, under the world name */
+#startBtn{min-width:220px;margin:12px 0 8px;font-size:18px;letter-spacing:.06em;padding:4px 18px}
+#startBtn:not(:disabled){animation:ctaGlow 1.4s ease-in-out infinite alternate}
+@keyframes ctaGlow{from{filter:drop-shadow(0 4px 6px #0009)}to{filter:drop-shadow(0 4px 6px #0009) drop-shadow(0 0 12px #ffb14d88)}}
+#startBtn:disabled{color:var(--dim);animation:none}
+
+/* home screen stays clean: logo, world, enter, gems. (still rendered by the game; the seed is shown in Settings) */
+#titleSeed,#titleBag,#titleInv,#titleGear{display:none}
