@@ -136,3 +136,9 @@ body{background:radial-gradient(circle at 50% 0%, #2a1f3640 0, #0b0810c0 70%);im
 
 /* home screen stays clean: logo, world, enter, gems. (still rendered by the game; the seed is shown in Settings) */
 #titleSeed,#titleBag,#titleInv,#titleGear{display:none}
+
+/* menu background: centre gradient, light grey to dark grey */
+:root{--menuBg:radial-gradient(ellipse at 50% 45%, #7a787f 0%, #4a484e 38%, #232226 75%, #161518 100%)}
+html{background:#161518 var(--menuBg) fixed}
+body{background:none}
+#title,.overlay.market,#settings{background:var(--menuBg)}
