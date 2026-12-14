@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #monsterWrap{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);width:min(44vw,180px,32dvh);aspect-ratio:1;z-index:2}
 #monster{position:relative;width:100%;height:100%}
 #monster .bob{width:100%;height:100%;animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
-#monster img{width:100%;height:100%;display:block;image-rendering:pixelated;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 4px 0 #0006)}
+#monster img{width:100%;height:100%;display:block;image-rendering:auto;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 4px 6px #0008)}
 #monster::before{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:7%;border-radius:50%;background:#0007}
 #monster.frozen .bob{animation-play-state:paused}
 #monster.hitflash img{filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff)}
@@ -117,7 +117,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sq:disabled{opacity:.35}
 #items{display:flex;gap:8px;justify-content:center;padding:8px 12px 0}
 .item{flex:1;max-width:124px;height:46px;border-radius:12px;background:linear-gradient(#352b42,#2a2235);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;line-height:1.05}
-.item .ic{font-size:18px;letter-spacing:-5px;margin-right:4px}
+.item .ic{display:flex;align-items:center;margin-right:2px}
+.item .ic img{width:30px;height:30px;filter:drop-shadow(0 2px 1px #0008);pointer-events:none}
+.item .ic.dbl img{width:26px;height:26px}
+.item .ic.dbl img+img{margin-left:-14px;transform:translateY(3px)}
 .item b{display:block;font-size:11px;font-weight:800;text-align:left}
 .item small{display:inline-block;font-size:10px;font-weight:800;color:#9be7ff;margin-top:2px}
 .item small.free{color:#7cf0a2}
@@ -144,6 +147,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:linear-gradient(160deg, hsl(var(--h) var(--s) calc(40% + var(--lv)*3.5%)), hsl(var(--h) var(--s) calc(24% + var(--lv)*2%)));
   box-shadow:inset 0 -4px 0 #0005, inset 0 2px 0 #ffffff30, 0 3px 6px #0008;
   color:hsl(var(--h) 90% 93%)}
+.face img.tic{width:calc(46% + var(--lv)*5%);max-width:84%;filter:drop-shadow(0 2px 1px #0007);pointer-events:none;-webkit-user-drag:none}
+img.pic{width:1.5em;height:1.5em;object-fit:contain;vertical-align:middle;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 1px 1px #0008)}
+.rchip img.pic{width:28px;height:28px}
+.card .ic img.pic,.offer .ic img.pic{width:40px;height:40px}
+.gslot .gi img.pic{width:40px;height:40px}
+#relicTip b img.pic{width:20px;height:20px;margin-right:2px}
+img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !important}   /* painted art: smooth scaling, never pixelated */
 .face svg{width:calc(40% + var(--lv)*5%);max-width:78%;filter:drop-shadow(0 2px 0 #0006)}
 .face .lv{position:absolute;right:6px;top:3px;font-weight:900;font-size:clamp(11px,3.4vw,15px);color:#fff;text-shadow:0 1px 2px #000}
 .face .pips{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:2px}
@@ -343,9 +353,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <div id="boardWrap"><div id="board"></div></div>
   <div id="items">
-    <button class="item" id="itSmash" title="Delete any tile. No turn used. (X)"><span class="ic">🔨</span><span><b>Smash</b><small></small></span></button>
-    <button class="item" id="itBlades" title="Place two tier-2 swords side by side. No turn used."><span class="ic">⚔️⚔️</span><span><b>Blades</b><small></small></span></button>
-    <button class="item" id="itPotions" title="Place two tier-2 potions side by side. No turn used."><span class="ic">🧪🧪</span><span><b>Potions</b><small></small></span></button>
+    <button class="item" id="itSmash" title="Delete any tile. No turn used. (X)"><span class="ic"><img src="icons/skin-hammer.webp" alt="" draggable="false"></span><span><b>Smash</b><small></small></span></button>
+    <button class="item" id="itBlades" title="Place two tier-2 swords side by side. No turn used."><span class="ic dbl"><img src="icons/tile-sword.webp" alt="" draggable="false"><img src="icons/tile-sword.webp" alt="" draggable="false"></span><span><b>Blades</b><small></small></span></button>
+    <button class="item" id="itPotions" title="Place two tier-2 potions side by side. No turn used."><span class="ic dbl"><img src="icons/tile-potion.webp" alt="" draggable="false"><img src="icons/tile-potion.webp" alt="" draggable="false"></span><span><b>Potions</b><small></small></span></button>
   </div>
   <div id="hint"></div>
   <div id="flash"></div>
@@ -405,6 +415,10 @@ const ICON = {
   aegis:`<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z" fill="currentColor"/><path d="M12 5.5v13M7.5 10.5h9" stroke="#0005" stroke-width="1.8" fill="none"/></svg>`,
   junk:`<svg viewBox="0 0 24 24"><path d="M12 3C7.3 3 4 6.4 4 10.6c0 2.6 1.3 4.3 3 5.2v3.7h10v-3.7c1.7-.9 3-2.6 3-5.2C20 6.4 16.7 3 12 3z" fill="currentColor"/><circle cx="9" cy="11" r="2.1" fill="#1b1520"/><circle cx="15" cy="11" r="2.1" fill="#1b1520"/><path d="M12 13.6l-1 2h2z" fill="#1b1520"/><path d="M9.5 19.5v-2M12 19.5v-2M14.5 19.5v-2" stroke="#1b1520" stroke-width="1.2"/></svg>`,
 };
+/* painted icons (icons/*.webp); the SVGs above stay as the no-image fallback */
+const PIC = (name, cls = 'pic') => `<img class="${cls}" src="icons/${name}.webp" alt="" draggable="false">`;
+const swordPic = k => PIC(SKINS[k] && SKINS[k].svg ? `skin-${k}` : 'tile-sword', 'tic');
+const tilePic = t => t === 'sword' ? swordPic(cos.weapon) : PIC(`tile-${t}`, 'tic');
 const MANA_MAX = 6, BOLT_DMG = 12;
 /* tile families: attack tiles hit; elements add an effect; wild & bomb bend the rules */
 const TYPE = {
@@ -692,7 +706,7 @@ const boardEl = $('#board'), els = new Map(), cellEls = [];
 for (let i = 0; i < N * N; i++) { const c = document.createElement('div'); c.className = 'cell'; c.style.setProperty('--x', i % N); c.style.setProperty('--y', (i / N) | 0); boardEl.append(c); cellEls.push(c); }
 function faceHTML(t) {
   const pips = t.t === 'junk' ? '' : `<div class="pips">${'<i></i>'.repeat(Math.min(t.l, 6))}</div>`;
-  const icon = t.t === 'sword' ? (SKINS[cos.weapon]?.svg || ICON.sword) : ICON[t.t];
+  const icon = tilePic(t.t);
   return `${icon}${t.t === 'junk' ? '' : `<span class="lv">${t.l}</span>`}${pips}`;
 }
 function styleTile(el, t) {
@@ -734,8 +748,9 @@ function crumble(el) {
 const cellRect = i => cellEls[i].getBoundingClientRect();
 
 /* ================= DOM: monster ================= */
-const spriteURL = name => `enemies/${name}.png`;
+const spriteURL = name => `enemies/hd/${name}.webp`;                        // painted cartoon sprites, 512px
 WORLDS.forEach(w => w.rooms.forEach(r => { new Image().src = spriteURL(r.enemy.sprite); }));   // preload so enemies never pop in
+Object.keys(TYPE).forEach(t => { new Image().src = `icons/tile-${t}.webp`; });                  // tile icons too
 const monsterEl = $('#monster');
 function mountMonster() {
   monsterEl.querySelector('.bob').innerHTML = `<img src="${spriteURL(F.enemy.sprite)}" alt="${F.enemy.name}" draggable="false">`;
@@ -800,8 +815,8 @@ function renderRelics() {
   const bar = $('#relicBar'), have = RUN.relics.join(',') + '|' + RUN.gearIds.join(',');
   if (bar.dataset.have === have) return;          // only rebuild when the set changes
   bar.dataset.have = have;
-  bar.innerHTML = RUN.gearIds.map(k => `<button class="rchip gear rar-${GEAR[k].rar}" data-gear="${k}" title="${GEAR[k].name}: ${GEAR[k].desc}" aria-label="${GEAR[k].name}">${GEAR[k].ic}</button>`).join('')
-    + RUN.relics.map(k => `<button class="rchip" data-relic="${k}" title="${RELICS[k].name}: ${RELICS[k].desc}" aria-label="${RELICS[k].name}">${RELICS[k].ic}</button>`).join('');
+  bar.innerHTML = RUN.gearIds.map(k => `<button class="rchip gear rar-${GEAR[k].rar}" data-gear="${k}" title="${GEAR[k].name}: ${GEAR[k].desc}" aria-label="${GEAR[k].name}">${PIC('gear-' + k)}</button>`).join('')
+    + RUN.relics.map(k => `<button class="rchip" data-relic="${k}" title="${RELICS[k].name}: ${RELICS[k].desc}" aria-label="${RELICS[k].name}">${PIC('relic-' + k)}</button>`).join('');
   bar.querySelectorAll('.rchip').forEach(b => b.onclick = e => { e.stopPropagation(); showRelicTip(b); });
   $('#relicTip').hidden = true;
 }
@@ -809,7 +824,7 @@ function showRelicTip(btn) {
   const tip = $('#relicTip'), k = btn.dataset.relic || btn.dataset.gear, D = btn.dataset.relic ? RELICS[k] : GEAR[k], same = !tip.hidden && tip.dataset.k === k;
   document.querySelectorAll('.rchip.on').forEach(c => c.classList.remove('on'));
   if (same) { tip.hidden = true; return; }
-  tip.dataset.k = k; tip.innerHTML = `<b>${D.ic} ${D.name}</b>${D.desc}`;
+  tip.dataset.k = k; tip.innerHTML = `<b>${PIC((btn.dataset.relic ? 'relic-' : 'gear-') + k)} ${D.name}</b>${D.desc}`;
   const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
   tip.style.top = Math.min(br.top - sr.top, sr.height - 80) + 'px'; tip.hidden = false; btn.classList.add('on');
   clearTimeout(relicTipTimer); relicTipTimer = setTimeout(() => { tip.hidden = true; btn.classList.remove('on'); }, 3000);
@@ -1420,7 +1435,7 @@ async function victory() {
 }
 function gearIcon(id, cls = 'ic') {
   const G = GEAR[id];
-  return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${G.ic}</div>`;
+  return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${PIC('gear-' + id)}</div>`;
 }
 function lootScreen(id, worn) {
   return new Promise(done => {
@@ -1441,7 +1456,7 @@ function relicScreen() {
   const heal = Math.ceil(RUN.maxHp * 0.4), before = RUN.hp; RUN.hp = Math.min(RUN.maxHp, RUN.hp + heal);
   const o = $('#relicPick');
   o.innerHTML = `<h2>Choose a relic</h2><p>🔥 Campfire: healed ${RUN.hp - before} HP (${RUN.hp}/${RUN.maxHp}).<br>Next: <b style="color:var(--bone)">${ROOMS[RUN.room + 1].enemy.name}</b></p>
-    <div class="cards">${opts.map(k => `<button class="card" data-k="${k}"><div class="ic">${RELICS[k].ic}</div><div><b>${RELICS[k].name}</b><span>${RELICS[k].desc}</span></div></button>`).join('')}</div>`;
+    <div class="cards">${opts.map(k => `<button class="card" data-k="${k}"><div class="ic">${PIC('relic-' + k)}</div><div><b>${RELICS[k].name}</b><span>${RELICS[k].desc}</span></div></button>`).join('')}</div>`;
   o.classList.remove('hidden');
   o.querySelectorAll('.card').forEach(b => b.onclick = () => {
     const k = b.dataset.k; RUN.relics.push(k);
@@ -1556,7 +1571,7 @@ function noGems() { const g = $('#gems'); shake(g, 4, 200); hint('Not enough �
 
 /* ================= marketplace (main menu) ================= */
 const ITEM_INFO = {
-  smash:   { ic: '🔨', name: 'Smash' },   blades: { ic: '⚔️⚔️', name: 'Blades' }, potions: { ic: '🧪🧪', name: 'Potions' },
+  smash:   { ic: '🔨', pic: 'skin-hammer', name: 'Smash' },   blades: { ic: '⚔️⚔️', pic: 'tile-sword', name: 'Blades' }, potions: { ic: '🧪🧪', pic: 'tile-potion', name: 'Potions' },
   undo:    { ic: '↶',  name: 'Undo' },    revive: { ic: '💖', name: 'Revive' },
 };
 const MARKET = {
@@ -1648,7 +1663,7 @@ function unequipGear(id) {
 function renderGear() {
   const o = $('#gearEd'), E = gear.equip, worn = equippedGear();
   const slot = (key, id, label) => id && GEAR[id]
-    ? `<button class="gslot rar-${GEAR[id].rar}" data-off="${id}" title="Unequip ${GEAR[id].name}"><span class="gi">${GEAR[id].ic}</span><b>${GEAR[id].name}</b><small>${label} · tap to remove</small></button>`
+    ? `<button class="gslot rar-${GEAR[id].rar}" data-off="${id}" title="Unequip ${GEAR[id].name}"><span class="gi">${PIC('gear-' + id)}</span><b>${GEAR[id].name}</b><small>${label} · tap to remove</small></button>`
     : `<button class="gslot empty${gearPick === key ? ' pick' : ''}" data-pick="${key}"><span class="gi">＋</span><small>${label}${gearPick === key ? ' · pick below' : ''}</small></button>`;
   const row = id => {
     const G = GEAR[id], on = worn.includes(id);
@@ -1713,7 +1728,7 @@ function renderMarket() {
         <button class="buy" data-tile="${k}" ${gems < K.cost ? 'disabled' : ''}>💎 ${K.cost}</button></div>`).join('');
   } else if (mTab === 'items') {
     body = MARKET.items.map(o => { const I = ITEM_INFO[o.item]; const unit = Math.round(o.cost / o.qty * 10) / 10;
-      return `<div class="offer"><div class="ic">${I.ic}</div><div class="tx"><b>${I.name} ×${o.qty}</b><span>${o.desc}</span>
+      return `<div class="offer"><div class="ic">${I.pic ? PIC(I.pic) : I.ic}</div><div class="tx"><b>${I.name} ×${o.qty}</b><span>${o.desc}</span>
         <em>Owned ${inv[o.item]}${COST[o.item] && COST[o.item] > unit ? ` · save ${Math.round((1 - unit / COST[o.item]) * 100)}% vs in-run` : ''}</em></div>
         <button class="buy" data-buy="${o.id}" ${gems < o.cost ? 'disabled' : ''}>💎 ${o.cost}</button></div>`; }).join('');
   } else if (mTab === 'boosts') {
@@ -1727,7 +1742,7 @@ function renderMarket() {
         ${done ? '<button class="buy owned" disabled>MAX</button>' : `<button class="buy" data-upg="${u.id}" ${gems < c ? 'disabled' : ''}>💎 ${c}</button>`}</div>`; }).join('');
   } else if (mTab === 'skins') {
     body = Object.entries(SKINS).map(([k, sk]) => { const owned = cos.owned.includes(k), on = cos.weapon === k;
-      const prev = `<div class="prev"><div class="tile${sk.flame ? ' flame' : ''}" data-t="sword" style="--lv:3"><div class="face">${sk.svg || ICON.sword}<span class="lv">3</span></div></div></div>`;
+      const prev = `<div class="prev"><div class="tile${sk.flame ? ' flame' : ''}" data-t="sword" style="--lv:3"><div class="face">${swordPic(k)}<span class="lv">3</span></div></div></div>`;
       return `<div class="offer">${prev}<div class="tx"><b>${sk.name}</b><span>${k === 'sword' ? 'The classic.' : 'Cosmetic: replaces the sword art on tiles and hits.'}</span>${on ? '<em>Equipped</em>' : ''}</div>
         ${on ? '<button class="buy owned" disabled>ON</button>' : owned ? `<button class="buy equip" data-equip="${k}">EQUIP</button>` : `<button class="buy" data-skin="${k}" ${gems < sk.cost ? 'disabled' : ''}>💎 ${sk.cost}</button>`}</div>`; }).join('');
   } else {
