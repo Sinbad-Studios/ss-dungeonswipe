@@ -566,6 +566,21 @@ function setGems(v) {
 }
 /* persistent inventory (bought in the marketplace) and next-run boosts */
 const load = (k, d) => { try { return { ...d, ...JSON.parse(store.get(k) || '{}') }; } catch (e) { return { ...d }; } };
+/* audio prefs: sound effects and music are toggled separately */
+let audioPref = load('dswipe_audio', { sfx: true, music: true });
+muted = !audioPref.sfx;
+const sfxLabel = () => audioPref.sfx ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+const musicLabel = () => audioPref.music ? '🎵 MUSIC ON' : '🎵 MUSIC OFF';
+function setAudio(k, v) {
+  audioPref[k] = v; store.set('dswipe_audio', JSON.stringify(audioPref));
+  muted = !audioPref.sfx;
+  const mb = $('#muteBtn'); if (mb) mb.textContent = audioPref.sfx || audioPref.music ? '🔊' : '🔇';
+}
+function audioButtons(prefix) {        // wires the Sound / Music toggles in a menu
+  const sb = $(`#${prefix}Sound`), mb = $(`#${prefix}Music`);
+  sb.onclick = () => { setAudio('sfx', !audioPref.sfx); sb.textContent = sfxLabel(); };
+  mb.onclick = () => { setAudio('music', !audioPref.music); mb.textContent = musicLabel(); };
+}
 const INV_KEY = 'dswipe_inv', BOOST_KEY = 'dswipe_boost', META_KEY = 'dswipe_meta';
 let inv = load(INV_KEY, { smash: 0, blades: 0, potions: 0, undo: 0, revive: 0 });
 let boost = load(BOOST_KEY, {});
@@ -1136,7 +1151,7 @@ const MUSIC = [
     if (!a || a.state !== 'running') return;
     if (!bus) setup(a);
     const want = +(app.dataset.world || 0), now = a.currentTime;
-    if (muted || document.hidden || !inRun()) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
+    if (!audioPref.music || document.hidden || !inRun()) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
     if (cur !== want && fadingTo === null) {
       fadingTo = want; bus.gain.cancelScheduledValues(now); bus.gain.setTargetAtTime(0, now, .12);
       setTimeout(() => {
@@ -1820,11 +1835,12 @@ function openPause() {
     <button class="btn" id="pResume">RESUME</button>
     <button class="btn alt" id="pRestart">RESTART WORLD</button>
     <button class="btn alt" id="pQuit">QUIT TO MAIN MENU</button>
-    <button class="btn alt" id="pSound">${muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'}</button>
+    <button class="btn alt" id="pSound">${sfxLabel()}</button>
+    <button class="btn alt" id="pMusic">${musicLabel()}</button>
     <p class="seed">Quitting or restarting ends this run. Gems you already earned are kept.</p>`;
   o.classList.remove('hidden');
   $('#pResume').onclick = closePause;
-  $('#pSound').onclick = () => { $('#muteBtn').click(); $('#pSound').textContent = muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'; };
+  audioButtons('p');
   const confirmBtn = (btn, label, act) => btn.onclick = () => {
     if (btn.dataset.armed) { act(); return; }
     btn.dataset.armed = 1; btn.textContent = label; btn.classList.remove('alt');
@@ -1871,7 +1887,8 @@ $('#itBlades').onclick = () => buyPair('sword');
 $('#itPotions').onclick = () => buyPair('potion');
 setGems(gems);
 $('#menuBtn').onclick = () => { if (paused) closePause(); else if (inRun()) openPause(); else showTitle(); };
-$('#muteBtn').onclick = () => { muted = !muted; $('#muteBtn').textContent = muted ? '🔇' : '🔊'; };
+$('#muteBtn').onclick = () => { const on = !(audioPref.sfx || audioPref.music); setAudio('sfx', on); setAudio('music', on); };   // quick mute-all
+setAudio('sfx', audioPref.sfx);   // sync the top-bar icon with saved prefs
 
 const params = new URLSearchParams(location.search);
 const daily = new Date().toISOString().slice(0, 10);
@@ -1887,11 +1904,12 @@ $('#gearBtn').onclick = () => { ac(); openGear(); };
 function openSettings() {
   const o = $('#settings');
   o.innerHTML = `<h2>Settings</h2>
-    <button class="btn alt" id="sSound">${muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'}</button>
+    <button class="btn alt" id="sSound">${sfxLabel()}</button>
+    <button class="btn alt" id="sMusic">${musicLabel()}</button>
     <button class="btn" id="sBack">BACK</button>
     <p class="seed">${$('#titleSeed').textContent}</p>`;
   o.classList.remove('hidden');
-  $('#sSound').onclick = () => { $('#muteBtn').click(); $('#sSound').textContent = muted ? '🔇 SOUND OFF' : '🔊 SOUND ON'; };
+  audioButtons('s');
   $('#sBack').onclick = () => o.classList.add('hidden');
 }
 /* ---- bottom tab bar: home (fight) + sub-screens; shown whenever the title screen is up ---- */
