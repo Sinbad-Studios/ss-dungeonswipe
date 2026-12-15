@@ -135,13 +135,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- board ---------- */
 #boardWrap{padding:4px 0 0}
-#board{position:relative;width:var(--bw);height:var(--bw);margin:0 auto;border-radius:16px;
+#board{--n:5;position:relative;width:var(--bw);height:var(--bw);margin:0 auto;border-radius:16px;
   background:linear-gradient(var(--floorDim),var(--floorDim)), var(--floor) center/cover, #150f1b;image-rendering:pixelated;border:2px solid #ffffff12;box-shadow:inset 0 4px 20px #0009, 0 10px 30px #0006}
 .cell,.tile{position:absolute;left:var(--gap);top:var(--gap);
-  width:calc((100% - 6*var(--gap))/5);height:calc((100% - 6*var(--gap))/5);
+  width:calc((100% - (var(--n) + 1)*var(--gap))/var(--n));height:calc((100% - (var(--n) + 1)*var(--gap))/var(--n));
   transform:translate(calc(var(--x)*(100% + var(--gap))), calc(var(--y)*(100% + var(--gap))))}
 .cell{border-radius:12px;background:#0000004d;box-shadow:inset 0 2px 6px #000a, 0 1px 0 #ffffff0d}
 .tile{transition:transform 95ms ease-out;z-index:1}
+#board[data-n="6"]{--gap:5px}
+#board[data-n="4"]{--gap:9px}
+/* fixed walls: raised stone blocks, tinted per world */
+.cell.wall{background:linear-gradient(160deg,var(--wallHi,#6b6175),var(--wallLo,#2e2836));border-radius:10px;
+  box-shadow:inset 0 3px 0 #ffffff30, inset 0 -5px 0 #0008, 0 3px 6px #000a;border:1px solid #0009}
+.cell.wall::after{content:'';position:absolute;inset:22%;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff10 0 4px,#0000 4px 9px)}
 .tile.pop{z-index:2}
 .face{width:100%;height:100%;border-radius:12px;display:grid;place-items:center;position:relative;
   background:linear-gradient(160deg, hsl(var(--h) var(--s) calc(40% + var(--lv)*3.5%)), hsl(var(--h) var(--s) calc(24% + var(--lv)*2%)));
@@ -228,6 +234,8 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 /* gear */
 .tile[data-t=vamp]{--h:340;--s:75%}
 .tile[data-t=aegis]{--h:210;--s:38%}
+.tile[data-t=thorn]{--h:95;--s:40%}.tile[data-t=herb]{--h:140;--s:50%}.tile[data-t=stone]{--h:30;--s:12%}
+.chip.def{background:#2c3a26;color:#cfe8b8}
 .rar-common{--rc:#b9b2c4}.rar-rare{--rc:#5fb8ff}.rar-epic{--rc:#c07cff}
 .rar{display:block;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
 .gslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
@@ -239,9 +247,26 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .gslot small{font-size:10px;color:var(--dim)}
 .gsec{width:100%;max-width:400px;text-align:left;font-size:12px;letter-spacing:.08em;color:var(--dim);margin:12px 0 2px}
 .offer.gear{border:1px solid var(--rc)}
+.offer.chest{border-width:2px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 22%,#2e2539),#231b2c)}
+.offer.chest .ic .chestsvg{width:44px;height:44px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--rc) 60%,transparent))}
+.offer .odds{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.offer .odds i{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:#0006;color:var(--rc,var(--dim));border:1px solid color-mix(in srgb,var(--rc,#888) 50%,transparent)}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px}
+.gcell{position:relative;aspect-ratio:1;border-radius:12px;padding:4px 3px;background:linear-gradient(#2e2539,#231b2c);border:2px solid var(--rc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--bone);cursor:pointer}
+.gcell .gi{width:48px;height:48px;display:grid;place-items:center}
+.gcell .gi img.pic{width:46px;height:46px}
+.gcell .gi.prev{transform:scale(.8)}
+.gcell b{font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gcell.worn{background:linear-gradient(#3b3120,#2a2117)}
+.gcell i{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--gold,#f2c14e);color:#2a1d10;font:900 12px/20px sans-serif;font-style:normal;box-shadow:0 1px 3px #0008}
+.gcell.sel{box-shadow:0 0 0 2px var(--torch),0 0 14px #ff9a3c99;transform:translateY(-2px)}
+.gdetail{width:100%;max-width:400px;margin:2px 0 4px;min-height:78px}
+.gdetail.empty{display:grid;place-items:center;border:2px dashed var(--line);border-radius:14px;color:var(--dim);font-size:12px}
+.gsec small{opacity:.7}
 .card.loot{border-color:var(--rc);box-shadow:0 0 28px color-mix(in srgb, var(--rc) 45%, transparent);animation:lootIn .45s cubic-bezier(.3,1.5,.6,1)}
 .card.loot .ic.mini{width:46px;height:46px;position:relative}
 @keyframes lootIn{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+#lootPick{z-index:46}   /* above the market, so chests can show their loot */
 .lootnote{font-size:12px;color:var(--dim);margin:10px 0 4px;max-width:320px}
 .rchip.gear{border-color:var(--rc)}
 #map i{position:relative}
@@ -251,6 +276,13 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 #app{--arena:url(bg/arena-0.png);--floor:url(bg/board-0.png);--floorDim:#0009}
 #app[data-world="1"]{--arena:url(bg/arena-1.png);--floor:url(bg/board-1.png);--floorDim:#000b}
 #app[data-world="2"]{--arena:url(bg/arena-2.png);--floor:url(bg/board-2.png);--floorDim:#0009}
+#app[data-world="3"]{--arena:url(bg/arena-3.png);--floor:url(bg/board-3.png);--floorDim:#000a;--wallHi:#3f8a8a;--wallLo:#173a40}
+#app[data-world="4"]{--arena:url(bg/arena-4.png);--floor:url(bg/board-4.png);--floorDim:#000a;--wallHi:#5a7a3a;--wallLo:#22301a}
+#app[data-world="5"]{--arena:url(bg/arena-5.png);--floor:url(bg/board-5.png);--floorDim:#0009;--wallHi:#a8803a;--wallLo:#4a3416}
+#app[data-world="6"]{--arena:url(bg/arena-6.png);--floor:url(bg/board-6.png);--floorDim:#0008;--wallHi:#7a5a3a;--wallLo:#33241a}
+#app[data-world="7"]{--arena:url(bg/arena-7.png);--floor:url(bg/board-7.png);--floorDim:#000a;--wallHi:#8a9ab8;--wallLo:#2e3648}
+#app[data-world="8"]{--arena:url(bg/arena-8.png);--floor:url(bg/board-8.png);--floorDim:#000a;--wallHi:#7a4a9a;--wallLo:#2e1a40}
+#app[data-world="9"]{--arena:url(bg/arena-9.png);--floor:url(bg/board-9.png);--floorDim:#000b;--wallHi:#5a3a8a;--wallLo:#140c24}
 .wtag{font-size:15px;margin-right:4px}
 #worldSel{display:flex;align-items:center;gap:8px;margin:10px 0 2px;width:100%;max-width:340px}
 .wArrow{width:38px;height:64px;border-radius:12px;background:var(--stone2);border:1px solid var(--line);font-size:14px;flex:none}
@@ -273,7 +305,7 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .mback{background:var(--stone2);border:1px solid var(--line);border-radius:10px;width:38px;height:36px;font-size:18px}
 .mgems{font-weight:900;color:#9be7ff;background:#0008;border:1px solid #9be7ff55;border-radius:10px;padding:7px 10px;font-size:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;width:100%;max-width:400px;margin-bottom:12px}
-.tabs button{flex:1 1 30%;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--stone);font-weight:800;font-size:12px;color:var(--dim);min-width:0}
+.tabs button{flex:1 1 22%;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--stone);font-weight:800;font-size:12px;color:var(--dim);min-width:0}
 .tabs button.on{background:var(--torch);color:#2a1206;border-color:var(--torch)}
 .offers{display:flex;flex-direction:column;gap:9px;width:100%;max-width:400px}
 .offer{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;border-radius:14px;background:linear-gradient(#2e2539,#231b2c);border:1px solid var(--line)}
@@ -290,6 +322,16 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .buy.owned{background:#3a3047;color:var(--dim);box-shadow:none}
 .mnote{font-size:11px;color:#6f6380;margin-top:14px;max-width:360px}
 .pips2{display:flex;gap:3px;margin-top:4px}.pips2 i{width:14px;height:5px;border-radius:3px;background:#ffffff1f}.pips2 i.on{background:var(--gold);box-shadow:0 0 6px #ffd35a88}
+.skfam{display:flex;flex-wrap:wrap;gap:5px;width:100%;margin-bottom:8px}
+.skfam button{flex:1 0 auto;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:#231b2c;color:var(--dim);font:800 11px/1 inherit;cursor:pointer}
+.skfam button.on{background:var(--torch);color:#2a1606;border-color:transparent}
+.skgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+.skcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:12px;background:linear-gradient(#2e2539,#231b2c);border:2px solid var(--line);text-align:center}
+.skcard.on{border-color:var(--gold,#f2c14e);box-shadow:0 0 10px #f2c14e55}
+.skcard b{font-size:12px}
+.skcard .prev{width:64px;height:64px;position:relative}
+.skcard .prev .tile{position:relative;left:auto;top:auto;width:64px;height:64px}
+.skcard .buy{width:100%}
 .offer .prev{width:46px;height:46px;flex:none;position:relative}
 .offer .prev .tile{position:relative;left:auto;top:auto;width:46px;height:46px;transform:none}
 .buy.equip{background:linear-gradient(#ffb14d,#e2722a);color:#2a1206;box-shadow:0 3px 0 #8a3a0e}
@@ -343,7 +385,7 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
       <div class="portrait"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#2c2336"/><path d="M20 8c1-4 6-5 9-3-3 0-5 2-6 4z" fill="#e2403f"/><path d="M8 22C8 13 13 8 20 8s12 5 12 14v10c0 3-5 5-12 5S8 35 8 32z" fill="#b8c0cc"/><path d="M20 8v29" stroke="#8a93a3" stroke-width="2"/><rect x="11" y="20" width="18" height="4" rx="2" fill="#1b1520"/><path d="M14 28h3m6 0h3m-12 3h3m6 0h3" stroke="#6d7585" stroke-width="1.5"/></svg></div>
       <div class="bars">
         <div class="bar" id="hBar"><i class="ghost"></i><i class="fill"></i><i class="oh"></i><span></span></div>
-        <div class="chips"><span class="chip oh" id="ohChip"></span><span class="chip poison hidden" id="poisonChip">☠ POISON</span></div>
+        <div class="chips"><span class="chip oh" id="ohChip"></span><span class="chip poison hidden" id="poisonChip">☠ POISON</span><span class="chip def hidden" id="defChip"></span></div>
       </div>
     </div>
     <button id="skill" title="Arcane Bolt (Space)"><span>BOLT<small>0/6</small></span></button>
@@ -354,7 +396,7 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
   <div id="boardWrap"><div id="board"></div></div>
   <div id="items">
     <button class="item" id="itSmash" title="Delete any tile. No turn used. (X)"><span class="ic"><img src="icons/skin-hammer.webp" alt="" draggable="false"></span><span><b>Smash</b><small></small></span></button>
-    <button class="item" id="itBlades" title="Place two tier-2 swords side by side. No turn used."><span class="ic dbl"><img src="icons/tile-sword.webp" alt="" draggable="false"><img src="icons/tile-sword.webp" alt="" draggable="false"></span><span><b>Blades</b><small></small></span></button>
+    <button class="item" id="itBlades" title="Place two tier-2 attack tiles side by side. No turn used."><span class="ic dbl"><img src="icons/tile-sword.webp" alt="" draggable="false"><img src="icons/tile-sword.webp" alt="" draggable="false"></span><span><b>Blades</b><small></small></span></button>
     <button class="item" id="itPotions" title="Place two tier-2 potions side by side. No turn used."><span class="ic dbl"><img src="icons/tile-potion.webp" alt="" draggable="false"><img src="icons/tile-potion.webp" alt="" draggable="false"></span><span><b>Potions</b><small></small></span></button>
   </div>
   <div id="hint"></div>
@@ -393,7 +435,15 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 <script>
 (() => {
 'use strict';
-const N = 5, MAXL = 10, SLIDE = 100;
+let N = 5;                       // board size: set per room from its layout (4, 5 or 6)
+let WALL = [];                   // fixed wall cells for the current room (true = wall)
+const MAXL = 10, SLIDE = 100;
+/* room layouts: rows of o (empty), x (fixed wall), b (boulder: a junk tile that slides but never merges) */
+function parseLayout(L) {
+  const rows = L || ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo'], n = rows.length, walls = [], boulders = [];
+  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'x') walls[y * n + x] = true; else if (c === 'b') boulders.push(y * n + x); }));
+  return { n, walls, boulders };
+}
 const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -418,12 +468,12 @@ const ICON = {
 /* painted icons (icons/*.webp); the SVGs above stay as the no-image fallback */
 const PIC = (name, cls = 'pic') => `<img class="${cls}" src="icons/${name}.webp" alt="" draggable="false">`;
 const swordPic = k => PIC(SKINS[k] && SKINS[k].svg ? `skin-${k}` : 'tile-sword', 'tic');
-const tilePic = t => t === 'sword' ? swordPic(cos.weapon) : PIC(`tile-${t}`, 'tic');
+const tilePic = t => t === 'sword' ? swordPic(cos.weapon) : PIC(cos.tile?.[t] ? `skin-${t}-${cos.tile[t]}` : `tile-${t}`, 'tic');
 const MANA_MAX = 6, BOLT_DMG = 12;
 /* tile families: attack tiles hit; elements add an effect; wild & bomb bend the rules */
 const TYPE = {
   sword: { cat: 'attack' }, fire: { cat: 'attack', el: 'fire' }, ice: { cat: 'attack', el: 'ice' }, storm: { cat: 'attack', el: 'storm' }, venom: { cat: 'attack', el: 'venom' },
-  potion: { cat: 'potion' }, aegis: { cat: 'potion' }, vamp: { cat: 'attack' }, mana: { cat: 'mana' }, wild: { cat: 'wild' }, bomb: { cat: 'bomb' }, junk: { cat: 'junk' },
+  potion: { cat: 'potion' }, aegis: { cat: 'potion', def: true }, thorn: { cat: 'potion', def: true }, herb: { cat: 'potion', def: true }, stone: { cat: 'potion', def: true }, vamp: { cat: 'attack' }, mana: { cat: 'mana' }, wild: { cat: 'wild' }, bomb: { cat: 'bomb' }, junk: { cat: 'junk' },
 };
 const isAtk = t => TYPE[t]?.cat === 'attack';
 const EL = {
@@ -439,33 +489,53 @@ const elemMult = (el, e, pot = 1) => { if (!el) return 1; const raw = e.weak ===
 /* ---- tile bag: spawns are drawn from the player's 10-slot bag, shuffled like a deck ---- */
 const BAG_SIZE = 10;
 const TILE_KINDS = {
-  sword1:  { t: 'sword',  l: 1, name: 'Sword I',    free: true, desc: 'Merge two for a 3-damage hit.' },
-  sword2:  { t: 'sword',  l: 2, name: 'Sword II',   cost: 40,   desc: 'Spawns at tier 2: one merge is a 6-damage hit.' },
-  sword3:  { t: 'sword',  l: 3, name: 'Sword III',  cost: 120,  desc: 'Spawns at tier 3: merge two for a 12-damage hit.' },
+  sword1:  { t: 'sword',  l: 1, name: 'Attack I',    free: true, desc: 'Merge two for a 3-damage hit.' },
+  sword2:  { t: 'sword',  l: 2, name: 'Attack II',   cost: 200,   desc: 'Spawns at tier 2: one merge is a 6-damage hit.' },
+  sword3:  { t: 'sword',  l: 3, name: 'Attack III',  cost: 600,  desc: 'Spawns at tier 3: merge two for a 12-damage hit.' },
   potion1: { t: 'potion', l: 1, name: 'Potion I',   free: true, desc: 'Merge two to heal 4.' },
-  potion2: { t: 'potion', l: 2, name: 'Potion II',  cost: 30,   desc: 'Spawns at tier 2: merge two to heal 7.' },
-  potion3: { t: 'potion', l: 3, name: 'Potion III', cost: 90,   desc: 'Spawns at tier 3: merge two to heal 13.' },
-  mana1:   { t: 'mana',   l: 1, name: 'Mana I',     cost: 30,   desc: `Merge two for +2 mana. ${MANA_MAX} mana casts Arcane Bolt.` },
-  mana2:   { t: 'mana',   l: 2, name: 'Mana II',    cost: 70,   desc: `Spawns at tier 2: merge two for +4 mana.` },
-  fire1:   { t: 'fire',   l: 1, name: 'Ember Blade I',  cost: 50,  desc: '🔥 Hits and burns: the enemy loses (tier) HP per swipe for 3 swipes.' },
-  fire2:   { t: 'fire',   l: 2, name: 'Ember Blade II', cost: 130, desc: '🔥 Spawns at tier 2. Hits and burns.' },
-  ice1:    { t: 'ice',    l: 1, name: 'Frost Blade I',  cost: 50,  desc: '❄️ Hits and chills: pushes the enemy attack back 1 swipe.' },
-  ice2:    { t: 'ice',    l: 2, name: 'Frost Blade II', cost: 130, desc: '❄️ Spawns at tier 2. Hits and chills.' },
-  storm1:  { t: 'storm',  l: 1, name: 'Storm Blade I',  cost: 60,  desc: '⚡ Hits that pierce armor and ward.' },
-  storm2:  { t: 'storm',  l: 2, name: 'Storm Blade II', cost: 150, desc: '⚡ Spawns at tier 2. Pierces armor and ward.' },
-  venom1:  { t: 'venom',  l: 1, name: 'Venom Fang I',   cost: 50,  desc: '🐍 Half-damage hit that stacks venom: the enemy loses that much HP every swipe and can\'t regenerate.' },
-  venom2:  { t: 'venom',  l: 2, name: 'Venom Fang II',  cost: 130, desc: '🐍 Spawns at tier 2. Stacks more venom.' },
-  wild1:   { t: 'wild',   l: 1, name: 'Wild',           cost: 80,  desc: '🃏 Merges with any tile of the same tier and becomes that type.' },
-  bomb1:   { t: 'bomb',   l: 1, name: 'Bomb',           cost: 45,  desc: '💣 Merge two to explode: clears the 8 tiles around it and hits for each one.' },
+  potion2: { t: 'potion', l: 2, name: 'Potion II',  cost: 150,   desc: 'Spawns at tier 2: merge two to heal 7.' },
+  potion3: { t: 'potion', l: 3, name: 'Potion III', cost: 450,   desc: 'Spawns at tier 3: merge two to heal 13.' },
+  mana1:   { t: 'mana',   l: 1, name: 'Mana I',     cost: 150,   desc: `Merge two for +2 mana. ${MANA_MAX} mana casts Arcane Bolt.` },
+  mana2:   { t: 'mana',   l: 2, name: 'Mana II',    cost: 350,   desc: `Spawns at tier 2: merge two for +4 mana.` },
+  fire1:   { t: 'fire',   l: 1, name: 'Fire I',  cost: 250,  desc: '🔥 Hits and burns: the enemy loses (tier) HP per swipe for 3 swipes.' },
+  fire2:   { t: 'fire',   l: 2, name: 'Fire II', cost: 650, desc: '🔥 Spawns at tier 2. Hits and burns.' },
+  ice1:    { t: 'ice',    l: 1, name: 'Ice I',  cost: 250,  desc: '❄️ Hits and chills: pushes the enemy attack back 1 swipe.' },
+  ice2:    { t: 'ice',    l: 2, name: 'Ice II', cost: 650, desc: '❄️ Spawns at tier 2. Hits and chills.' },
+  storm1:  { t: 'storm',  l: 1, name: 'Storm I',  cost: 300,  desc: '⚡ Hits that pierce armor and ward.' },
+  storm2:  { t: 'storm',  l: 2, name: 'Storm II', cost: 750, desc: '⚡ Spawns at tier 2. Pierces armor and ward.' },
+  venom1:  { t: 'venom',  l: 1, name: 'Venom I',   cost: 250,  desc: '🐍 Half-damage hit that stacks venom: the enemy loses that much HP every swipe and can\'t regenerate.' },
+  venom2:  { t: 'venom',  l: 2, name: 'Venom II',  cost: 650, desc: '🐍 Spawns at tier 2. Stacks more venom.' },
+  wild1:   { t: 'wild',   l: 1, name: 'Wild',           cost: 400,  desc: '🃏 Merges with any tile of the same tier and becomes that type.' },
+  bomb1:   { t: 'bomb',   l: 1, name: 'Bomb',           cost: 225,  desc: '💣 Merge two to explode: clears the 8 tiles around it and hits for each one.' },
+  // defensive tiles: merge two for the full effect, or merge with a Potion of the same tier for half the effect plus a heal
+  aegis1:  { t: 'aegis',  l: 1, name: 'Aegis Shield I',     cost: 275,  desc: '🛡️ Merge two for a 3 × tier shield that soaks hits. Merges with a Potion: half shield plus a heal.' },
+  aegis2:  { t: 'aegis',  l: 2, name: 'Aegis Shield II',    cost: 650, desc: '🛡️ Spawns at tier 2. Bigger shields.' },
+  thorn1:  { t: 'thorn',  l: 1, name: 'Thorn Bark I',       cost: 275,  desc: '🌵 Merge two to grow thorns: the next enemy attack hurts it for 2 × tier. Merges with a Potion: half thorns plus a heal.' },
+  thorn2:  { t: 'thorn',  l: 2, name: 'Thorn Bark II',      cost: 650, desc: '🌵 Spawns at tier 2. Sharper thorns.' },
+  herb1:   { t: 'herb',   l: 1, name: 'Cleansing Herb I',   cost: 250,  desc: '🌿 Merge two to cure poison and burn, and block poison, burn and curse for 2 attacks. Merges with a Potion: 1 attack plus a heal.' },
+  herb2:   { t: 'herb',   l: 2, name: 'Cleansing Herb II',  cost: 600, desc: '🌿 Spawns at tier 2. Cures and protects.' },
+  stone1:  { t: 'stone',  l: 1, name: 'Stoneskin I',        cost: 275,  desc: '🪨 Merge two: enemy hits deal (tier) less damage for the next 2 attacks. Merges with a Potion: half armor plus a heal.' },
+  stone2:  { t: 'stone',  l: 2, name: 'Stoneskin II',       cost: 650, desc: '🪨 Spawns at tier 2. Tougher skin.' },
   // drop-only tiles: never sold, found as gear
-  storm3:  { t: 'storm',  l: 3, name: 'Storm Blade III', dropOnly: true, desc: '⚡ Spawns at tier 3. Pierces armor and ward.' },
+  storm3:  { t: 'storm',  l: 3, name: 'Storm III', dropOnly: true, desc: '⚡ Spawns at tier 3. Pierces armor and ward.' },
   vamp1:   { t: 'vamp',   l: 1, name: 'Vampire Blade',   dropOnly: true, desc: '🩸 An attack tile whose hits heal you its tier in HP.' },
-  aegis1:  { t: 'aegis',  l: 1, name: 'Aegis',           dropOnly: true, desc: '🛡️ Merge two for 3 × tier overheal. A shield: it does not cure.' },
+  fire3:   { t: 'fire',   l: 3, name: 'Fire III', dropOnly: true, desc: '🔥 Spawns at tier 3. Big burns.' },
+  ice3:    { t: 'ice',    l: 3, name: 'Ice III', dropOnly: true, desc: '❄️ Spawns at tier 3. Deep chills.' },
+  venom3:  { t: 'venom',  l: 3, name: 'Venom III',  dropOnly: true, desc: '🐍 Spawns at tier 3. Heavy venom.' },
+  aegis3:  { t: 'aegis',  l: 3, name: 'Aegis Shield III',   dropOnly: true, desc: '🛡️ Spawns at tier 3. Huge shields.' },
+  thorn3:  { t: 'thorn',  l: 3, name: 'Thorn Bark III',     dropOnly: true, desc: '🌵 Spawns at tier 3. Brutal thorns.' },
+  herb3:   { t: 'herb',   l: 3, name: 'Cleansing Herb III', dropOnly: true, desc: '🌿 Spawns at tier 3. Blocks ailments for 3 attacks.' },
+  stone3:  { t: 'stone',  l: 3, name: 'Stoneskin III',      dropOnly: true, desc: '🪨 Spawns at tier 3. Granite skin.' },
 };
 const DEFAULT_BAG = ['sword1', 'sword1', 'sword1', 'sword1', 'sword1', 'sword1', 'sword2', 'potion1', 'potion1', 'potion1'];
 
 /* ---- gear: each enemy drops one random item the first time it is beaten; kept forever ---- */
-const RARITY = { common: { name: 'Common', w: [60, 0] }, rare: { name: 'Rare', w: [32, 70] }, epic: { name: 'Epic', w: [8, 30] } };   // w: [normal enemy, boss]
+const RARITY = { common: { name: 'Common', w: [60, 0, 70, 0] }, rare: { name: 'Rare', w: [32, 70, 25, 75] }, epic: { name: 'Epic', w: [8, 30, 5, 25] } };   // w: [normal enemy, boss, common chest, rare chest]
+/* gear chests sold in the market: one random gear item you don't own yet, from the same pool enemies drop from */
+const CHESTS = [
+  { id: 'common', col: 2, name: 'Common Chest', cost: 300, desc: 'One random gear item you don\'t own yet.' },
+  { id: 'rare',   col: 3, name: 'Rare Chest',   cost: 800, desc: 'One random gear item, always Rare or better.', strict: true },
+];
 const SLOTNAME = { ring: 'Ring', armor: 'Armor', tile: 'Tile' };
 const gTile = (k, rar) => ({ slot: 'tile', tile: k, rar, name: `${TILE_KINDS[k].dropOnly ? '' : '+1 '}${TILE_KINDS[k].name}`, desc: TILE_KINDS[k].desc });
 const GEAR = {
@@ -486,23 +556,49 @@ const GEAR = {
   wardRobe:    { slot: 'armor', ic: '👘', rar: 'rare',   name: 'Warded Robe',     desc: 'Start every fight with 6 overheal.',        fx: { startOh: 6 } },
   dragonscale: { slot: 'armor', ic: '🐉', rar: 'epic',   name: 'Dragonscale',     desc: 'Enemy hits deal 3 less damage. Immune to burn.', fx: { armor: 3, burnImmune: true } },
   t_fire2:  gTile('fire2', 'rare'),  t_ice2: gTile('ice2', 'rare'), t_storm2: gTile('storm2', 'rare'), t_sword3: gTile('sword3', 'rare'),
-  t_vamp:   gTile('vamp1', 'epic'),  t_aegis: gTile('aegis1', 'epic'), t_storm3: gTile('storm3', 'epic'),
+  t_vamp:   gTile('vamp1', 'epic'),  t_aegis: gTile('aegis3', 'epic'), t_storm3: gTile('storm3', 'epic'),
+  // worlds 4-10: counters to the new abilities, then stronger takes on the classics
+  hawkRing:    { slot: 'ring',  ic: '🦅', rar: 'rare',   name: 'Hawkeye Ring',     desc: 'Your hits never miss, even against dodgers.',  fx: { trueAim: true } },
+  groundBand:  { slot: 'ring',  ic: '🪨', rar: 'rare',   name: 'Grounding Band',   desc: 'Enemies can\'t burn your mana.',              fx: { manaGuard: true } },
+  scavRing:    { slot: 'ring',  ic: '🧲', rar: 'common', name: "Scavenger's Charm", desc: 'Summoned boulders fail half the time.',     fx: { junkResist: .5 } },
+  tideRing:    { slot: 'ring',  ic: '🌊', rar: 'common', name: 'Tidal Ring',       desc: 'Ice hits deal +3 damage.',                     fx: { elem: { ice: 3 } } },
+  sunRing:     { slot: 'ring',  ic: '☀️', rar: 'rare',   name: 'Sunstone Ring',    desc: 'Fire hits deal +4 damage.',                    fx: { elem: { fire: 4 } } },
+  voltBand:    { slot: 'ring',  ic: '🔋', rar: 'rare',   name: 'Volt Band',        desc: 'Storm hits deal +4 damage.',                   fx: { elem: { storm: 4 } } },
+  toxinRing:   { slot: 'ring',  ic: '☠️', rar: 'rare',   name: 'Toxin Loop',       desc: 'Venom hits stack +2 extra venom.',             fx: { venomPlus: 2 } },
+  vialRing:    { slot: 'ring',  ic: '🧪', rar: 'rare',   name: "Alchemist's Loop", desc: 'Potion merges heal +50%.',                     fx: { potionMult: 1.5 } },
+  bloodRing:   { slot: 'ring',  ic: '🩸', rar: 'rare',   name: 'Bloodstone Ring',  desc: 'Every attack hit heals 1 HP.',                  fx: { leech: 1 } },
+  arcRing:     { slot: 'ring',  ic: '🌀', rar: 'epic',   name: 'Arcane Coil',      desc: 'Mana merges give +2 extra mana.',              fx: { manaPlus: 2 } },
+  chronoRing:  { slot: 'ring',  ic: '⏱️', rar: 'epic',   name: 'Chrono Ring',      desc: 'Enemies attack 1 swipe later. Combo cap +0.5.', fx: { cdPlus: 1, comboCap: .5 } },
+  maestroBand: { slot: 'ring',  ic: '🎼', rar: 'epic',   name: "Maestro's Band",   desc: 'Combo multiplier cap +1.',                     fx: { comboCap: 1 } },
+  voidRing:    { slot: 'ring',  ic: '🌌', rar: 'epic',   name: 'Void Signet',      desc: 'Fire, ice and storm hits deal +2 damage.',     fx: { elem: { fire: 2, ice: 2, storm: 2 } } },
+  gauntlets:   { slot: 'armor', ic: '🧤', rar: 'rare',   name: 'Padded Gauntlets', desc: 'Immune to spikes. Enemy hits deal 1 less damage.', fx: { spikeImmune: true, armor: 1 } },
+  mossCloak:   { slot: 'armor', ic: '🌿', rar: 'common', name: 'Mossy Cloak',      desc: '+10 max HP.',                                  fx: { maxHp: 10 } },
+  coralMail:   { slot: 'armor', ic: '🪸', rar: 'common', name: 'Coral Mail',       desc: '+6 max HP. Enemy hits deal 1 less damage.',    fx: { maxHp: 6, armor: 1 } },
+  brassPlate:  { slot: 'armor', ic: '⚙️', rar: 'rare',   name: 'Brass Plate',      desc: 'Hits deal 2 less damage. +10 max HP.',         fx: { armor: 2, maxHp: 10 } },
+  silkVest:    { slot: 'armor', ic: '🕸️', rar: 'rare',   name: 'Spider-silk Vest', desc: 'Start every fight with 10 overheal.',          fx: { startOh: 10 } },
+  mantisShell: { slot: 'armor', ic: '🦗', rar: 'rare',   name: 'Mantis Carapace',  desc: 'Hits deal 2 less damage. Immune to spikes.',   fx: { armor: 2, spikeImmune: true } },
+  archRobe:    { slot: 'armor', ic: '📜', rar: 'epic',   name: "Archivist's Robe", desc: '+1 mana per mana merge, 8 overheal at the start, hits deal 1 less.', fx: { manaPlus: 1, startOh: 8, armor: 1 } },
+  titanMail:   { slot: 'armor', ic: '🗿', rar: 'epic',   name: 'Titan Mail',       desc: '+30 max HP. Hits deal 2 less damage.',         fx: { maxHp: 30, armor: 2 } },
+  voidPlate:   { slot: 'armor', ic: '🌑', rar: 'epic',   name: 'Void Plate',       desc: 'Enemy hits deal 4 less damage.',               fx: { armor: 4 } },
+  t_venom2: gTile('venom2', 'rare'), t_potion3: gTile('potion3', 'rare'),
+  t_fire3:  gTile('fire3', 'epic'),  t_ice3: gTile('ice3', 'epic'), t_venom3: gTile('venom3', 'epic'),
+  t_thorn3: gTile('thorn3', 'rare'), t_herb3: gTile('herb3', 'rare'), t_stone3: gTile('stone3', 'epic'),
 };
 
 const WORLDS = [
-  { name:'Dungeon Depths', ic:'🏰', gems:{ room:5, boss:15 }, rooms:[
+  { name:'Dungeon Depths', ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
     { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:16, atk:0, cd:Infinity },
-      types:['attack'], tip:'Merge two <b>swords</b> to strike. This slime won\'t fight back.' },
+      types:['attack'], tip:'Merge two <b>attack tiles</b> to strike. This slime won\'t fight back.' },
     { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
       tip:'It attacks on a countdown. Extra healing becomes <b>overheal</b>.' },
     { enemy:{ name:'Plague Rat', weak:'storm', sprite:'plague-rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] },
       tip:'<b>Poison</b> drains 1 HP per swipe. Merge a <b>potion</b> to cure.' },
     { enemy:{ name:'Hex Witch', weak:'storm', sprite:'hex-witch', color:'#b37ad8', hp:52, atk:5, cd:4, abilities:['curse'] },
-      tip:'Her <b>curse</b> knocks your best sword down a tier. Spend big swords fast.' },
+      tip:'Her <b>curse</b> knocks your best attack tile down a tier. Spend big ones fast.' },
     { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
-      tip:'BOSS · <b>Armored</b>: only tier-3 swords break through.' },
+      tip:'BOSS · <b>Armored</b>: only tier-3 attacks break through.' },
   ]},
-  { name:'Frozen Crypt', ic:'❄️', gems:{ room:8, boss:25 }, rooms:[
+  { name:'Frozen Crypt', ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
     { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 },
       tip:'A new world: same rules, tougher foes.' },
     { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] },
@@ -510,11 +606,11 @@ const WORLDS = [
     { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] },
       tip:'<b>Enrage</b>: each attack hits 1 harder. End it fast.' },
     { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] },
-      tip:'Her <b>curse</b> knocks your best sword down a tier.' },
+      tip:'Her <b>curse</b> knocks your best attack tile down a tier.' },
     { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true },
       tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
   ]},
-  { name:'Ember Forge', ic:'🌋', gems:{ room:12, boss:40 }, rooms:[
+  { name:'Ember Forge', ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
     { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
       tip:'<b>Burn</b>: 2 damage per swipe for 3 swipes. Potions put it out.' },
     { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
@@ -524,7 +620,90 @@ const WORLDS = [
     { enemy:{ name:'Ash Witch', weak:'storm', sprite:'ash-witch', color:'#c0705a', hp:78, atk:7, cd:4, abilities:['curse','burn'] },
       tip:'Curses <b>and</b> burns. Save a potion.' },
     { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
-      tip:'BOSS · Armored, burning and enraged. Only tier-3 swords hurt.' },
+      tip:'BOSS · Armored, burning and enraged. Only tier-3 attacks hurt.' },
+  ]},  { name:'Sunken Grotto', ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
+    { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooox','ooooo','ooooo','ooooo','xoooo'],
+      tip:'<b>Coral walls</b> never move. Tiles stop against them.' },
+    { enemy:{ name:'Angler Eel', weak:'storm', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','oxooo','ooooo','oooxo','ooooo'],
+      tip:'It <b>drains</b> HP. Work around the walls.' },
+    { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['xoooo','ooooo','ooxoo','ooooo','oooox'],
+      tip:'<b>Spiked</b>: every hit that lands costs you 1 HP. Hit big, not often.' },
+    { enemy:{ name:'Siren', weak:'storm', sprite:'siren', color:'#3fb8b0', hp:90, atk:7, cd:4, abilities:['curse'] }, layout:['ooxoo','ooooo','ooooo','ooooo','xooox'],
+      tip:'Her <b>curse</b> knocks your best attack tile down a tier.' },
+    { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
+      tip:'BOSS · Spiked and enraged. Land few, heavy hits.' },
+  ]},
+  { name:'Rotting Bog', ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
+    { enemy:{ name:'Bog Toad', weak:'fire', sprite:'bog-toad', color:'#6f8a3a', hp:66, atk:6, cd:3, abilities:['poison'] }, layout:['ooooo','obooo','ooooo','ooobo','ooooo'],
+      tip:'<b>Boulders</b> slide but never merge. Smash them or work around them.' },
+    { enemy:{ name:'Spore Shroom', weak:'fire', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'],
+      tip:'Every 3rd attack it <b>summons a boulder</b> onto the board (never more than 3).' },
+    { enemy:{ name:'Leech Swarm', weak:'storm', sprite:'leech-swarm', color:'#8a2a3a', hp:92, atk:7, cd:3, regen:2, abilities:['drain','regen'] }, layout:['ooooo','ooboo','ooooo','obobo','ooooo'],
+      tip:'Drains you and <b>regenerates</b>. Keep up the pressure.' },
+    { enemy:{ name:'Swamp Hag', weak:'fire', sprite:'swamp-hag', color:'#5a8a4a', hp:104, atk:8, cd:4, abilities:['curse','summon'] }, layout:['booob','ooooo','ooooo','ooooo','boooo'],
+      tip:'Curses your attack tiles and fills the bog with boulders.' },
+    { enemy:{ name:'Rotting Treant', weak:'fire', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'],
+      tip:'BOSS · Summons boulders and regrows 3 HP a swipe.' },
+  ]},
+  { name:'Clockwork Citadel', ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
+    { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2 }, layout:['oooooo','oooooo','oooooo','oooooo','oooooo','oooooo'],
+      tip:'A <b>big 6×6 board</b>. Armored: tier-2 attacks and up break through.' },
+    { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'],
+      tip:'Steam <b>burns</b>. Potions put it out.' },
+    { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage'] }, layout:['xooooo','oooooo','ooxooo','oooooo','oooooo','ooooox'],
+      tip:'<b>Enraged</b>: each attack hits 1 harder.' },
+    { enemy:{ name:'Tinker Gnome', weak:'storm', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon'] }, layout:['ooxooo','oooooo','booooo','oooooo','oooooo','oooxoo'],
+      tip:'Spiked gadgets and summoned scrap.' },
+    { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage'] }, layout:['oooooo','oooooo','ooxxoo','ooxooo','oooooo','oooooo'],
+      tip:'BOSS · Armored, spiked and enraged. Tier-3 attacks only.' },
+  ]},
+  { name:'Shrunken Garden', ic:'🐞', gems:{ room:72, boss:240 }, rooms:[
+    { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:60, atk:7, cd:3 }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'A <b>tiny 4×4 board</b>: every swipe counts.' },
+    { enemy:{ name:'Dew Spider', weak:'fire', sprite:'dew-spider', color:'#5ab04a', hp:70, atk:8, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'<b>Poison</b> drains 1 HP per swipe. A potion cures it.' },
+    { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:80, atk:8, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'Armored: tier-2 attacks and up break through.' },
+    { enemy:{ name:'Wasp Queen', weak:'ice', sprite:'wasp-queen', color:'#e8c03a', hp:92, atk:9, cd:4, abilities:['poison','drain'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'Poisons <b>and</b> drains. Keep a potion close.' },
+    { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:170, atk:13, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'BOSS · Enraged and cursing, on a tiny board.' },
+  ]},
+  { name:'Storm Spire', ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
+    { enemy:{ name:'Storm Harpy', weak:'ice', sprite:'storm-harpy', color:'#7a9ac8', hp:100, atk:8, cd:3, abilities:['dodge'] }, layout:['ooooo','oxobo','ooooo','oooxo','ooooo'],
+      tip:'<b>Dodges</b> 1 in 5 hits. Arcane Bolt never misses.' },
+    { enemy:{ name:'Cloud Wisp', weak:'fire', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'],
+      tip:'Slippery and it regenerates.' },
+    { enemy:{ name:'Thunder Hawk', weak:'ice', sprite:'thunder-hawk', color:'#3a8ae8', hp:130, atk:9, cd:3, abilities:['dodge','enrage'] }, layout:['ooooo','ooooo','ooooo','ooooo','ooooo'],
+      tip:'Dodges and gets angrier with every attack.' },
+    { enemy:{ name:'Sky Golem', weak:'venom', sprite:'sky-golem', color:'#d8dce8', hp:145, atk:10, cd:4, wardAmt:12, armored:3, abilities:['ward'] }, layout:['ooxoo','ooooo','ooooo','ooooo','ooxoo'],
+      tip:'Armored and <b>warded</b>. Venom eats through.' },
+    { enemy:{ name:'Tempest Roc', weak:'ice', sprite:'tempest-roc', color:'#2a6ad8', hp:260, atk:14, cd:5, boss:true, abilities:['dodge','enrage','curse'] }, layout:['xooox','ooooo','ooboo','ooooo','ooooo'],
+      tip:'BOSS · Dodging, enraged and cursing.' },
+  ]},
+  { name:'Arcane Library', ic:'📚', gems:{ room:90, boss:300 }, rooms:[
+    { enemy:{ name:'Living Tome', weak:'fire', sprite:'living-tome', color:'#8a4ac8', hp:115, atk:8, cd:3, abilities:['manaburn'] }, layout:['oooooo','oxxooo','oooooo','oooooo','ooooxo','oooooo'],
+      tip:'It <b>burns your mana</b> when it attacks. Cast Arcane Bolt early.' },
+    { enemy:{ name:'Ink Blob', weak:'storm', sprite:'ink-blob', color:'#2a2a3a', hp:130, atk:9, cd:3, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'],
+      tip:'Inky regeneration and poison.' },
+    { enemy:{ name:'Arcane Owl', weak:'storm', sprite:'arcane-owl', color:'#9a6ad8', hp:150, atk:10, cd:4, abilities:['manaburn','dodge'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'],
+      tip:'Burns mana and dodges hits.' },
+    { enemy:{ name:'Spell Mimic', weak:'fire', sprite:'spell-mimic', color:'#a86a3a', hp:165, atk:10, cd:4, abilities:['summon','curse'] }, layout:['booooo','oooooo','ooxooo','oooxoo','oooooo','oooooo'],
+      tip:'Summons boulders and curses your attack tiles.' },
+    { enemy:{ name:'Grand Archivist', weak:'fire', sprite:'grand-archivist', color:'#c8a8f0', hp:300, atk:15, cd:5, wardAmt:15, boss:true, abilities:['manaburn','ward','curse'] }, layout:['oooooo','xxoooo','oooooo','oooooo','ooooxo','oooooo'],
+      tip:'BOSS · Wards, curses and burns mana.' },
+  ]},
+  { name:'The Void Throne', ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
+    { enemy:{ name:'Void Eye', weak:'storm', sprite:'void-eye', color:'#a84ae8', hp:130, atk:9, cd:3, abilities:['curse','manaburn'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'The Void bends the board. 4×4 here.' },
+    { enemy:{ name:'Shade Wraith', weak:'fire', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
+      tip:'Drains and dodges.' },
+    { enemy:{ name:'Star Jelly', weak:'storm', sprite:'star-jelly', color:'#c87ae8', hp:170, atk:10, cd:4, regen:3, abilities:['spikes','regen'] }, layout:['oooooo','oboobo','oooooo','oooooo','oooobo','oooooo'],
+      tip:'Spiked and regenerating, on a 6×6 full of boulders.' },
+    { enemy:{ name:'Chaos Knight', weak:'ice', sprite:'chaos-knight', color:'#6a2a8a', hp:190, atk:11, cd:4, armored:3, abilities:['burn','enrage'] }, layout:['ooooo','ooooo','boxob','ooooo','ooooo'],
+      tip:'Armored, burning and enraged.' },
+    { enemy:{ name:'Void Emperor', weak:'fire', sprite:'void-emperor', color:'#e8c84a', hp:380, atk:16, cd:5, wardAmt:15, boss:true, abilities:['ward','summon','dodge','spikes','enrage'] }, layout:['xoooo','ooboo','ooooo','ooooo','oooox'],
+      tip:'FINAL BOSS · Every trick the Void knows.' },
   ]},
 ];
 let ROOMS = WORLDS[0].rooms;
@@ -537,15 +716,15 @@ const saveProg = () => store.set(PROG_KEY, JSON.stringify(prog));
 let selWorld = Math.min(prog.unlocked, WORLDS.length - 1);
 
 const RELICS = {
-  whetstone: { ic:'🪨', name:'Whetstone',        desc:'Sword hits deal +2 damage.' },
+  whetstone: { ic:'🪨', name:'Whetstone',        desc:'Attack hits deal +2 damage.' },
   alchemist: { ic:'⚗️', name:'Alchemist Belt',   desc:'Potion merges heal 50% more.' },
   spiked:    { ic:'🌵', name:'Thorn Mail',       desc:'Damage soaked by overheal is dealt back to the enemy.' },
-  leech:     { ic:'🩸', name:'Leech Blade',      desc:'Every sword hit heals 1 HP.' },
+  leech:     { ic:'🩸', name:'Leech Blade',      desc:'Every attack hit heals 1 HP.' },
   drum:      { ic:'🥁', name:'War Drum',         desc:'Combo multiplier grows twice as fast (cap ×4).' },
   hourglass: { ic:'⏳', name:'Cracked Hourglass', desc:'Enemies attack 1 swipe later.' },
   dice:      { ic:'🎲', name:'Loaded Dice',      desc:'25% of spawns arrive as tier 2.' },
   hide:      { ic:'🧌', name:'Troll Hide',       desc:'+10 max HP and heal 10 now.' },
-  executioner:{ ic:'🪓', name:'Executioner',     desc:'Sword hits deal ×1.5 damage to enemies below 30% HP.' },
+  executioner:{ ic:'🪓', name:'Executioner',     desc:'Attack hits deal ×1.5 damage to enemies below 30% HP.' },
   watch:     { ic:'⌚', name:'Pocket Watch',     desc:'+1 undo charge every fight.' },
 };
 
@@ -555,9 +734,9 @@ const SPENT = { potion: false, mana: true };   // does a merge of this type use 
 const SPEND_TIER = Infinity;  // sword merges at this tier or higher leave the board after hitting (3 = spend tier-3 swords; Infinity = swords always stay)
 const OH_CAP = 0.5;       // overheal cap as a fraction of max HP
 /* gem shop: nothing here uses a turn */
-const COST = { smash: 5, blades: 10, potions: 8, undo: 3, revive: 20 };
+const COST = { smash: 25, blades: 50, potions: 40, undo: 15, revive: 100 };
 const FREE = { smash: 1, undo: 1 };          // free uses per fight
-const GEM_START = 40, FIRST_CLEAR_BONUS = 30;
+const GEM_START = 120, FIRST_CLEAR_BONUS = 90;
 const GKEY = 'dswipe_gems';
 let gems = +(store.get(GKEY) ?? GEM_START);
 function setGems(v) {
@@ -586,7 +765,7 @@ let inv = load(INV_KEY, { smash: 0, blades: 0, potions: 0, undo: 0, revive: 0 })
 let boost = load(BOOST_KEY, {});
 let meta = load(META_KEY, { starter: false, adDay: '', ads: 0 });
 let upg = load('dswipe_upg', { forged: 0, sharp: 0, vigor: 0, brew: 0, tempo: 0, toolkit: 0 });
-let cos = load('dswipe_cos', { owned: ['sword'], weapon: 'sword' });
+let cos = load('dswipe_cos', { owned: ['sword'], weapon: 'sword' }); cos.tile = cos.tile || {};   // tile: family -> chosen skin id
 const saveUpg = () => store.set('dswipe_upg', JSON.stringify(upg));
 if (upg.forged) { upg.forged = 0; saveUpg(); gems += 250; store.set(GKEY, gems); }   // Forged Steel was replaced by the tile bag: refund
 let tilesOwned = load('dswipe_tiles', { sword2: 1, sword3: 0, potion2: 0, potion3: 0, mana1: 0, mana2: 0 });
@@ -605,7 +784,7 @@ if (!gear.drops || typeof gear.drops !== 'object') gear.drops = {};
 const saveGear = () => store.set('dswipe_gear', JSON.stringify(gear));
 const equippedGear = () => [...gear.equip.rings, gear.equip.armor].filter(id => id && GEAR[id] && gear.owned.includes(id));
 function gearFx() {   // combined effect of the equipped gear; fixed for the whole run
-  const g = { elem: {}, venomPlus: 0, cdPlus: 0, potionMult: 1, manaPlus: 0, comboCap: 0, burnT: 0, burnDmg: 0, chillX: 1, armor: 0, maxHp: 0, startOh: 0, burnImmune: false };
+  const g = { elem: {}, venomPlus: 0, cdPlus: 0, potionMult: 1, manaPlus: 0, comboCap: 0, burnT: 0, burnDmg: 0, chillX: 1, armor: 0, maxHp: 0, startOh: 0, burnImmune: false, junkResist: 0, leech: 0, trueAim: false, manaGuard: false, spikeImmune: false };
   for (const id of equippedGear()) for (const [k, v] of Object.entries(GEAR[id].fx)) {
     if (k === 'elem') for (const [el, n] of Object.entries(v)) g.elem[el] = (g.elem[el] || 0) + n;
     else if (k === 'potionMult') g.potionMult *= v;
@@ -615,14 +794,17 @@ function gearFx() {   // combined effect of the equipped gear; fixed for the who
   }
   return g;
 }
-function rollGear(boss) {   // a random item not owned yet, weighted by rarity (bosses roll better)
+function gearRars(col, strict) {   // rarities that can still roll from weight column col; strict = never fall back to a 0-weight rarity
   const left = Object.keys(GEAR).filter(id => !gear.owned.includes(id));
-  if (!left.length) return null;
   const has = r => left.some(id => GEAR[id].rar === r);
-  let rars = Object.keys(RARITY).filter(r => RARITY[r].w[boss ? 1 : 0] > 0 && has(r));
-  if (!rars.length) rars = Object.keys(RARITY).filter(has);
-  let roll = Math.random() * rars.reduce((n, r) => n + (RARITY[r].w[boss ? 1 : 0] || 1), 0), rar = rars[0];
-  for (const r of rars) { roll -= RARITY[r].w[boss ? 1 : 0] || 1; if (roll < 0) { rar = r; break; } }
+  const rars = Object.keys(RARITY).filter(r => RARITY[r].w[col] > 0 && has(r));
+  return { left, rars: rars.length || strict ? rars : Object.keys(RARITY).filter(has) };
+}
+function rollGear(col, strict = false) {   // a random item not owned yet, weighted by rarity. col: 0 enemy, 1 boss, 2/3 chests
+  const { left, rars } = gearRars(col, strict);
+  if (!rars.length) return null;
+  let roll = Math.random() * rars.reduce((n, r) => n + (RARITY[r].w[col] || 1), 0), rar = rars[0];
+  for (const r of rars) { roll -= RARITY[r].w[col] || 1; if (roll < 0) { rar = r; break; } }
   const pool = left.filter(id => GEAR[id].rar === rar);
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -662,13 +844,20 @@ function lineIdx(dir, k) {
 }
 function computeMove(grid, dir) {
   const ng = Array(N * N).fill(null), moves = [], merges = []; let moved = false;
-  for (let k = 0; k < N; k++) {
-    const idx = lineIdx(dir, k), out = [];
+  const segs = [];
+  for (let k = 0; k < N; k++) {                     // fixed walls split a line: tiles stack against a wall like a board edge
+    let seg = [];
+    for (const i of lineIdx(dir, k)) { if (WALL[i]) { if (seg.length) segs.push(seg); seg = []; } else seg.push(i); }
+    if (seg.length) segs.push(seg);
+  }
+  for (const idx of segs) {
+    const out = [];
     for (const i of idx) {
       const t = grid[i]; if (!t) continue;
       const last = out[out.length - 1];
       const elMix = last && ((last.tile.t === 'sword' && TYPE[t.t]?.el) || (t.t === 'sword' && TYPE[last.tile.t]?.el));   // element + plain sword
-      const sameKind = last && (last.tile.t === t.t || last.tile.t === 'wild' || t.t === 'wild' || elMix);   // Wild matches any type of the same tier
+      const defMix = last && ((last.tile.t === 'potion' && TYPE[t.t]?.def) || (t.t === 'potion' && TYPE[last.tile.t]?.def));   // defensive tile + potion
+      const sameKind = last && (last.tile.t === t.t || last.tile.t === 'wild' || t.t === 'wild' || elMix || defMix);   // Wild matches any type of the same tier
       if (last && !last.merged && t.t !== 'junk' && last.tile.t !== 'junk' && sameKind && last.tile.l === t.l && t.l < MAXL) {
         last.merged = true; last.srcs.push({ id: t.id, from: i });
       } else out.push({ tile: t, merged: false, srcs: [{ id: t.id, from: i }] });
@@ -680,7 +869,8 @@ function computeMove(grid, dir) {
         const a = e.tile, partner = grid[e.srcs[1].from];
         let rt = a.t === 'wild' ? partner.t : a.t;
         if (rt === 'sword' && TYPE[partner.t]?.el) rt = partner.t;                  // sword + element -> element
-        const mixed = TYPE[rt]?.el && (a.t === 'sword' || partner.t === 'sword');
+        if (rt === 'potion' && TYPE[partner.t]?.def) rt = partner.t;                // potion + defensive -> defensive
+        const mixed = (TYPE[rt]?.el && (a.t === 'sword' || partner.t === 'sword')) || (TYPE[rt]?.def && (a.t === 'potion' || partner.t === 'potion'));
         const nt = { id: nid(), t: rt, l: a.l + 1 };
         if (mixed || a.d || partner.d) nt.d = 1;                                    // diluted: half elemental potency
         ng[dest] = nt; merges.push({ tile: nt, at: dest }); moved = true;
@@ -691,8 +881,8 @@ function computeMove(grid, dir) {
   return { grid: ng, moves, merges, moved };
 }
 const anyMove = g => ['left', 'right', 'up', 'down'].some(d => computeMove(g, d).moved);
-function neighbors(i) { const x = i % N, y = (i / N) | 0, r = []; if (x > 0) r.push(i - 1); if (x < N - 1) r.push(i + 1); if (y > 0) r.push(i - N); if (y < N - 1) r.push(i + N); return r; }
-const empties = () => F.grid.map((t, i) => t ? -1 : i).filter(i => i >= 0);
+function neighbors(i) { const x = i % N, y = (i / N) | 0, r = []; if (x > 0) r.push(i - 1); if (x < N - 1) r.push(i + 1); if (y > 0) r.push(i - N); if (y < N - 1) r.push(i + N); return r.filter(j => !WALL[j]); }
+const empties = () => F.grid.map((t, i) => t || WALL[i] ? -1 : i).filter(i => i >= 0);
 
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 function rollTile() {
@@ -713,12 +903,21 @@ function spawnTile() {
 }
 
 /* ================= combat numbers ================= */
+const potionHeal = l => Math.round((3 * 2 ** (l - 2) + 1) * (has('alchemist') ? 1.5 : 1) * (1 + 0.15 * upg.brew) * RUN.gear.potionMult);
 const swordDmg = l => Math.round((3 * 2 ** (l - 2) + (has('whetstone') ? 2 : 0)) * (1 + 0.1 * upg.sharp));
 const comboMult = c => { const step = (0.2 + 0.05 * upg.tempo) * (has('drum') ? 2 : 1); return Math.min((has('drum') ? 4 : 2.5) + (RUN?.gear?.comboCap || 0), 1 + step * (c - 1)); };
 
 /* ================= DOM: board ================= */
 const boardEl = $('#board'), els = new Map(), cellEls = [];
-for (let i = 0; i < N * N; i++) { const c = document.createElement('div'); c.className = 'cell'; c.style.setProperty('--x', i % N); c.style.setProperty('--y', (i / N) | 0); boardEl.append(c); cellEls.push(c); }
+function buildCells() {           // (re)build the cell grid for the current N and walls
+  for (const c of cellEls) c.remove(); cellEls.length = 0;
+  boardEl.style.setProperty('--n', N); boardEl.dataset.n = N;
+  for (let i = 0; i < N * N; i++) {
+    const c = document.createElement('div'); c.className = WALL[i] ? 'cell wall' : 'cell';
+    c.style.setProperty('--x', i % N); c.style.setProperty('--y', (i / N) | 0); boardEl.prepend(c); cellEls[i] = c;
+  }
+}
+buildCells();
 function faceHTML(t) {
   const pips = t.t === 'junk' ? '' : `<div class="pips">${'<i></i>'.repeat(Math.min(t.l, 6))}</div>`;
   const icon = tilePic(t.t);
@@ -785,7 +984,7 @@ function hud() {
   $('#eBar .ward').style.width = clamp((e.ward || 0) / e.maxHp * 100, 0, 100) + '%';
   const tr = [];
   if (e.armored) tr.push(`<b>ARMORED</b> tier ${e.armored}+`);
-  const AB = { poison: 'poisons', curse: 'weakens your best sword', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regen ${e.regen}/swipe`, ward: `wards +${e.wardAmt}` };
+  const AB = { poison: 'poisons', curse: 'weakens your best attack', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regen ${e.regen}/swipe`, ward: `wards +${e.wardAmt}`, spikes: 'spiked', summon: 'summons a boulder every 3rd attack', dodge: 'dodges 20%', manaburn: 'burns mana' };
   for (const k of e.abilities || []) tr.push(AB[k]);
   if (e.weak) tr.push(`weak <span class="etag">${EL[e.weak].ic}</span>`);
   if (e.resist) tr.push(`resists <span class="etag">${EL[e.resist].ic}</span>`);
@@ -801,6 +1000,8 @@ function hud() {
   $('#hBar .oh').style.width = clamp(F.oh / RUN.maxHp * 100, 0, 100) + '%';
   $('#hBar').classList.toggle('poisoned', F.poison || F.burn > 0);
   const oc = $('#ohChip'); oc.textContent = `✚ ${F.oh} overheal`; oc.classList.toggle('on', F.oh > 0); oc.classList.toggle('hidden', !F.oh);
+  const dc = $('#defChip'), defs = [F.thorns > 0 ? `🌵 ${F.thorns}` : '', F.stone ? `🪨 −${F.stone.amt} ×${F.stone.left}` : '', F.cleanse > 0 ? `🌿 ×${F.cleanse}` : ''].filter(Boolean);
+  dc.textContent = defs.join(' '); dc.classList.toggle('hidden', !defs.length);
   const pc = $('#poisonChip'); pc.textContent = [F.poison ? '☠ POISON' : '', F.burn > 0 ? `🔥 BURN ${F.burn}` : ''].filter(Boolean).join(' ');
   pc.classList.toggle('hidden', !(F.poison || F.burn > 0));
   const sk = $('#skill'), manaOn = RUN.bag.some(k => TILE_KINDS[k].t === 'mana') && roomTypes().includes('mana');
@@ -967,6 +1168,9 @@ const sfx = {
       case 'wild':   [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f * p, .2, i % 2 ? 'triangle' : 'sine', .05, null, i * .03)); nz(.25, .05, { type: 'highpass', freq: 8000, attack: .1 }); break;
       case 'bomb':   nz(.35, .1, { type: 'highpass', freq: 5000, freqTo: 3000 }); tone(140, .12, 'square', .05, 90); break;   // fuse hiss
       case 'vamp':   tone(700 * p, .12, 'triangle', .07, 1400 * p); nz(.12, .12, { type: 'highpass', freq: 4000, freqTo: 9000 }); tone(110, .22, 'sine', .14, 70, .05); break;   // blade + heartbeat
+      case 'thorn':  nz(.12, .2, { type: 'bandpass', freq: 1400, q: 4 }); tone(160 * p, .1, 'square', .06, 90); tone(900 * p, .06, 'triangle', .04, null, .05); break;   // woody snap
+      case 'herb':   [660, 880, 1320].forEach((f, i) => tone(f * p, .3, 'sine', .045, null, i * .06)); nz(.2, .04, { type: 'highpass', freq: 6000, attack: .08 }); break;   // soft chime
+      case 'stone':  tone(70 * p, .3, 'sine', .2, 45); nz(.15, .18, { type: 'lowpass', freq: 400 }); break;   // low thud
       case 'aegis':  tone(520 * p, .45, 'triangle', .06); tone(780 * p, .4, 'sine', .04, null, .02); nz(.06, .15, { type: 'bandpass', freq: 3000, q: 3 }); break;   // shield ring
       default:       tone(180 * p, .1, 'square', .08, 90); nz(.08, .18, { type: 'lowpass', freq: 500 });   // junk clunk
     }
@@ -1077,6 +1281,126 @@ const MUSIC = [
       if (s % 2 === 0) P.noise(t, { type: 'highpass', freq: 7000, vol: .06, dur: .04 });
       if (s === 6 && bar % 2) { P.note(t, 98, .25, { wave: 'square', cut: 4000, vol: .03 }); P.note(t, 105, .18, { wave: 'triangle', vol: .04 }); }   // anvil
     },
+  },  { // Sunken Grotto: watery D minor, slow chorused arpeggios, swelling tides and rising bubbles
+    bpm: 84, verb: { time: 4, decay: 1.8, tone: 5000, wet: .55 },
+    chords: ['D3 A3 C4 F4', 'Bb2 F3 A3 D4', 'G2 D3 F3 Bb3', 'A2 E3 G3 C#4'].map(notes),
+    A: melody('A4 - - - C5 - D5 -|F5 - - - E5 - D5 -|D5 - - - - - . .|. . . . A4 - C5 -|Bb4 - - - A4 - G4 -|F4 - - - - - . .|E4 - - - G4 - A4 -|C#5 - - - - - . .'),
+    B: [],
+    leadA: { wave: 'triangle', vol: .06, attack: .03, detune: 8, echo: [[3, .4], [6, .2]] },
+    step(P, t, s, bar, loop, sd) {
+      const bl = sd * 16, ch = this.chords[bar >> 1];
+      if (s === 0 && bar % 2 === 0) {
+        for (const m of ch) P.note(t, m, bl * 2 + .5, { wave: 'sine', vol: .028, pad: 1, attack: 1.2, release: 1, detune: 12 });
+        P.note(t, ch[0] - 12, bl * 2, { wave: 'sine', vol: .1, pad: 1, attack: .6, release: .8 });
+        P.noise(t, { type: 'lowpass', q: 1, vol: .06, dur: bl * 2, swell: 1, freqs: [200, 600, 350, 800, 300] });   // tide
+      }
+      if (s % 2 === 0) P.note(t, ch[(s / 2 + bar) % 4] + 12, .5, { wave: 'triangle', vol: .025, detune: 10 });
+      if ((s === 5 || s === 13) && (bar + loop) % 3 === 0) { const m = 84 + ((bar * 7 + s) % 12); P.note(t, m, .15, { wave: 'sine', vol: .03, glideTo: m + 7, attack: .005 }); }   // bubbles
+    },
+  },
+  { // Rotting Bog: murky C minor drone with a tritone, slow footfalls, croaks and sludge
+    bpm: 66, verb: { time: 3, decay: 2.5, tone: 1200, wet: .5 },
+    roots: notes('C2 C2 Db2 C2 Ab1 Ab1 G1 G1'),
+    A: melody('G4 - - - Ab4 - G4 -|Eb4 - - - - - . .|F4 - - - Eb4 - Db4 -|C4 - - - - - . .|Eb4 - - - F4 - G4 -|Ab4 - - - G4 - F4 -|D4 - - - Eb4 - F4 -|G4 - - - - - . .'),
+    B: melody('C5 - - - . . . .|Bb4 - - - Ab4 - . .|Db5 - - - - - . .|C5 - - - . . . .|Ab4 - - - . . . .|G4 - F4 - Eb4 - . .|B3 - - - D4 - F4 -|G4 - - - - - . .'),
+    leadA: { wave: 'square', cut: 900, vol: .05, attack: .06 },
+    leadB: { wave: 'sawtooth', cut: 700, vol: .035, pad: 1, attack: .2, release: .4 },
+    step(P, t, s, bar, loop, sd) {
+      const bl = sd * 16, r = this.roots[bar];
+      if (s === 0) {
+        P.note(t, r, bl + .4, { wave: 'sawtooth', cut: 140, vol: .15, pad: 1, attack: .5, release: .6, detune: 9 });
+        P.note(t, r + 6, bl + .4, { wave: 'sawtooth', cut: 180, vol: .04, pad: 1, attack: .9, release: .6 });
+      }
+      if (s === 0 || s === 10) P.kick(t, 70, 40, .3, .5);
+      if ((s === 6 && bar % 2 === 0) || (s === 12 && bar === 5)) {   // croak
+        P.note(t, 52 - (bar % 3), .25, { wave: 'sawtooth', cut: 600, q: 6, vol: .06, glideTo: 44 });
+        P.note(t + .12, 50, .2, { wave: 'sawtooth', cut: 600, q: 6, vol: .05, glideTo: 42 });
+      }
+      if (s === 8 && bar % 4 === 3) P.noise(t, { type: 'lowpass', freq: 300, vol: .12, dur: .6, attack: .05 });   // sludge
+      if (s % 4 === 2 && (bar + s) % 3 === 0) P.note(t, 72 + (bar % 5), .08, { wave: 'sine', vol: .02, glideTo: 84, attack: .003 });   // bloop
+    },
+  },
+  { // Clockwork Citadel: brass pads, a music-box lead, tick-tock and a 3-against-4 bass
+    bpm: 108, verb: { time: 1.6, decay: 2.5, tone: 5000, wet: .22 },
+    chords: ['G3 B3 D4', 'G3 B3 D4', 'F3 A3 C4', 'G3 B3 D4', 'C4 E4 G4', 'A3 C4 E4', 'D4 F#4 A4', 'D4 F#4 A4'].map(notes),
+    roots: notes('G2 G2 F2 G2 C2 A1 D2 D2'),
+    A: melody('D5 - B4 - G4 - B4 -|D5 - G5 - F#5 - D5 -|C5 - A4 - F4 - A4 -|B4 - - - . . . .|E5 - G5 - E5 - C5 -|A4 - C5 - E5 - A5 -|F#5 - E5 - D5 - C5 -|A4 - - - D5 - . .'),
+    B: melody('G4 . G4 . A4 . B4 .|D5 - - - B4 - . .|A4 . A4 . G4 . F4 .|G4 - - - - - . .|C5 . C5 . D5 . E5 .|E5 - - - C5 - . .|D5 . C5 . B4 . A4 .|D5 - - - - - . .'),
+    leadA: { wave: 'bell', vol: .06 },
+    leadB: { wave: 'square', cut: 2200, vol: .04 },
+    step(P, t, s, bar, loop, sd) {
+      const r = this.roots[bar];
+      if (s === 0) for (const m of this.chords[bar]) P.note(t, m, sd * 16, { wave: 'sawtooth', cut: 900, vol: .022, pad: 1, attack: .15, release: .2, detune: 6 });
+      if ('x.....x.....x...'[s] === 'x') P.kick(t, 110, 45, .4, .2);
+      if ('x..x..x..x..x..x'[s] === 'x') P.note(t, r + (s % 6 === 0 ? 0 : 12), sd * 2, { wave: 'triangle', cut: 1200, vol: .12 });
+      if (s % 2 === 0) P.noise(t, { type: 'bandpass', freq: s % 4 ? 3200 : 4800, q: 8, vol: .08, dur: .03 });   // tick-tock
+      if (s === 8 && bar % 2) P.noise(t, { type: 'highpass', freq: 2500, vol: .07, dur: .35, attack: .05 });       // steam hiss
+    },
+  },
+  { // Shrunken Garden: bouncy A dorian, pizzicato bass, marimba offbeats, shakers and crickets
+    bpm: 120, verb: { time: 1.8, decay: 2, tone: 7000, wet: .3 },
+    chords: ['A3 C4 E4', 'D4 F#4 A4', 'A3 C4 E4', 'G3 B3 D4', 'F3 A3 C4', 'D4 F#4 A4', 'E3 G#3 B3', 'E3 G#3 B3'].map(notes),
+    roots: notes('A2 D2 A2 G2 F2 D2 E2 E2'),
+    A: melody('E5 . C5 . A4 . C5 E5|F#5 - E5 . D5 . . .|E5 . C5 . A4 . B4 C5|D5 - B4 . G4 . . .|C5 . A4 . F4 . A4 C5|D5 . F#5 . A5 - . .|G#5 . E5 . B4 . E5 .|G#5 - - - . . . .'),
+    B: melody('A4 - . . C5 - . .|D5 - . . F#5 - . .|E5 - . . C5 - . .|B4 - . . D5 - . .|A4 - . . C5 - . .|D5 - . . A4 - . .|B4 - . . G#4 - . .|E4 - - - . . . .'),
+    leadA: { wave: 'sine', vol: .09, attack: .004 },
+    leadB: { wave: 'triangle', vol: .06, attack: .01 },
+    step(P, t, s, bar, loop, sd) {
+      const r = this.roots[bar], ch = this.chords[bar];
+      if (s % 4 === 0) P.note(t, r + (s === 8 ? 7 : 0), sd * 1.5, { wave: 'triangle', cut: 900, vol: .13 });
+      if (s % 4 === 2) for (const m of ch) P.note(t, m + 12, sd, { wave: 'sine', vol: .018, attack: .003 });
+      if (s === 4 || s === 12) P.noise(t, { type: 'highpass', freq: 5000, vol: .05, dur: .05 });
+      if (s === 14 && bar % 2) for (let i = 0; i < 3; i++) P.note(t + i * .06, 100, .04, { wave: 'sine', vol: .012, attack: .002 });   // cricket
+    },
+  },
+  { // Storm Spire: racing E minor arpeggios, driving drums, a soaring lead and thunder
+    bpm: 150, verb: { time: 2.2, decay: 2, tone: 6000, wet: .3 },
+    chords: ['E3 G3 B3 E4', 'C3 E3 G3 C4', 'D3 F#3 A3 D4', 'B2 D#3 F#3 B3'].map(notes),
+    A: melody('B5 - - - A5 - G5 -|E5 - - - - - . .|G5 - - - F#5 - E5 -|C5 - - - - - . .|A5 - - - G5 - F#5 -|D5 - - - E5 - F#5 -|D#5 - - - F#5 - B5 -|B5 - - - - - . .'),
+    B: [],
+    leadA: { wave: 'sawtooth', cut: 2600, vol: .045, attack: .02, echo: [[3, .3]] },
+    step(P, t, s, bar, loop, sd) {
+      const ch = this.chords[bar >> 1];
+      P.note(t, ch[[0, 1, 2, 3, 2, 1][s % 6]] + 12, sd * .9, { wave: 'square', cut: 2000, vol: .03 });
+      if (s === 0) P.note(t, ch[0] - 12, sd * 16, { wave: 'sawtooth', cut: 300, vol: .1, pad: 1, attack: .05, release: .2 });
+      if (s % 4 === 0) P.kick(t, 120, 45, .45, .16);
+      if (s === 4 || s === 12) P.noise(t, { type: 'bandpass', freq: 1800, vol: .18, dur: .12 });
+      if (s === 0 && bar === 6 && loop % 2 === 0) { P.noise(t, { type: 'highpass', freq: 3000, vol: .3, dur: .06 }); P.noise(t + .05, { type: 'lowpass', freq: 180, vol: .35, dur: 2.4, attack: .08 }); }   // thunder
+    },
+  },
+  { // Arcane Library: a celesta waltz over lydian colours, oom-pah-pah and sparkling runs
+    bpm: 96, verb: { time: 3.2, decay: 1.8, tone: 8000, wet: .5 },
+    chords: ['F3 A3 C4 E4', 'G3 B3 D4 F#4', 'E3 G3 B3 D4', 'A3 C4 E4 G4', 'D3 F3 A3 C4', 'G3 B3 D4 F4', 'C3 E3 G3 B3', 'C3 E3 G3 B3'].map(notes),
+    A: melody('C6 - A5 - E5 - B5 -|D6 - B5 - F#5 - . .|B5 - G5 - D5 - A5 -|C6 - - - . . . .|A5 - F5 - D5 - E5 -|F5 - G5 - B5 - D6 -|E6 - - - D6 - B5 -|C6 - - - - - . .'),
+    B: melody('F5 - - - E5 - - -|D5 - - - F#5 - - -|G5 - - - B5 - - -|A5 - - - - - - -|F5 - - - A5 - - -|G5 - - - F5 - - -|E5 - - - G5 - - -|C5 - - - - - . .'),
+    leadA: { wave: 'glass', vol: .05 },
+    leadB: { wave: 'bell', vol: .035 },
+    step(P, t, s, bar, loop, sd) {
+      const ch = this.chords[bar];
+      if (s === 0) P.note(t, ch[0] - 12, sd * 5, { wave: 'triangle', cut: 700, vol: .12 });
+      if (s === 5 || s === 10) for (const m of ch.slice(1)) P.note(t, m, sd * 4, { wave: 'sine', vol: .02, attack: .01 });
+      if (s === 0 && bar % 2 === 0) for (const m of ch) P.note(t, m + 12, sd * 32, { wave: 'sine', vol: .01, pad: 1, attack: 1.5, release: 1.2, detune: 8 });
+      if (s === 15 && bar % 4 === 3) for (let i = 0; i < 5; i++) P.note(t + i * .05, ch[i % 4] + 24, .8, { wave: 'glass', vol: .012 });   // sparkle run
+      if (s === 8 && bar === 4) P.noise(t, { type: 'bandpass', freq: 2500, q: 2, vol: .04, dur: .4, attack: .1 });   // page turn
+    },
+  },
+  { // The Void Throne: sub pulses, tritone swells, cosmic wind and falling glass
+    bpm: 54, verb: { time: 6, decay: 1.6, tone: 3000, wet: .7 },
+    roots: notes('C2 C2 F#1 F#1 C#2 C#2 G1 B1'),
+    A: melody('G5 - - - - - Gb5 -|C5 - - - - - . .|. . . . C#6 - - -|F#5 - - - - - . .|G5 - - - Ab5 - - -|D5 - - - - - . .|B4 - - - C5 - C#5 -|C5 - - - - - . .'),
+    B: [],
+    leadA: { wave: 'glass', vol: .045, echo: [[4, .4], [8, .2]] },
+    step(P, t, s, bar, loop, sd) {
+      const bl = sd * 16, r = this.roots[bar];
+      if (s === 0) {
+        P.note(t, r, bl + 1, { wave: 'sawtooth', cut: 120, vol: .16, pad: 1, attack: 1, release: 1, detune: 14 });
+        P.note(t, r + 6, bl + 1, { wave: 'sine', vol: .05, pad: 1, attack: 2, release: 1 });
+        P.note(t, r + 25, bl + 1, { wave: 'triangle', vol: .012, pad: 1, attack: 2.5, release: 1, detune: 20 });
+      }
+      if (s % 8 === 0) P.kick(t, 50, 28, .5, .9);
+      if (s === 8 && bar % 2) P.noise(t, { type: 'bandpass', q: 4, vol: .05, dur: bl, swell: 1, freqs: [200, 1600, 400, 2400, 300] });
+      if (s === 12 && bar === 7) for (let i = 0; i < 6; i++) P.note(t + i * .09, 96 - i * 5, .5, { wave: 'glass', vol: .012 });
+    },
   },
 ];
 (() => {   // music player: plays the current run's world track only (home screen and menus are silent), honors mute, silent while the tab is hidden
@@ -1150,7 +1474,7 @@ const MUSIC = [
     const a = AC;
     if (!a || a.state !== 'running') return;
     if (!bus) setup(a);
-    const want = +(app.dataset.world || 0), now = a.currentTime;
+    const want = +(app.dataset.world || 0) % MUSIC.length, now = a.currentTime;
     if (!audioPref.music || document.hidden || !inRun()) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
     if (cur !== want && fadingTo === null) {
       fadingTo = want; bus.gain.cancelScheduledValues(now); bus.gain.setTargetAtTime(0, now, .12);
@@ -1176,6 +1500,10 @@ async function impact(h) {
     sfx.clang(); dmgNumber('CLANG', 'blocked', 22); sparks(mc.x, mc.y, 10, '#dfe6f0', 70); shake(monsterEl, 4, 150);
     return;
   }
+  if (ab('dodge') && !h.pierce && !RUN.gear.trueAim && h.kind !== 'thorns' && rand() < .2) {   // a dodger slips 1 in 5 hits
+    sfx.whoosh(); dmgNumber('MISS', 'resist', 26); monsterEl.animate([{ transform: 'none' }, { transform: 'translateX(-22%) rotate(-8deg)', offset: .4 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    return;
+  }
   let dmg = h.dmg, warded = 0;
   if (e.ward > 0 && !h.pierce) { warded = Math.min(e.ward, dmg); e.ward -= warded; dmg -= warded; }
   e.hp = Math.max(0, e.hp - dmg);
@@ -1197,6 +1525,11 @@ async function impact(h) {
   if (h.kind === 'sword') { pulseRelic('whetstone'); if (h.exec) pulseRelic('executioner'); }
   if (h.kind === 'sword' && h.tile?.t === 'vamp') { RUN.hp = Math.min(RUN.maxHp, RUN.hp + h.tile.l); floatAtHero(`🩸 +${h.tile.l}`, 'heal', 10); }
   if (has('leech') && h.kind === 'sword') { pulseRelic('leech'); RUN.hp = Math.min(RUN.maxHp, RUN.hp + 1); floatAtHero('+1', 'heal', 30); }
+  if (RUN.gear.leech && h.kind === 'sword') { RUN.hp = Math.min(RUN.maxHp, RUN.hp + RUN.gear.leech); floatAtHero(`+${RUN.gear.leech}`, 'heal', 40); }
+  if (ab('spikes') && !RUN.gear.spikeImmune && h.kind !== 'thorns' && e.hp > 0) {   // touching a spiked foe hurts (never lethal)
+    if (F.oh > 0) F.oh -= 1; else RUN.hp = Math.max(1, RUN.hp - 1);
+    floatAtHero('spiked −1', 'hurt', -10); tone(900, .05, 'square', .04, 500);
+  }
   hud();
 }
 function runHits(hits) {
@@ -1227,7 +1560,7 @@ async function doSwipe(dir) {
   renderBoard({ pop: res.merges.map(m => m.tile.id) });
 
   // support merges fly into the HUD. Spent types also leave the board; kept types stay and can merge again.
-  const SINK = { potion: '#hBar', aegis: '#hBar', mana: '#skill' };
+  const SINK = { potion: '#hBar', aegis: '#hBar', thorn: '#hBar', herb: '#hBar', stone: '#hBar', mana: '#skill' };
   for (const m of res.merges) if (SINK[m.tile.t]) {
     const el = els.get(m.tile.id); if (!el) continue;
     const r = el.getBoundingClientRect();
@@ -1255,10 +1588,18 @@ async function doSwipe(dir) {
       bombs.push(m);
     } else if (t === 'mana') {
       const g = 2 ** (l - 1) + RUN.gear.manaPlus; F.mana = Math.min(MANA_MAX, F.mana + g); floatAtCell(m.at, `+${g} mana`, 'mana');
-    } else if (t === 'aegis') {
-      shield(3 * l, m.at);
+    } else if (TYPE[t]?.def) {
+      const pot = m.tile.d ? 0.5 : 1;
+      if (t === 'aegis') shield(Math.round(3 * l * pot), m.at);
+      else if (t === 'thorn') { const n = Math.max(1, Math.round(2 * l * pot)); F.thorns = (F.thorns || 0) + n; floatAtCell(m.at, `🌵 thorns ${F.thorns}`, 'oh'); }
+      else if (t === 'herb') {
+        const n = pot < 1 ? 1 : l >= 3 ? 3 : 2; F.cleanse = Math.max(F.cleanse || 0, n); potion = true;
+        if (F.poison || F.burn > 0) { F.poison = false; F.burn = 0; }
+        floatAtCell(m.at, `🌿 cleansed ×${F.cleanse}`, 'heal');
+      } else if (t === 'stone') { F.stone = { amt: Math.max(1, Math.round(l * pot)), left: 2 }; floatAtCell(m.at, `🪨 −${F.stone.amt} dmg ×2`, 'oh'); }
+      if (m.tile.d) { potion = true; heal(Math.round(potionHeal(l) / 2)); }   // potion mixed in: half a heal too
     } else if (t === 'potion') {
-      potion = true; heal(Math.round((v + 1) * (has('alchemist') ? 1.5 : 1) * (1 + 0.15 * upg.brew) * RUN.gear.potionMult), m.at);
+      potion = true; heal(potionHeal(l), m.at);
     }
   }
   // bombs: clear the 8 surrounding tiles and the bomb, hit for each tile cleared
@@ -1305,6 +1646,7 @@ async function doSwipe(dir) {
     F.enemy.cd--;
     if (F.enemy.cd <= 0) { hud(); await enemyAttack(); F.enemy.cd = F.enemy.cdMax; }
   }
+  if (F.enemy.hp <= 0 && !F.over) { await victory(); busy = false; return; }   // thorns can kill on the enemy's own turn
   hud();
   if (RUN.hp <= 0) { await defeat('slain'); busy = false; return; }
   if (!anyMove(F.grid)) { await defeat('locked'); busy = false; return; }
@@ -1336,7 +1678,10 @@ async function enemyAttack() {
   sfx.roar();
   monsterEl.animate([{ transform: 'none' }, { transform: 'translateY(-12px) scale(.94)', offset: .35 }, { transform: 'translateY(46px) scale(1.25)', offset: .65 }, { transform: 'none' }], { duration: 380, easing: 'ease-in-out' });
   await wait(250);
-  const hit = e.atk > 0 && RUN.gear.armor ? Math.max(1, e.atk - RUN.gear.armor) : e.atk;   // armor never takes a hit below 1
+  const stone = F.stone && F.stone.left > 0 ? F.stone.amt : 0;
+  const arm = (RUN.gear.armor || 0) + stone;
+  const hit = e.atk > 0 && arm ? Math.max(1, e.atk - arm) : e.atk;   // armor never takes a hit below 1
+  if (stone && --F.stone.left <= 0) F.stone = null;
   if (hit < e.atk) floatAtHero(`🛡 −${e.atk - hit}`, 'oh', -60);
   const absorbed = Math.min(F.oh, hit), taken = hit - absorbed;
   F.oh -= absorbed;                                                   // overheal soaks damage first
@@ -1347,15 +1692,35 @@ async function enemyAttack() {
   hud();
   if (absorbed && has('spiked')) pulseRelic('spiked');
   if (absorbed && has('spiked')) runHits([{ kind: 'thorns', tile: { t: 'potion', l: 3 }, rect: $('#hBar').getBoundingClientRect(), dmg: absorbed, color: '#ffe08a' }]);
+  if (F.thorns > 0 && hit > 0) {   // Thorn Bark: the attacker takes the thorns, then they're spent
+    const n = F.thorns; F.thorns = 0; floatAtHero(`🌵 thorns ${n}`, 'oh', -60);
+    await runHits([{ kind: 'thorns', tile: { t: 'thorn', l: 2 }, rect: $('#hBar').getBoundingClientRect(), dmg: n, color: '#8fd36a' }]);
+    if (e.hp <= 0) return;
+  }
   await wait(180);
   if (ab('drain') && taken > 0) { enemyHeal(Math.ceil(taken * 0.6)); await wait(150); }
   if (ab('enrage')) { e.atk += 1; dmgNumber('ENRAGED ⚔+1', 'rage', 20); hud(); await wait(150); }
   if (ab('ward')) { e.ward = (e.ward || 0) + e.wardAmt; dmgNumber(`WARD +${e.wardAmt}`, 'warded', 20); tone(700, .2, 'sine', .08, 1200); hud(); await wait(150); }
-  if (ab('burn')) { if (RUN.gear.burnImmune) floatAtHero('burn immune', 'oh'); else { F.burn = 3; floatAtHero('burning!', 'hurt'); } hud(); await wait(120); }
-  if (ab('poison') && !F.poison) {
+  const clean = F.cleanse > 0; if (clean) F.cleanse--;             // Cleansing Herb blocks this attack's ailments
+  if (ab('burn')) { if (RUN.gear.burnImmune || clean) floatAtHero(clean ? '🌿 cleansed' : 'burn immune', 'oh'); else { F.burn = 3; floatAtHero('burning!', 'hurt'); } hud(); await wait(120); }
+  if (ab('summon') && (F.summons = (F.summons || 0) + 1) % 3 === 0) {   // summons on every 3rd attack only
+    const free = empties(), live = F.grid.filter(t => t && t.t === 'junk').length;
+    if (live >= 3) floatAtHero('summon fizzled', 'oh');                     // never more than 3 boulders on the board
+    else if (free.length && !(RUN.gear.junkResist && rand() < RUN.gear.junkResist)) {
+      const i = pick(free); F.grid[i] = { id: nid(), t: 'junk', l: 1 }; renderBoard();
+      sfx.junk(); shake(boardEl, 4, 140); floatAtCell(i, 'boulder!', 'junk'); await wait(200);
+    } else if (free.length) floatAtHero('summon fizzled', 'oh');
+  }
+  if (ab('manaburn') && F.mana > 0) {
+    if (RUN.gear.manaGuard) floatAtHero('mana guarded', 'oh');
+    else { F.mana = 0; floatAtHero('mana burned!', 'curse'); tone(320, .25, 'sawtooth', .06, 120); hud(); await wait(150); }
+  }
+  if (ab('poison') && !F.poison && clean) floatAtHero('🌿 cleansed', 'heal');
+  else if (ab('poison') && !F.poison) {
     F.poison = true; floatAtHero('poisoned!', 'poison'); hud(); await wait(150);
   }
-  if (ab('curse')) {
+  if (ab('curse') && clean) floatAtHero('🌿 curse blocked', 'heal');
+  else if (ab('curse')) {
     let best = -1;
     F.grid.forEach((t, i) => { if (isAtk(t?.t) && (best < 0 || t.l > F.grid[best].l)) best = i; });
     if (best >= 0 && F.grid[best].l >= 2) {
@@ -1410,13 +1775,17 @@ function startFight(r) {
   RUN.room = r;
   const def = ROOMS[r].enemy;
   const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) + RUN.gear.cdPlus : Infinity;
+  const lay = parseLayout(ROOMS[r].layout);
+  N = lay.n; WALL = lay.walls;
   F = { grid: Array(N * N).fill(null), enemy: { ...def, resist: def.weak ? OPP[def.weak] : undefined, abilities: def.abilities || [], ward: 0, maxHp: def.hp, cdMax, cd: cdMax }, oh: 0, poison: false, burn: 0, combo: 0, mana: 0,
     pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false };
   smashMode = false;
   if (RUN.elixir && r > 0) F.oh = 6;
   if (RUN.gear.startOh) F.oh = Math.max(F.oh, RUN.gear.startOh);
+  for (const i of lay.boulders) F.grid[i] = { id: nid(), t: 'junk', l: 1 };
   F.next = rollTile(); spawnTile(); spawnTile();
   for (const el of els.values()) el.remove(); els.clear();
+  buildCells();
   renderBoard(); mountMonster(); hud(); showCombo(0);
   hint(ROOMS[r].tip);
   prog.best[RUN.world] = Math.max(prog.best[RUN.world] || 0, r + 1); saveProg();
@@ -1441,9 +1810,10 @@ async function victory() {
   await banner('Victory', `${F.swipes} swipes · +${earned} 💎`, 600);
   const dropKey = `${RUN.world}-${RUN.room}`;
   if (!gear.drops[dropKey]) {               // first defeat of this enemy: claim its drop and save before any screen
-    const id = rollGear(!!F.enemy.boss);
-    gear.drops[dropKey] = id || 'none';
-    if (id) await lootScreen(id, grantGear(id)); else saveGear();
+    const id = rollGear(F.enemy.boss ? 1 : 0);
+    gear.drops[dropKey] = id || 'gems';
+    if (id) await lootScreen(id, grantGear(id));
+    else { saveGear(); setGems(gems + 60); await banner('Treasure', 'Every item found · +60 💎', 600); }   // pool exhausted
   }
   if (RUN.room >= ROOMS.length - 1) return endScreen(true);
   relicScreen();
@@ -1452,12 +1822,12 @@ function gearIcon(id, cls = 'ic') {
   const G = GEAR[id];
   return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${PIC('gear-' + id)}</div>`;
 }
-function lootScreen(id, worn) {
+function lootScreen(id, worn, from = `${F.enemy.name} dropped`) {
   return new Promise(done => {
     const G = GEAR[id], o = $('#lootPick');
     const note = G.slot === 'tile' ? 'Added to your Tile Bag inventory. Put it in your bag from 👝 Tile Bag.'
       : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
-    o.innerHTML = `<h2>Loot!</h2><p>${F.enemy.name} dropped</p>
+    o.innerHTML = `<h2>Loot!</h2><p>${from}</p>
       <div class="cards"><div class="card loot rar-${G.rar}">${gearIcon(id)}<div><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div></div></div>
       <p class="lootnote">${note}</p><button class="btn" id="lootOk">CONTINUE</button>`;
     o.classList.remove('hidden');
@@ -1536,7 +1906,12 @@ function setSmash(on) {
 async function smashAt(i) {
   const t = F.grid[i]; if (!t || busy) return;
   if (!spend('smash', 'smashes')) { setSmash(false); return; }
-  busy = true; F.snap = null; RUN.stats.smashes = (RUN.stats.smashes || 0) + 1;
+  busy = true; RUN.stats.smashes = (RUN.stats.smashes || 0) + 1;
+  if (F.snap) {   // a smash isn't a move: keep the last swipe undoable, minus the smashed tile and the charge spent
+    const sn = JSON.parse(F.snap), k = sn.F.grid.findIndex(x => x && x.id === t.id);
+    if (k >= 0) sn.F.grid[k] = null;
+    sn.F.smashes = F.smashes; F.snap = JSON.stringify(sn);
+  }
   F.grid[i] = null; renderBoard({ crumble: [t.id] });
   sfx.junk(); tone(180, .15, 'square', .1, 60); shake(boardEl, 5, 160); floatAtCell(i, 'smash!', 'junk');
   setSmash(false);
@@ -1567,7 +1942,7 @@ function shield(amount, at) {   // Aegis merge: overheal only, no cure
 /* item: drop two tier-2 tiles on adjacent empty cells */
 function adjPair() {
   const out = [];
-  for (let i = 0; i < N * N; i++) if (!F.grid[i]) for (const j of neighbors(i)) if (j > i && !F.grid[j]) out.push([i, j]);
+  for (let i = 0; i < N * N; i++) if (!F.grid[i] && !WALL[i]) for (const j of neighbors(i)) if (j > i && !F.grid[j]) out.push([i, j]);
   return out.length ? out : null;
 }
 function buyPair(type) {
@@ -1591,45 +1966,61 @@ const ITEM_INFO = {
 };
 const MARKET = {
   items: [
-    { id: 'smash3',   item: 'smash',   qty: 3, cost: 12, desc: 'Delete any tile. No turn used.' },
-    { id: 'blades2',  item: 'blades',  qty: 2, cost: 18, desc: 'Drop two tier-2 swords side by side: instant tier-3 hit.' },
-    { id: 'potions2', item: 'potions', qty: 2, cost: 14, desc: 'Drop two tier-2 potions side by side.' },
-    { id: 'undo5',    item: 'undo',    qty: 5, cost: 12, desc: 'Take back a swipe after your free one.' },
-    { id: 'revive1',  item: 'revive',  qty: 1, cost: 18, desc: 'Get back up at half HP when you fall.' },
+    { id: 'smash3',   item: 'smash',   qty: 3, cost: 60, desc: 'Delete any tile. No turn used.' },
+    { id: 'blades2',  item: 'blades',  qty: 2, cost: 90, desc: 'Drop two tier-2 attack tiles side by side: instant tier-3 hit.' },
+    { id: 'potions2', item: 'potions', qty: 2, cost: 70, desc: 'Drop two tier-2 potions side by side.' },
+    { id: 'undo5',    item: 'undo',    qty: 5, cost: 60, desc: 'Take back a swipe after your free one.' },
+    { id: 'revive1',  item: 'revive',  qty: 1, cost: 90, desc: 'Get back up at half HP when you fall.' },
   ],
   boosts: [
-    { id: 'ration', ic: '🍖', name: 'Iron Ration',     cost: 15, desc: '+10 max HP for your next run.' },
-    { id: 'elixir', ic: '✨', name: 'Starting Elixir', cost: 12, desc: 'Next run: begin every fight with 6 overheal.' },
-    { id: 'map',    ic: '🗺️', name: 'Treasure Map',    cost: 10, desc: 'Next run: relic choices show 4 options instead of 3.' },
-    { id: 'whet',   ic: '🪨', name: 'Sharpened Start', cost: 20, desc: 'Next run: begin with the Whetstone relic.' },
+    { id: 'ration', ic: '🍖', name: 'Iron Ration',     cost: 75, desc: '+10 max HP for your next run.' },
+    { id: 'elixir', ic: '✨', name: 'Starting Elixir', cost: 60, desc: 'Next run: begin every fight with 6 overheal.' },
+    { id: 'map',    ic: '🗺️', name: 'Treasure Map',    cost: 50, desc: 'Next run: relic choices show 4 options instead of 3.' },
+    { id: 'whet',   ic: '🪨', name: 'Sharpened Start', cost: 100, desc: 'Next run: begin with the Whetstone relic.' },
   ],
   gems: [
-    { id: 'g80',   gems: 80,   price: '$0.99', name: 'Handful of Gems' },
-    { id: 'g450',  gems: 450,  price: '$4.99', name: 'Pouch of Gems', tag: '+12% BONUS' },
-    { id: 'g1000', gems: 1000, price: '$9.99', name: 'Chest of Gems', tag: 'BEST VALUE' },
+    { id: 'g30',   gems: 30,   price: '$0.99',  name: 'Handful of Gems' },
+    { id: 'g160',  gems: 160,  price: '$4.99',  name: 'Pouch of Gems',   tag: '+6% BONUS' },
+    { id: 'g350',  gems: 350,  price: '$9.99',  name: 'Sack of Gems',    tag: '+16% BONUS' },
+    { id: 'g1900', gems: 1900, price: '$49.99', name: 'Chest of Gems',   tag: '+25% BONUS' },
+    { id: 'g4000', gems: 4000, price: '$99.99', name: 'Vault of Gems',   tag: 'BEST VALUE · +32%' },
   ],
 };
 /* permanent upgrades (saved). lv = current level; cost[i] = price of level i+1 */
 const UPGRADES = [
-  { id: 'sharp',  ic: '🗡️', name: 'Sharpened Edge', cost: [30, 50, 80, 120, 170],  desc: l => `Sword damage +${l * 10}% → +${(l + 1) * 10}%` },
-  { id: 'vigor',  ic: '❤️', name: 'Vigor',          cost: [25, 40, 60, 90, 130],   desc: l => `Max HP +${l * 5} → +${(l + 1) * 5}` },
-  { id: 'brew',   ic: '⚗️', name: 'Brewmaster',     cost: [30, 60, 100],           desc: l => `Potions heal +${l * 15}% → +${(l + 1) * 15}%` },
-  { id: 'tempo',  ic: '🥁', name: 'Battle Rhythm',  cost: [40, 80, 130],           desc: l => `Combo bonus per hit +${20 + l * 5}% → +${25 + l * 5}%` },
-  { id: 'toolkit',ic: '🧰', name: 'Toolkit',        cost: [90],                   desc: () => '+1 free Smash every fight.' },
+  { id: 'sharp',  ic: '🗡️', name: 'Sharpened Edge', cost: [150, 250, 400, 600, 850],  desc: l => `Attack damage +${l * 10}% → +${(l + 1) * 10}%` },
+  { id: 'vigor',  ic: '❤️', name: 'Vigor',          cost: [125, 200, 300, 450, 650],   desc: l => `Max HP +${l * 5} → +${(l + 1) * 5}` },
+  { id: 'brew',   ic: '⚗️', name: 'Brewmaster',     cost: [150, 300, 500],           desc: l => `Potions heal +${l * 15}% → +${(l + 1) * 15}%` },
+  { id: 'tempo',  ic: '🥁', name: 'Battle Rhythm',  cost: [200, 400, 650],           desc: l => `Combo bonus per hit +${20 + l * 5}% → +${25 + l * 5}%` },
+  { id: 'toolkit',ic: '🧰', name: 'Toolkit',        cost: [450],                   desc: () => '+1 free Smash every fight.' },
 ];
+const CHEST_SVG = '<svg class="chestsvg" viewBox="0 0 32 32"><path d="M4 14h24v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#6b4320"/><path d="M4 14v-3a7 7 0 0 1 7-7h10a7 7 0 0 1 7 7v3z" fill="#8a5a2c"/><path d="M4 14h24v3H4z" fill="var(--rc)"/><path d="M9 4.6V29M23 4.6V29" stroke="var(--rc)" stroke-width="2.4"/><rect x="13" y="12" width="6" height="8" rx="1.5" fill="#f2c14e" stroke="#2a1d10" stroke-width="1"/><circle cx="16" cy="16.5" r="1.2" fill="#2a1d10"/></svg>';
 /* cosmetic weapon skins: change how sword tiles look, nothing else */
 const SK = (inner, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const SKINS = {
   sword:  { name: 'Knight Sword', cost: 0,   h: 358, svg: null },
-  axe:    { name: 'Battle Axe',   cost: 60,  h: 12,  svg: SK('<path d="M4.5 20L15 9.5" stroke-width="2.8"/><path d="M12.5 6.5C14 3 19 2 21 4.5s.8 7.4-2.6 8.6z" fill="currentColor" stroke-width="1.2"/>') },
-  hammer: { name: 'War Hammer',   cost: 80,  h: 30,  svg: SK('<path d="M5 20l8.5-8.5" stroke-width="3"/><path d="M10.5 6.5l5-5 7 7-5 5z" fill="currentColor" stroke-width="1"/>') },
-  bow:    { name: 'Longbow',      cost: 100, h: 325, svg: SK('<path d="M6 2.5c8 1.5 14 7.5 15.5 15.5" stroke-width="2.6"/><path d="M6 2.5L21.5 18" stroke-width="1"/><path d="M3.5 20.5l12-12" stroke-width="2"/><path d="M17.5 6.5l-4.5.6 3.9 3.9z" fill="currentColor" stroke-width="1"/><path d="M3.5 20.5l-.5-3M3.5 20.5l3 .5" stroke-width="1.6"/>') },
-  spear:  { name: 'Spear',        cost: 60,  h: 200, svg: SK('<path d="M3 21L16 8" stroke-width="2.4"/><path d="M15 9l1-5.5L21.5 2.5 20.5 8z" fill="currentColor" stroke-width="1"/><path d="M12.5 9.5l2 2" stroke-width="2.2"/>') },
-  dagger: { name: 'Twin Daggers', cost: 90,  h: 50, svg: SK('<path d="M19 5L12 12" stroke-width="3"/><path d="M9.5 9.5l5 5" stroke-width="2.4"/><path d="M11 13l-4 4" stroke-width="2.6"/><path d="M5 5l5.5 5.5" stroke-width="2" opacity=".6"/>') },
-  flame:  { name: 'Flame Blade',  cost: 150, h: 24,  svg: null, flame: true },
+  axe:    { name: 'Battle Axe',   cost: 300,  h: 12,  svg: SK('<path d="M4.5 20L15 9.5" stroke-width="2.8"/><path d="M12.5 6.5C14 3 19 2 21 4.5s.8 7.4-2.6 8.6z" fill="currentColor" stroke-width="1.2"/>') },
+  hammer: { name: 'War Hammer',   cost: 400,  h: 30,  svg: SK('<path d="M5 20l8.5-8.5" stroke-width="3"/><path d="M10.5 6.5l5-5 7 7-5 5z" fill="currentColor" stroke-width="1"/>') },
+  bow:    { name: 'Longbow',      cost: 500, h: 325, svg: SK('<path d="M6 2.5c8 1.5 14 7.5 15.5 15.5" stroke-width="2.6"/><path d="M6 2.5L21.5 18" stroke-width="1"/><path d="M3.5 20.5l12-12" stroke-width="2"/><path d="M17.5 6.5l-4.5.6 3.9 3.9z" fill="currentColor" stroke-width="1"/><path d="M3.5 20.5l-.5-3M3.5 20.5l3 .5" stroke-width="1.6"/>') },
+  spear:  { name: 'Spear',        cost: 300,  h: 200, svg: SK('<path d="M3 21L16 8" stroke-width="2.4"/><path d="M15 9l1-5.5L21.5 2.5 20.5 8z" fill="currentColor" stroke-width="1"/><path d="M12.5 9.5l2 2" stroke-width="2.2"/>') },
+  dagger: { name: 'Twin Daggers', cost: 450,  h: 50, svg: SK('<path d="M19 5L12 12" stroke-width="3"/><path d="M9.5 9.5l5 5" stroke-width="2.4"/><path d="M11 13l-4 4" stroke-width="2.6"/><path d="M5 5l5.5 5.5" stroke-width="2" opacity=".6"/>') },
+  flame:  { name: 'Flame Blade',  cost: 750, h: 24,  svg: null, flame: true },
 };
-const STARTER = { price: '$1.99', gems: 100, items: { smash: 3, blades: 2, potions: 2, revive: 1 } };
-const AD_GEMS = 10, AD_PER_DAY = 3;
+/* cosmetic skins for the other tile families: the family's own art is the free default */
+const TILE_SKINS = {
+  potion: { label: 'Potion',  def: 'Classic Flask',  list: [['apple', 'Golden Apple', 300], ['heart', 'Heart Crystal', 450], ['tea', 'Healing Tea', 600]] },
+  fire:   { label: 'Fire',    def: 'Ember Blade',    list: [['wand', 'Ember Wand', 400], ['phoenix', 'Phoenix Feather', 550], ['axe', 'Magma Axe', 700]] },
+  ice:    { label: 'Ice',     def: 'Frost Blade',    list: [['wand', 'Frost Wand', 400], ['shuriken', 'Snowflake Star', 550], ['hammer', 'Glacier Hammer', 700]] },
+  storm:  { label: 'Storm',   def: 'Storm Blade',    list: [['hammer', 'Thunder Hammer', 400], ['staff', 'Storm Staff', 550], ['orb', 'Lightning Orb', 700]] },
+  venom:  { label: 'Venom',   def: 'Venom Fang',     list: [['scorpion', 'Scorpion Tail', 400], ['dagger', 'Poison Dagger', 550], ['staff', 'Snake Staff', 700]] },
+  aegis:  { label: 'Aegis',   def: 'Aegis Shield',   list: [['kite', 'Kite Shield', 300], ['buckler', 'Round Buckler', 450], ['bubble', 'Magic Bubble', 600]] },
+  thorn:  { label: 'Thorn',   def: 'Thorn Bark',     list: [['cactus', 'Cactus', 300], ['rose', 'Thorny Rose', 450], ['shell', 'Spiky Shell', 600]] },
+  herb:   { label: 'Herb',    def: 'Cleansing Herb', list: [['clover', 'Lucky Clover', 300], ['aloe', 'Aloe Leaf', 450], ['mushroom', 'Glow Mushroom', 600]] },
+  stone:  { label: 'Stone',   def: 'Stoneskin',      list: [['iron', 'Iron Plate', 300], ['geode', 'Crystal Geode', 450], ['turtle', 'Turtle Shell', 600]] },
+};
+let skinFam = 'sword';   // family shown in the market's Skins tab
+const STARTER = { price: '$1.99', gems: 150, items: { smash: 3, blades: 2, potions: 2, revive: 1 } };
+const AD_GEMS = 30, AD_PER_DAY = 3;
 let mTab = 'tiles';
 function invSummary() {
   const parts = Object.entries(inv).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_INFO[k].ic}×${n}`);
@@ -1662,6 +2053,7 @@ function refreshTitle() {
   $('#titleBag').textContent = bagSummary(); $('#titleInv').textContent = invSummary();
   const worn = equippedGear(); $('#titleGear').textContent = worn.length ? '🎒 ' + worn.map(id => `${GEAR[id].ic} ${GEAR[id].name}`).join(' · ') : '';
 }
+let gearSel = null;   // item highlighted in the gear grid
 let gearPick = null;   // empty slot chosen in the gear screen: 'r0' | 'r1' | 'a'
 function openGear() { gearPick = null; renderGear(); $('#gearEd').classList.remove('hidden'); }
 function closeGear() { $('#gearEd').classList.add('hidden'); refreshTitle(); }
@@ -1680,18 +2072,25 @@ function renderGear() {
   const slot = (key, id, label) => id && GEAR[id]
     ? `<button class="gslot rar-${GEAR[id].rar}" data-off="${id}" title="Unequip ${GEAR[id].name}"><span class="gi">${PIC('gear-' + id)}</span><b>${GEAR[id].name}</b><small>${label} · tap to remove</small></button>`
     : `<button class="gslot empty${gearPick === key ? ' pick' : ''}" data-pick="${key}"><span class="gi">＋</span><small>${label}${gearPick === key ? ' · pick below' : ''}</small></button>`;
-  const row = id => {
+  if (gearSel && (!gear.owned.includes(gearSel) || GEAR[gearSel].slot === 'tile')) gearSel = null;   // won tiles live in the Tile Bag, not here
+  const cell = id => {
     const G = GEAR[id], on = worn.includes(id);
-    const btn = G.slot === 'tile' ? '<button class="buy owned" disabled>IN BAG</button>'
-      : on ? `<button class="buy owned" data-off="${id}">WORN</button>` : `<button class="buy equip" data-on="${id}">EQUIP</button>`;
-    return `<div class="offer gear rar-${G.rar}">${gearIcon(id, G.slot === 'tile' ? 'ic' : 'ic')}<div class="tx"><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div>${btn}</div>`;
+    return `<button class="gcell rar-${G.rar}${on ? ' worn' : ''}${gearSel === id ? ' sel' : ''}" data-sel="${id}" title="${G.name}">${gearIcon(id, 'gi')}<b>${G.name}</b>${on ? '<i>✓</i>' : ''}</button>`;
   };
-  const sec = (title, kind) => { const ids = gear.owned.filter(id => GEAR[id]?.slot === kind); return ids.length ? `<div class="gsec">${title}</div><div class="offers">${ids.map(row).join('')}</div>` : ''; };
+  const detail = () => {
+    if (!gearSel) return `<div class="gdetail empty">Tap an item to see what it does.</div>`;
+    const G = GEAR[gearSel], on = worn.includes(gearSel);
+    const btn = G.slot === 'tile' ? '<button class="buy owned" disabled>IN BAG</button>'
+      : on ? `<button class="buy owned" data-off="${gearSel}">REMOVE</button>` : `<button class="buy equip" data-on="${gearSel}">EQUIP</button>`;
+    return `<div class="gdetail offer gear rar-${G.rar}">${gearIcon(gearSel)}<div class="tx"><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div>${btn}</div>`;
+  };
+  const sec = (title, kind) => { const ids = gear.owned.filter(id => GEAR[id]?.slot === kind); return ids.length ? `<div class="gsec">${title} <small>${ids.length}</small></div><div class="ggrid">${ids.map(cell).join('')}</div>` : ''; };
   o.innerHTML = `<div class="mhead"><button class="mback" id="gBack" title="Back (Esc)">←</button><h2>Gear</h2></div>
     <div class="bagmeta"><span>Wear 2 rings and 1 armor. Changes apply from your next run.</span></div>
-    <div class="gslots">${slot('r0', E.rings[0], 'Ring 1')}${slot('r1', E.rings[1], 'Ring 2')}${slot('a', E.armor, 'Armor')}</div>
-    ${gear.owned.length ? sec('RINGS', 'ring') + sec('ARMOR', 'armor') + sec('TILES', 'tile')
+    <div class="gslots">${slot('r0', E.rings[0], 'Ring 1')}${slot('a', E.armor, 'Armor')}${slot('r1', E.rings[1], 'Ring 2')}</div>
+    ${gear.owned.some(id => GEAR[id] && GEAR[id].slot !== 'tile') ? detail() + sec('RINGS', 'ring') + sec('ARMOR', 'armor')
       : '<p class="mnote">No gear yet. Every enemy drops one item the first time you beat it. Look for the glowing dot on the room map.</p>'}`;
+  o.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { gearSel = gearSel === b.dataset.sel ? null : b.dataset.sel; tone(520, .05, 'triangle', .05); renderGear(); });
   $('#gBack').onclick = closeGear;
   o.querySelectorAll('[data-off]').forEach(b => b.onclick = () => unequipGear(b.dataset.off));
   o.querySelectorAll('[data-on]').forEach(b => b.onclick = () => equipGear(b.dataset.on));
@@ -1717,7 +2116,7 @@ function renderBag() {
     <div class="bagmeta"><span>⚔️ <b>${counts.attack}</b> · 🧪 <b>${counts.potion}</b> · 💠 <b>${counts.mana}</b> · 🃏 <b>${counts.wild}</b> · 💣 <b>${counts.bomb}</b></span><span>Tap a slot to remove it</span></div>
     <div class="bagwarn">${warn}</div>
     <div class="offers">${rows}</div>
-    <div class="mrow"><button class="btn alt" id="bFill">Fill with Sword I</button><button class="btn alt" id="bReset">Reset to starter</button></div>`;
+    <div class="mrow"><button class="btn alt" id="bFill">Fill with Attack I</button><button class="btn alt" id="bReset">Reset to starter</button></div>`;
   $('#bBack').onclick = closeBag;
   o.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { bag.splice(+b.dataset.rm, 1); saveBag(); tone(300, .06, 'triangle', .06); renderBag(); });
   o.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const k = b.dataset.add; if (!canAdd(k)) return; bag.push(k); saveBag(); tone(600, .06, 'triangle', .06); renderBag(); });
@@ -1755,11 +2154,28 @@ function renderMarket() {
         <span>${done ? (max > 1 ? u.desc(lv - 1).split('→')[1].trim() + ' (max)' : u.desc(lv) + ' ✔') : u.desc(lv)}</span>
         <div class="pips2">${Array.from({ length: max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
         ${done ? '<button class="buy owned" disabled>MAX</button>' : `<button class="buy" data-upg="${u.id}" ${gems < c ? 'disabled' : ''}>💎 ${c}</button>`}</div>`; }).join('');
+  } else if (mTab === 'chests') {
+    body = CHESTS.map(c => {
+      const { rars } = gearRars(c.col, c.strict), tot = rars.reduce((n, r) => n + RARITY[r].w[c.col], 0);
+      const odds = rars.map(r => `<i class="rar-${r}">${RARITY[r].name} ${Math.round(RARITY[r].w[c.col] / tot * 100)}%</i>`).join('');
+      return `<div class="offer gear chest rar-${c.id}"><div class="ic">${CHEST_SVG}</div><div class="tx"><b>${c.name}</b><span>${c.desc}</span>
+        <div class="odds">${rars.length ? odds : '<i>Nothing left to find</i>'}</div></div>
+        ${rars.length ? `<button class="buy" data-chest="${c.id}" ${gems < c.cost ? 'disabled' : ''}>💎 ${c.cost}</button>` : '<button class="buy owned" disabled>EMPTY</button>'}</div>`;
+    }).join('');
   } else if (mTab === 'skins') {
-    body = Object.entries(SKINS).map(([k, sk]) => { const owned = cos.owned.includes(k), on = cos.weapon === k;
-      const prev = `<div class="prev"><div class="tile${sk.flame ? ' flame' : ''}" data-t="sword" style="--lv:3"><div class="face">${swordPic(k)}<span class="lv">3</span></div></div></div>`;
-      return `<div class="offer">${prev}<div class="tx"><b>${sk.name}</b><span>${k === 'sword' ? 'The classic.' : 'Cosmetic: replaces the sword art on tiles and hits.'}</span>${on ? '<em>Equipped</em>' : ''}</div>
-        ${on ? '<button class="buy owned" disabled>ON</button>' : owned ? `<button class="buy equip" data-equip="${k}">EQUIP</button>` : `<button class="buy" data-skin="${k}" ${gems < sk.cost ? 'disabled' : ''}>💎 ${sk.cost}</button>`}</div>`; }).join('');
+    const fams = [['sword', 'Attack'], ...Object.entries(TILE_SKINS).map(([k, f]) => [k, f.label])];
+    const card = (fam, id, name, cost, pic, flame) => {
+      const key = fam === 'sword' ? id : `${fam}-${id}`, owned = !cost || cos.owned.includes(key);
+      const on = fam === 'sword' ? cos.weapon === id : (cos.tile[fam] || 'default') === id;
+      const btn = on ? '<button class="buy owned" disabled>ON</button>' : owned ? `<button class="buy equip" data-tequip="${fam}:${id}">EQUIP</button>`
+        : `<button class="buy" data-tskin="${fam}:${id}" ${gems < cost ? 'disabled' : ''}>💎 ${cost}</button>`;
+      return `<div class="skcard${on ? ' on' : ''}"><div class="prev"><div class="tile${flame ? ' flame' : ''}" data-t="${fam}" style="--lv:3"><div class="face">${pic}<span class="lv">3</span></div></div></div><b>${name}</b>${btn}</div>`;
+    };
+    const cards = skinFam === 'sword'
+      ? Object.entries(SKINS).map(([k, sk]) => card('sword', k, sk.name, sk.cost, swordPic(k), sk.flame))
+      : [card(skinFam, 'default', TILE_SKINS[skinFam].def, 0, PIC(`tile-${skinFam}`, 'tic')),
+         ...TILE_SKINS[skinFam].list.map(([id, name, cost]) => card(skinFam, id, name, cost, PIC(`skin-${skinFam}-${id}`, 'tic')))];
+    body = `<div class="skfam">${fams.map(([k, l]) => `<button data-fam="${k}" class="${skinFam === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="skgrid">${cards.join('')}</div>`;
   } else {
     const st = Object.entries(STARTER.items).map(([k, n]) => `${ITEM_INFO[k].ic}×${n}`).join(' ');
     body = (meta.starter ? '' : `<div class="offer featured"><div class="ic">🎁</div><div class="tx"><span class="tagline">ONE-TIME</span><b>Starter Pack</b><span>💎 ${STARTER.gems} + ${st}</span></div>
@@ -1772,9 +2188,10 @@ function renderMarket() {
   }
   const m = $('#market');
   m.innerHTML = `<div class="mhead"><button class="mback" id="mBack" title="Back (Esc)">←</button><h2>Marketplace</h2><span class="mgems">💎 ${gems}</span></div>
-    <div class="tabs">${[['tiles', 'Tiles'], ['items', 'Items'], ['boosts', 'Boosts'], ['upgrades', 'Upgrades'], ['skins', 'Skins'], ['gems', 'Gems']].map(([k, l]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="tabs">${[['tiles', 'Tiles'], ['chests', 'Chests'], ['items', 'Items'], ['boosts', 'Boosts'], ['upgrades', 'Upgrades'], ['skins', 'Skins'], ['gems', 'Gems']].map(([k, l]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="offers">${body}</div>
-    ${mTab === 'tiles' ? `<p class="mnote">Stronger tiles are your main progression. Put them in your 👝 Tile Bag from the main menu; spawns are drawn from the bag.<br>Element tiles also merge with a plain Sword of the same tier, making a <b>½ element</b> tile at half elemental strength. Weakness hits deal ×3; the opposite element (🔥↔❄️, ⚡↔🐍) deals ×0.5.</p>` : ''}
+    ${mTab === 'tiles' ? `<p class="mnote">Stronger tiles are your main progression. Put them in your 👝 Tile Bag from the main menu; spawns are drawn from the bag.<br>Element tiles also merge with a plain Attack tile of the same tier, making a <b>½ element</b> tile at half elemental strength. Weakness hits deal ×3; the opposite element (🔥↔❄️, ⚡↔🐍) deals ×0.5.</p>` : ''}
+    ${mTab === 'chests' ? `<p class="mnote">Chests never give gear you already own. Gear goes to 🎒 Gear on the title screen; tiles go to your 👝 Tile Bag inventory. Odds shift as you collect, since only rarities with gear left can roll.</p>` : ''}
     ${mTab === 'items' ? `<p class="mnote">Items go into your supplies 📦. In a run, free charges are used first, then supplies, then gems.</p>` : ''}
     ${mTab === 'boosts' ? `<p class="mnote">Boosts apply to your next run only and are used up when it starts.</p>` : ''}
     ${mTab === 'upgrades' ? `<p class="mnote">Upgrades are permanent and apply to every run in every world.</p>` : ''}
@@ -1795,15 +2212,28 @@ function renderMarket() {
     if (canAdd(k)) { bag.push(k); saveBag(); }
     purchased(b, `+1 ${K.name}`);
   });
+  m.querySelectorAll('[data-chest]').forEach(b => b.onclick = async () => {
+    const c = CHESTS.find(x => x.id === b.dataset.chest); if (gems < c.cost) return;
+    const id = rollGear(c.col, c.strict); if (!id) return renderMarket();
+    setGems(gems - c.cost); const worn = grantGear(id);
+    purchased(b, c.name);
+    await lootScreen(id, worn, `You open the ${c.name}`);
+    renderMarket();
+  });
   m.querySelectorAll('[data-upg]').forEach(b => b.onclick = () => {
     const u = UPGRADES.find(x => x.id === b.dataset.upg), c = u.cost[upg[u.id]]; if (c == null || gems < c) return;
     setGems(gems - c); upg[u.id]++; saveUpg(); purchased(b, `${u.name} Lv ${upg[u.id]}`);
   });
-  m.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => {
-    const k = b.dataset.skin, sk = SKINS[k]; if (gems < sk.cost) return;
-    setGems(gems - sk.cost); cos.owned.push(k); cos.weapon = k; saveCos(); purchased(b, `${sk.name} equipped`);
+  m.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => { skinFam = b.dataset.fam; tone(520, .05, 'triangle', .05); renderMarket(); });
+  const setSkin = (fam, id) => { if (fam === 'sword') cos.weapon = id; else if (id === 'default') delete cos.tile[fam]; else cos.tile[fam] = id; saveCos(); };
+  m.querySelectorAll('[data-tskin]').forEach(b => b.onclick = () => {
+    const [fam, id] = b.dataset.tskin.split(':');
+    const cost = fam === 'sword' ? SKINS[id].cost : TILE_SKINS[fam].list.find(x => x[0] === id)[2];
+    if (gems < cost) return;
+    setGems(gems - cost); cos.owned.push(fam === 'sword' ? id : `${fam}-${id}`); setSkin(fam, id);
+    purchased(b, 'Skin equipped');
   });
-  m.querySelectorAll('[data-equip]').forEach(b => b.onclick = () => { cos.weapon = b.dataset.equip; saveCos(); sfx.coin(); renderMarket(); });
+  m.querySelectorAll('[data-tequip]').forEach(b => b.onclick = () => { const [fam, id] = b.dataset.tequip.split(':'); setSkin(fam, id); sfx.coin(); renderMarket(); });
   m.querySelectorAll('[data-gems]').forEach(b => b.onclick = () => {
     const o = MARKET.gems.find(x => x.id === b.dataset.gems); setGems(gems + o.gems); purchased(b, `+${o.gems} 💎`);
   });
@@ -1874,7 +2304,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'Enter' && onTitle) $('#startBtn').click();
 });
 let p0 = null;
-app.addEventListener('pointerdown', e => { ac(); if (e.target.closest('button,.overlay')) return; p0 = { x: e.clientX, y: e.clientY }; });
+app.addEventListener('pointerdown', e => { ac(); if (smashMode || e.target.closest('button,.overlay')) return; p0 = { x: e.clientX, y: e.clientY }; });   // a smash tap never turns into a swipe
 addEventListener('pointerup', e => {
   if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
@@ -1907,9 +2337,14 @@ function openSettings() {
     <button class="btn alt" id="sSound">${sfxLabel()}</button>
     <button class="btn alt" id="sMusic">${musicLabel()}</button>
     <button class="btn" id="sBack">BACK</button>
+    <p class="seed">Debug</p>
+    <button class="btn alt" id="sUnlock">🛠 UNLOCK ALL WORLDS</button>
+    <button class="btn alt" id="sGems">🛠 +1000 GEMS</button>
     <p class="seed">${$('#titleSeed').textContent}</p>`;
   o.classList.remove('hidden');
   audioButtons('s');
+  $('#sUnlock').onclick = () => { prog.unlocked = WORLDS.length - 1; saveProg(); renderWorldSel(); $('#sUnlock').textContent = '✓ ALL WORLDS UNLOCKED'; };
+  $('#sGems').onclick = () => { setGems(gems + 1000); $('#sGems').textContent = `✓ GEMS: ${gems}`; };
   $('#sBack').onclick = () => o.classList.add('hidden');
 }
 /* ---- bottom tab bar: home (fight) + sub-screens; shown whenever the title screen is up ---- */
@@ -1941,7 +2376,7 @@ $('#skill').onclick = castBolt;
 refreshTitle();
 
 // debug hooks for playtesting / automated checks
-window.DS = { get F() { return F; }, get RUN() { return RUN; }, N, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
+window.DS = { get F() { return F; }, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
 })();
 </script>
 </body>
