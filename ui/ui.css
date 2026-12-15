@@ -125,7 +125,7 @@ body{background:radial-gradient(circle at 50% 0%, #2a1f3640 0, #0b0810c0 70%);im
 
 /* beaten world: gold medal on the boss + gold name */
 #wCard .wclear{position:absolute;right:4px;top:6px;width:48px;height:48px;z-index:1;
-  background:url(ic-cleared.png) center/contain no-repeat;image-rendering:pixelated;
+  background:url(../icons/medal-cleared.webp) center/contain no-repeat;image-rendering:auto;
   filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 8px #ffd35a66);animation:wclearIn .4s cubic-bezier(.3,1.6,.6,1)}
 @keyframes wclearIn{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
 

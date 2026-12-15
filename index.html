@@ -2376,7 +2376,7 @@ $('#skill').onclick = castBolt;
 refreshTitle();
 
 // debug hooks for playtesting / automated checks
-window.DS = { get F() { return F; }, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
+window.DS = { get F() { return F; }, move: computeMove, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
 })();
 </script>
 </body>
