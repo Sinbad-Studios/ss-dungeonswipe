@@ -1,0 +1,7 @@
+# Godot (rebuild branch)
+godot/.godot/
+godot/export/
+godot/android/build/
+*.keystore
+*.jks
+node_modules/

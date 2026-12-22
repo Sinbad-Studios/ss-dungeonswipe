@@ -1,0 +1,2585 @@
+{
+ "MAXL": 10,
+ "SLIDE": 100,
+ "MANA_MAX": 6,
+ "BOLT_DMG": 12,
+ "WEAK_X": 3,
+ "RESIST_X": 0.5,
+ "BAG_SIZE": 10,
+ "OH_CAP": 0.5,
+ "SPEND_TIER": null,
+ "SPENT": {
+  "potion": false,
+  "mana": true
+ },
+ "GEM_START": 120,
+ "FIRST_CLEAR_BONUS": 90,
+ "COST": {
+  "smash": 25,
+  "blades": 50,
+  "potions": 40,
+  "undo": 15,
+  "revive": 100
+ },
+ "FREE": {
+  "smash": 1,
+  "undo": 1
+ },
+ "AD_GEMS": 30,
+ "AD_PER_DAY": 3,
+ "TYPE": {
+  "sword": {
+   "cat": "attack"
+  },
+  "fire": {
+   "cat": "attack",
+   "el": "fire"
+  },
+  "ice": {
+   "cat": "attack",
+   "el": "ice"
+  },
+  "storm": {
+   "cat": "attack",
+   "el": "storm"
+  },
+  "venom": {
+   "cat": "attack",
+   "el": "venom"
+  },
+  "potion": {
+   "cat": "potion"
+  },
+  "aegis": {
+   "cat": "potion",
+   "def": true
+  },
+  "thorn": {
+   "cat": "potion",
+   "def": true
+  },
+  "herb": {
+   "cat": "potion",
+   "def": true
+  },
+  "stone": {
+   "cat": "potion",
+   "def": true
+  },
+  "vamp": {
+   "cat": "attack"
+  },
+  "mana": {
+   "cat": "mana"
+  },
+  "wild": {
+   "cat": "wild"
+  },
+  "bomb": {
+   "cat": "bomb"
+  },
+  "junk": {
+   "cat": "junk"
+  }
+ },
+ "EL": {
+  "fire": {
+   "ic": "🔥",
+   "name": "Fire",
+   "effect": "burns"
+  },
+  "ice": {
+   "ic": "❄️",
+   "name": "Ice",
+   "effect": "chills"
+  },
+  "storm": {
+   "ic": "⚡",
+   "name": "Storm",
+   "effect": "pierces"
+  },
+  "venom": {
+   "ic": "🐍",
+   "name": "Venom",
+   "effect": "poisons"
+  }
+ },
+ "OPP": {
+  "fire": "ice",
+  "ice": "fire",
+  "storm": "venom",
+  "venom": "storm"
+ },
+ "TILE_KINDS": {
+  "sword1": {
+   "t": "sword",
+   "l": 1,
+   "name": "Attack I",
+   "free": true,
+   "desc": "Merge two for a 3-damage hit."
+  },
+  "sword2": {
+   "t": "sword",
+   "l": 2,
+   "name": "Attack II",
+   "cost": 200,
+   "desc": "Spawns at tier 2: one merge is a 6-damage hit."
+  },
+  "sword3": {
+   "t": "sword",
+   "l": 3,
+   "name": "Attack III",
+   "cost": 600,
+   "desc": "Spawns at tier 3: merge two for a 12-damage hit."
+  },
+  "potion1": {
+   "t": "potion",
+   "l": 1,
+   "name": "Potion I",
+   "free": true,
+   "desc": "Merge two to heal 4."
+  },
+  "potion2": {
+   "t": "potion",
+   "l": 2,
+   "name": "Potion II",
+   "cost": 150,
+   "desc": "Spawns at tier 2: merge two to heal 7."
+  },
+  "potion3": {
+   "t": "potion",
+   "l": 3,
+   "name": "Potion III",
+   "cost": 450,
+   "desc": "Spawns at tier 3: merge two to heal 13."
+  },
+  "mana1": {
+   "t": "mana",
+   "l": 1,
+   "name": "Mana I",
+   "cost": 150,
+   "desc": "Merge two for +2 mana. 6 mana casts Arcane Bolt."
+  },
+  "mana2": {
+   "t": "mana",
+   "l": 2,
+   "name": "Mana II",
+   "cost": 350,
+   "desc": "Spawns at tier 2: merge two for +4 mana."
+  },
+  "fire1": {
+   "t": "fire",
+   "l": 1,
+   "name": "Fire I",
+   "cost": 250,
+   "desc": "🔥 Hits and burns: the enemy loses (tier) HP per swipe for 3 swipes."
+  },
+  "fire2": {
+   "t": "fire",
+   "l": 2,
+   "name": "Fire II",
+   "cost": 650,
+   "desc": "🔥 Spawns at tier 2. Hits and burns."
+  },
+  "ice1": {
+   "t": "ice",
+   "l": 1,
+   "name": "Ice I",
+   "cost": 250,
+   "desc": "❄️ Hits and chills: pushes the enemy attack back 1 swipe."
+  },
+  "ice2": {
+   "t": "ice",
+   "l": 2,
+   "name": "Ice II",
+   "cost": 650,
+   "desc": "❄️ Spawns at tier 2. Hits and chills."
+  },
+  "storm1": {
+   "t": "storm",
+   "l": 1,
+   "name": "Storm I",
+   "cost": 300,
+   "desc": "⚡ Hits that pierce armor and ward."
+  },
+  "storm2": {
+   "t": "storm",
+   "l": 2,
+   "name": "Storm II",
+   "cost": 750,
+   "desc": "⚡ Spawns at tier 2. Pierces armor and ward."
+  },
+  "venom1": {
+   "t": "venom",
+   "l": 1,
+   "name": "Venom I",
+   "cost": 250,
+   "desc": "🐍 Half-damage hit that stacks venom: the enemy loses that much HP every swipe and can't regenerate."
+  },
+  "venom2": {
+   "t": "venom",
+   "l": 2,
+   "name": "Venom II",
+   "cost": 650,
+   "desc": "🐍 Spawns at tier 2. Stacks more venom."
+  },
+  "wild1": {
+   "t": "wild",
+   "l": 1,
+   "name": "Wild",
+   "cost": 400,
+   "desc": "🃏 Merges with any tile of the same tier and becomes that type."
+  },
+  "bomb1": {
+   "t": "bomb",
+   "l": 1,
+   "name": "Bomb",
+   "cost": 225,
+   "desc": "💣 Merge two to explode: clears the 8 tiles around it and hits for each one."
+  },
+  "aegis1": {
+   "t": "aegis",
+   "l": 1,
+   "name": "Aegis Shield I",
+   "cost": 275,
+   "desc": "🛡️ Merge two for a 3 × tier shield that soaks hits. Merges with a Potion: half shield plus a heal."
+  },
+  "aegis2": {
+   "t": "aegis",
+   "l": 2,
+   "name": "Aegis Shield II",
+   "cost": 650,
+   "desc": "🛡️ Spawns at tier 2. Bigger shields."
+  },
+  "thorn1": {
+   "t": "thorn",
+   "l": 1,
+   "name": "Thorn Bark I",
+   "cost": 275,
+   "desc": "🌵 Merge two to grow thorns: the next enemy attack hurts it for 2 × tier. Merges with a Potion: half thorns plus a heal."
+  },
+  "thorn2": {
+   "t": "thorn",
+   "l": 2,
+   "name": "Thorn Bark II",
+   "cost": 650,
+   "desc": "🌵 Spawns at tier 2. Sharper thorns."
+  },
+  "herb1": {
+   "t": "herb",
+   "l": 1,
+   "name": "Cleansing Herb I",
+   "cost": 250,
+   "desc": "🌿 Merge two to cure poison and burn, and block poison, burn and curse for 2 attacks. Merges with a Potion: 1 attack plus a heal."
+  },
+  "herb2": {
+   "t": "herb",
+   "l": 2,
+   "name": "Cleansing Herb II",
+   "cost": 600,
+   "desc": "🌿 Spawns at tier 2. Cures and protects."
+  },
+  "stone1": {
+   "t": "stone",
+   "l": 1,
+   "name": "Stoneskin I",
+   "cost": 275,
+   "desc": "🪨 Merge two: enemy hits deal (tier) less damage for the next 2 attacks. Merges with a Potion: half armor plus a heal."
+  },
+  "stone2": {
+   "t": "stone",
+   "l": 2,
+   "name": "Stoneskin II",
+   "cost": 650,
+   "desc": "🪨 Spawns at tier 2. Tougher skin."
+  },
+  "storm3": {
+   "t": "storm",
+   "l": 3,
+   "name": "Storm III",
+   "dropOnly": true,
+   "desc": "⚡ Spawns at tier 3. Pierces armor and ward."
+  },
+  "vamp1": {
+   "t": "vamp",
+   "l": 1,
+   "name": "Vampire Blade",
+   "dropOnly": true,
+   "desc": "🩸 An attack tile whose hits heal you its tier in HP."
+  },
+  "fire3": {
+   "t": "fire",
+   "l": 3,
+   "name": "Fire III",
+   "dropOnly": true,
+   "desc": "🔥 Spawns at tier 3. Big burns."
+  },
+  "ice3": {
+   "t": "ice",
+   "l": 3,
+   "name": "Ice III",
+   "dropOnly": true,
+   "desc": "❄️ Spawns at tier 3. Deep chills."
+  },
+  "venom3": {
+   "t": "venom",
+   "l": 3,
+   "name": "Venom III",
+   "dropOnly": true,
+   "desc": "🐍 Spawns at tier 3. Heavy venom."
+  },
+  "aegis3": {
+   "t": "aegis",
+   "l": 3,
+   "name": "Aegis Shield III",
+   "dropOnly": true,
+   "desc": "🛡️ Spawns at tier 3. Huge shields."
+  },
+  "thorn3": {
+   "t": "thorn",
+   "l": 3,
+   "name": "Thorn Bark III",
+   "dropOnly": true,
+   "desc": "🌵 Spawns at tier 3. Brutal thorns."
+  },
+  "herb3": {
+   "t": "herb",
+   "l": 3,
+   "name": "Cleansing Herb III",
+   "dropOnly": true,
+   "desc": "🌿 Spawns at tier 3. Blocks ailments for 3 attacks."
+  },
+  "stone3": {
+   "t": "stone",
+   "l": 3,
+   "name": "Stoneskin III",
+   "dropOnly": true,
+   "desc": "🪨 Spawns at tier 3. Granite skin."
+  }
+ },
+ "DEFAULT_BAG": [
+  "sword1",
+  "sword1",
+  "sword1",
+  "sword1",
+  "sword1",
+  "sword1",
+  "sword2",
+  "potion1",
+  "potion1",
+  "potion1"
+ ],
+ "RARITY": {
+  "common": {
+   "name": "Common",
+   "w": [
+    60,
+    0,
+    70,
+    0
+   ]
+  },
+  "rare": {
+   "name": "Rare",
+   "w": [
+    32,
+    70,
+    25,
+    75
+   ]
+  },
+  "epic": {
+   "name": "Epic",
+   "w": [
+    8,
+    30,
+    5,
+    25
+   ]
+  }
+ },
+ "CHESTS": [
+  {
+   "id": "common",
+   "col": 2,
+   "name": "Common Chest",
+   "cost": 300,
+   "desc": "One random gear item you don't own yet."
+  },
+  {
+   "id": "rare",
+   "col": 3,
+   "name": "Rare Chest",
+   "cost": 800,
+   "desc": "One random gear item, always Rare or better.",
+   "strict": true
+  }
+ ],
+ "SLOTNAME": {
+  "ring": "Ring",
+  "armor": "Armor",
+  "tile": "Tile"
+ },
+ "GEAR": {
+  "emberRing": {
+   "slot": "ring",
+   "ic": "🔥",
+   "rar": "common",
+   "name": "Ember Ring",
+   "desc": "Fire hits deal +2 damage.",
+   "fx": {
+    "elem": {
+     "fire": 2
+    }
+   }
+  },
+  "frostRing": {
+   "slot": "ring",
+   "ic": "❄️",
+   "rar": "common",
+   "name": "Frost Ring",
+   "desc": "Ice hits deal +2 damage.",
+   "fx": {
+    "elem": {
+     "ice": 2
+    }
+   }
+  },
+  "stormRing": {
+   "slot": "ring",
+   "ic": "⚡",
+   "rar": "common",
+   "name": "Storm Ring",
+   "desc": "Storm hits deal +2 damage.",
+   "fx": {
+    "elem": {
+     "storm": 2
+    }
+   }
+  },
+  "fangRing": {
+   "slot": "ring",
+   "ic": "🐍",
+   "rar": "common",
+   "name": "Fang Ring",
+   "desc": "Venom hits stack +1 extra venom.",
+   "fx": {
+    "venomPlus": 1
+   }
+  },
+  "healBand": {
+   "slot": "ring",
+   "ic": "💚",
+   "rar": "common",
+   "name": "Healer's Band",
+   "desc": "Potion merges heal 25% more.",
+   "fx": {
+    "potionMult": 1.25
+   }
+  },
+  "sigil": {
+   "slot": "ring",
+   "ic": "🔮",
+   "rar": "rare",
+   "name": "Arcane Signet",
+   "desc": "Mana merges give +1 extra mana.",
+   "fx": {
+    "manaPlus": 1
+   }
+  },
+  "slothRing": {
+   "slot": "ring",
+   "ic": "🐌",
+   "rar": "rare",
+   "name": "Ring of Sloth",
+   "desc": "Enemies attack 1 swipe later.",
+   "fx": {
+    "cdPlus": 1
+   }
+  },
+  "rhythmRing": {
+   "slot": "ring",
+   "ic": "🥁",
+   "rar": "rare",
+   "name": "Ring of Rhythm",
+   "desc": "Combo multiplier cap +0.5.",
+   "fx": {
+    "comboCap": 0.5
+   }
+  },
+  "infernoBand": {
+   "slot": "ring",
+   "ic": "🌋",
+   "rar": "epic",
+   "name": "Inferno Band",
+   "desc": "Burns last 2 more swipes and deal +1 per swipe.",
+   "fx": {
+    "burnT": 2,
+    "burnDmg": 1
+   }
+  },
+  "glacierRing": {
+   "slot": "ring",
+   "ic": "🧊",
+   "rar": "epic",
+   "name": "Glacier Signet",
+   "desc": "Each ice hit chills twice: +2 swipes instead of +1.",
+   "fx": {
+    "chillX": 2
+   }
+  },
+  "jerkin": {
+   "slot": "armor",
+   "ic": "🧥",
+   "rar": "common",
+   "name": "Leather Jerkin",
+   "desc": "+5 max HP.",
+   "fx": {
+    "maxHp": 5
+   }
+  },
+  "chain": {
+   "slot": "armor",
+   "ic": "⛓️",
+   "rar": "common",
+   "name": "Chainmail",
+   "desc": "Enemy hits deal 1 less damage.",
+   "fx": {
+    "armor": 1
+   }
+  },
+  "plate": {
+   "slot": "armor",
+   "ic": "🛡️",
+   "rar": "rare",
+   "name": "Iron Plate",
+   "desc": "Enemy hits deal 2 less damage. +5 max HP.",
+   "fx": {
+    "armor": 2,
+    "maxHp": 5
+   }
+  },
+  "trollVest": {
+   "slot": "armor",
+   "ic": "🧌",
+   "rar": "rare",
+   "name": "Troll-hide Vest",
+   "desc": "+15 max HP.",
+   "fx": {
+    "maxHp": 15
+   }
+  },
+  "wardRobe": {
+   "slot": "armor",
+   "ic": "👘",
+   "rar": "rare",
+   "name": "Warded Robe",
+   "desc": "Start every fight with 6 overheal.",
+   "fx": {
+    "startOh": 6
+   }
+  },
+  "dragonscale": {
+   "slot": "armor",
+   "ic": "🐉",
+   "rar": "epic",
+   "name": "Dragonscale",
+   "desc": "Enemy hits deal 3 less damage. Immune to burn.",
+   "fx": {
+    "armor": 3,
+    "burnImmune": true
+   }
+  },
+  "t_fire2": {
+   "slot": "tile",
+   "tile": "fire2",
+   "rar": "rare",
+   "name": "+1 Fire II",
+   "desc": "🔥 Spawns at tier 2. Hits and burns."
+  },
+  "t_ice2": {
+   "slot": "tile",
+   "tile": "ice2",
+   "rar": "rare",
+   "name": "+1 Ice II",
+   "desc": "❄️ Spawns at tier 2. Hits and chills."
+  },
+  "t_storm2": {
+   "slot": "tile",
+   "tile": "storm2",
+   "rar": "rare",
+   "name": "+1 Storm II",
+   "desc": "⚡ Spawns at tier 2. Pierces armor and ward."
+  },
+  "t_sword3": {
+   "slot": "tile",
+   "tile": "sword3",
+   "rar": "rare",
+   "name": "+1 Attack III",
+   "desc": "Spawns at tier 3: merge two for a 12-damage hit."
+  },
+  "t_vamp": {
+   "slot": "tile",
+   "tile": "vamp1",
+   "rar": "epic",
+   "name": "Vampire Blade",
+   "desc": "🩸 An attack tile whose hits heal you its tier in HP."
+  },
+  "t_aegis": {
+   "slot": "tile",
+   "tile": "aegis3",
+   "rar": "epic",
+   "name": "Aegis Shield III",
+   "desc": "🛡️ Spawns at tier 3. Huge shields."
+  },
+  "t_storm3": {
+   "slot": "tile",
+   "tile": "storm3",
+   "rar": "epic",
+   "name": "Storm III",
+   "desc": "⚡ Spawns at tier 3. Pierces armor and ward."
+  },
+  "hawkRing": {
+   "slot": "ring",
+   "ic": "🦅",
+   "rar": "rare",
+   "name": "Hawkeye Ring",
+   "desc": "Your hits never miss, even against dodgers.",
+   "fx": {
+    "trueAim": true
+   }
+  },
+  "groundBand": {
+   "slot": "ring",
+   "ic": "🪨",
+   "rar": "rare",
+   "name": "Grounding Band",
+   "desc": "Enemies can't burn your mana.",
+   "fx": {
+    "manaGuard": true
+   }
+  },
+  "scavRing": {
+   "slot": "ring",
+   "ic": "🧲",
+   "rar": "common",
+   "name": "Scavenger's Charm",
+   "desc": "Summoned boulders fail half the time.",
+   "fx": {
+    "junkResist": 0.5
+   }
+  },
+  "tideRing": {
+   "slot": "ring",
+   "ic": "🌊",
+   "rar": "common",
+   "name": "Tidal Ring",
+   "desc": "Ice hits deal +3 damage.",
+   "fx": {
+    "elem": {
+     "ice": 3
+    }
+   }
+  },
+  "sunRing": {
+   "slot": "ring",
+   "ic": "☀️",
+   "rar": "rare",
+   "name": "Sunstone Ring",
+   "desc": "Fire hits deal +4 damage.",
+   "fx": {
+    "elem": {
+     "fire": 4
+    }
+   }
+  },
+  "voltBand": {
+   "slot": "ring",
+   "ic": "🔋",
+   "rar": "rare",
+   "name": "Volt Band",
+   "desc": "Storm hits deal +4 damage.",
+   "fx": {
+    "elem": {
+     "storm": 4
+    }
+   }
+  },
+  "toxinRing": {
+   "slot": "ring",
+   "ic": "☠️",
+   "rar": "rare",
+   "name": "Toxin Loop",
+   "desc": "Venom hits stack +2 extra venom.",
+   "fx": {
+    "venomPlus": 2
+   }
+  },
+  "vialRing": {
+   "slot": "ring",
+   "ic": "🧪",
+   "rar": "rare",
+   "name": "Alchemist's Loop",
+   "desc": "Potion merges heal +50%.",
+   "fx": {
+    "potionMult": 1.5
+   }
+  },
+  "bloodRing": {
+   "slot": "ring",
+   "ic": "🩸",
+   "rar": "rare",
+   "name": "Bloodstone Ring",
+   "desc": "Every attack hit heals 1 HP.",
+   "fx": {
+    "leech": 1
+   }
+  },
+  "arcRing": {
+   "slot": "ring",
+   "ic": "🌀",
+   "rar": "epic",
+   "name": "Arcane Coil",
+   "desc": "Mana merges give +2 extra mana.",
+   "fx": {
+    "manaPlus": 2
+   }
+  },
+  "chronoRing": {
+   "slot": "ring",
+   "ic": "⏱️",
+   "rar": "epic",
+   "name": "Chrono Ring",
+   "desc": "Enemies attack 1 swipe later. Combo cap +0.5.",
+   "fx": {
+    "cdPlus": 1,
+    "comboCap": 0.5
+   }
+  },
+  "maestroBand": {
+   "slot": "ring",
+   "ic": "🎼",
+   "rar": "epic",
+   "name": "Maestro's Band",
+   "desc": "Combo multiplier cap +1.",
+   "fx": {
+    "comboCap": 1
+   }
+  },
+  "voidRing": {
+   "slot": "ring",
+   "ic": "🌌",
+   "rar": "epic",
+   "name": "Void Signet",
+   "desc": "Fire, ice and storm hits deal +2 damage.",
+   "fx": {
+    "elem": {
+     "fire": 2,
+     "ice": 2,
+     "storm": 2
+    }
+   }
+  },
+  "gauntlets": {
+   "slot": "armor",
+   "ic": "🧤",
+   "rar": "rare",
+   "name": "Padded Gauntlets",
+   "desc": "Immune to spikes. Enemy hits deal 1 less damage.",
+   "fx": {
+    "spikeImmune": true,
+    "armor": 1
+   }
+  },
+  "mossCloak": {
+   "slot": "armor",
+   "ic": "🌿",
+   "rar": "common",
+   "name": "Mossy Cloak",
+   "desc": "+10 max HP.",
+   "fx": {
+    "maxHp": 10
+   }
+  },
+  "coralMail": {
+   "slot": "armor",
+   "ic": "🪸",
+   "rar": "common",
+   "name": "Coral Mail",
+   "desc": "+6 max HP. Enemy hits deal 1 less damage.",
+   "fx": {
+    "maxHp": 6,
+    "armor": 1
+   }
+  },
+  "brassPlate": {
+   "slot": "armor",
+   "ic": "⚙️",
+   "rar": "rare",
+   "name": "Brass Plate",
+   "desc": "Hits deal 2 less damage. +10 max HP.",
+   "fx": {
+    "armor": 2,
+    "maxHp": 10
+   }
+  },
+  "silkVest": {
+   "slot": "armor",
+   "ic": "🕸️",
+   "rar": "rare",
+   "name": "Spider-silk Vest",
+   "desc": "Start every fight with 10 overheal.",
+   "fx": {
+    "startOh": 10
+   }
+  },
+  "mantisShell": {
+   "slot": "armor",
+   "ic": "🦗",
+   "rar": "rare",
+   "name": "Mantis Carapace",
+   "desc": "Hits deal 2 less damage. Immune to spikes.",
+   "fx": {
+    "armor": 2,
+    "spikeImmune": true
+   }
+  },
+  "archRobe": {
+   "slot": "armor",
+   "ic": "📜",
+   "rar": "epic",
+   "name": "Archivist's Robe",
+   "desc": "+1 mana per mana merge, 8 overheal at the start, hits deal 1 less.",
+   "fx": {
+    "manaPlus": 1,
+    "startOh": 8,
+    "armor": 1
+   }
+  },
+  "titanMail": {
+   "slot": "armor",
+   "ic": "🗿",
+   "rar": "epic",
+   "name": "Titan Mail",
+   "desc": "+30 max HP. Hits deal 2 less damage.",
+   "fx": {
+    "maxHp": 30,
+    "armor": 2
+   }
+  },
+  "voidPlate": {
+   "slot": "armor",
+   "ic": "🌑",
+   "rar": "epic",
+   "name": "Void Plate",
+   "desc": "Enemy hits deal 4 less damage.",
+   "fx": {
+    "armor": 4
+   }
+  },
+  "t_venom2": {
+   "slot": "tile",
+   "tile": "venom2",
+   "rar": "rare",
+   "name": "+1 Venom II",
+   "desc": "🐍 Spawns at tier 2. Stacks more venom."
+  },
+  "t_potion3": {
+   "slot": "tile",
+   "tile": "potion3",
+   "rar": "rare",
+   "name": "+1 Potion III",
+   "desc": "Spawns at tier 3: merge two to heal 13."
+  },
+  "t_fire3": {
+   "slot": "tile",
+   "tile": "fire3",
+   "rar": "epic",
+   "name": "Fire III",
+   "desc": "🔥 Spawns at tier 3. Big burns."
+  },
+  "t_ice3": {
+   "slot": "tile",
+   "tile": "ice3",
+   "rar": "epic",
+   "name": "Ice III",
+   "desc": "❄️ Spawns at tier 3. Deep chills."
+  },
+  "t_venom3": {
+   "slot": "tile",
+   "tile": "venom3",
+   "rar": "epic",
+   "name": "Venom III",
+   "desc": "🐍 Spawns at tier 3. Heavy venom."
+  },
+  "t_thorn3": {
+   "slot": "tile",
+   "tile": "thorn3",
+   "rar": "rare",
+   "name": "Thorn Bark III",
+   "desc": "🌵 Spawns at tier 3. Brutal thorns."
+  },
+  "t_herb3": {
+   "slot": "tile",
+   "tile": "herb3",
+   "rar": "rare",
+   "name": "Cleansing Herb III",
+   "desc": "🌿 Spawns at tier 3. Blocks ailments for 3 attacks."
+  },
+  "t_stone3": {
+   "slot": "tile",
+   "tile": "stone3",
+   "rar": "epic",
+   "name": "Stoneskin III",
+   "desc": "🪨 Spawns at tier 3. Granite skin."
+  }
+ },
+ "WORLDS": [
+  {
+   "name": "Dungeon Depths",
+   "ic": "🏰",
+   "gems": {
+    "room": 15,
+    "boss": 45
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Cave Slime",
+      "weak": "fire",
+      "sprite": "cave-slime",
+      "color": "#6fd46a",
+      "hp": 16,
+      "atk": 0,
+      "cd": null
+     },
+     "types": [
+      "attack"
+     ],
+     "tip": "Merge two [b]attack tiles[/b] to strike. This slime won't fight back."
+    },
+    {
+     "enemy": {
+      "name": "Goblin Cutpurse",
+      "sprite": "goblin",
+      "color": "#94b84a",
+      "hp": 30,
+      "atk": 4,
+      "cd": 3
+     },
+     "tip": "It attacks on a countdown. Extra healing becomes [b]overheal[/b]."
+    },
+    {
+     "enemy": {
+      "name": "Plague Rat",
+      "weak": "storm",
+      "sprite": "plague-rat",
+      "color": "#9a8070",
+      "hp": 40,
+      "atk": 3,
+      "cd": 3,
+      "abilities": [
+       "poison"
+      ]
+     },
+     "tip": "[b]Poison[/b] drains 1 HP per swipe. Merge a [b]potion[/b] to cure."
+    },
+    {
+     "enemy": {
+      "name": "Hex Witch",
+      "weak": "storm",
+      "sprite": "hex-witch",
+      "color": "#b37ad8",
+      "hp": 52,
+      "atk": 5,
+      "cd": 4,
+      "abilities": [
+       "curse"
+      ]
+     },
+     "tip": "Her [b]curse[/b] knocks your best attack tile down a tier. Spend big ones fast."
+    },
+    {
+     "enemy": {
+      "name": "Iron Golem",
+      "weak": "ice",
+      "sprite": "iron-golem",
+      "color": "#8a96a8",
+      "hp": 66,
+      "atk": 8,
+      "cd": 5,
+      "armored": 3,
+      "boss": true
+     },
+     "tip": "BOSS · [b]Armored[/b]: only tier-3 attacks break through."
+    }
+   ]
+  },
+  {
+   "name": "Frozen Crypt",
+   "ic": "❄️",
+   "gems": {
+    "room": 24,
+    "boss": 75
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Rattling Skeleton",
+      "weak": "fire",
+      "sprite": "skeleton",
+      "color": "#e4e9f0",
+      "hp": 40,
+      "atk": 5,
+      "cd": 3
+     },
+     "tip": "A new world: same rules, tougher foes."
+    },
+    {
+     "enemy": {
+      "name": "Wailing Ghost",
+      "weak": "storm",
+      "sprite": "ghost",
+      "color": "#bfe6ff",
+      "hp": 48,
+      "atk": 4,
+      "cd": 3,
+      "abilities": [
+       "drain"
+      ]
+     },
+     "tip": "It [b]drains[/b]: heals for the damage it deals. Keep overheal up."
+    },
+    {
+     "enemy": {
+      "name": "Frostbitten Ghoul",
+      "weak": "fire",
+      "sprite": "ghoul",
+      "color": "#8fb7c9",
+      "hp": 56,
+      "atk": 4,
+      "cd": 3,
+      "abilities": [
+       "enrage"
+      ]
+     },
+     "tip": "[b]Enrage[/b]: each attack hits 1 harder. End it fast."
+    },
+    {
+     "enemy": {
+      "name": "Ice Witch",
+      "weak": "fire",
+      "sprite": "ice-witch",
+      "color": "#9ad0f0",
+      "hp": 64,
+      "atk": 6,
+      "cd": 4,
+      "abilities": [
+       "curse"
+      ]
+     },
+     "tip": "Her [b]curse[/b] knocks your best attack tile down a tier."
+    },
+    {
+     "enemy": {
+      "name": "Lich King",
+      "weak": "fire",
+      "sprite": "lich-king",
+      "color": "#e9eef5",
+      "hp": 100,
+      "atk": 9,
+      "cd": 5,
+      "abilities": [
+       "ward",
+       "curse"
+      ],
+      "wardAmt": 10,
+      "boss": true
+     },
+     "tip": "BOSS · Raises a [b]ward[/b] on every attack that soaks your hits."
+    }
+   ]
+  },
+  {
+   "name": "Ember Forge",
+   "ic": "🌋",
+   "gems": {
+    "room": 36,
+    "boss": 120
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Fire Imp",
+      "weak": "ice",
+      "sprite": "fire-imp",
+      "color": "#e8553a",
+      "hp": 50,
+      "atk": 5,
+      "cd": 3,
+      "abilities": [
+       "burn"
+      ]
+     },
+     "tip": "[b]Burn[/b]: 2 damage per swipe for 3 swipes. Potions put it out."
+    },
+    {
+     "enemy": {
+      "name": "Magma Slime",
+      "weak": "ice",
+      "sprite": "magma-slime",
+      "color": "#ff8a3c",
+      "hp": 64,
+      "atk": 6,
+      "cd": 4,
+      "abilities": [
+       "regen"
+      ],
+      "regen": 2
+     },
+     "tip": "[b]Regenerates[/b] 2 HP every swipe. Keep the pressure on."
+    },
+    {
+     "enemy": {
+      "name": "Cinder Skeleton",
+      "weak": "ice",
+      "sprite": "cinder-skeleton",
+      "color": "#5a4640",
+      "hp": 70,
+      "atk": 6,
+      "cd": 3,
+      "abilities": [
+       "enrage"
+      ]
+     },
+     "tip": "Enraged bones: each attack hits harder."
+    },
+    {
+     "enemy": {
+      "name": "Ash Witch",
+      "weak": "storm",
+      "sprite": "ash-witch",
+      "color": "#c0705a",
+      "hp": 78,
+      "atk": 7,
+      "cd": 4,
+      "abilities": [
+       "curse",
+       "burn"
+      ]
+     },
+     "tip": "Curses [b]and[/b] burns. Save a potion."
+    },
+    {
+     "enemy": {
+      "name": "Magma Titan",
+      "weak": "ice",
+      "sprite": "magma-titan",
+      "color": "#6a4a44",
+      "hp": 130,
+      "atk": 10,
+      "cd": 5,
+      "armored": 3,
+      "abilities": [
+       "burn",
+       "enrage"
+      ],
+      "boss": true
+     },
+     "tip": "BOSS · Armored, burning and enraged. Only tier-3 attacks hurt."
+    }
+   ]
+  },
+  {
+   "name": "Sunken Grotto",
+   "ic": "🌊",
+   "gems": {
+    "room": 45,
+    "boss": 150
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Reef Crab",
+      "weak": "storm",
+      "sprite": "reef-crab",
+      "color": "#e8663a",
+      "hp": 58,
+      "atk": 6,
+      "cd": 3
+     },
+     "layout": [
+      "oooox",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "xoooo"
+     ],
+     "tip": "[b]Coral walls[/b] never move. Tiles stop against them."
+    },
+    {
+     "enemy": {
+      "name": "Angler Eel",
+      "weak": "storm",
+      "sprite": "angler-eel",
+      "color": "#2f8f8a",
+      "hp": 70,
+      "atk": 6,
+      "cd": 3,
+      "abilities": [
+       "drain"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "oxooo",
+      "ooooo",
+      "oooxo",
+      "ooooo"
+     ],
+     "tip": "It [b]drains[/b] HP. Work around the walls."
+    },
+    {
+     "enemy": {
+      "name": "Sea Urchin",
+      "weak": "fire",
+      "sprite": "sea-urchin",
+      "color": "#8a4fc0",
+      "hp": 80,
+      "atk": 7,
+      "cd": 4,
+      "abilities": [
+       "spikes"
+      ]
+     },
+     "layout": [
+      "xoooo",
+      "ooooo",
+      "ooxoo",
+      "ooooo",
+      "oooox"
+     ],
+     "tip": "[b]Spiked[/b]: every hit that lands costs you 1 HP. Hit big, not often."
+    },
+    {
+     "enemy": {
+      "name": "Siren",
+      "weak": "storm",
+      "sprite": "siren",
+      "color": "#3fb8b0",
+      "hp": 90,
+      "atk": 7,
+      "cd": 4,
+      "abilities": [
+       "curse"
+      ]
+     },
+     "layout": [
+      "ooxoo",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "xooox"
+     ],
+     "tip": "Her [b]curse[/b] knocks your best attack tile down a tier."
+    },
+    {
+     "enemy": {
+      "name": "Kraken",
+      "weak": "storm",
+      "sprite": "kraken",
+      "color": "#7a3fa8",
+      "hp": 150,
+      "atk": 11,
+      "cd": 5,
+      "boss": true,
+      "abilities": [
+       "spikes",
+       "enrage"
+      ]
+     },
+     "layout": [
+      "xooox",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooxoo"
+     ],
+     "tip": "BOSS · Spiked and enraged. Land few, heavy hits."
+    }
+   ]
+  },
+  {
+   "name": "Rotting Bog",
+   "ic": "🍄",
+   "gems": {
+    "room": 54,
+    "boss": 180
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Bog Toad",
+      "weak": "fire",
+      "sprite": "bog-toad",
+      "color": "#6f8a3a",
+      "hp": 66,
+      "atk": 6,
+      "cd": 3,
+      "abilities": [
+       "poison"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "obooo",
+      "ooooo",
+      "ooobo",
+      "ooooo"
+     ],
+     "tip": "[b]Boulders[/b] slide but never merge. Smash them or work around them."
+    },
+    {
+     "enemy": {
+      "name": "Spore Shroom",
+      "weak": "fire",
+      "sprite": "spore-shroom",
+      "color": "#d8443a",
+      "hp": 80,
+      "atk": 7,
+      "cd": 3,
+      "abilities": [
+       "summon"
+      ]
+     },
+     "layout": [
+      "booob",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooooo"
+     ],
+     "tip": "Every 3rd attack it [b]summons a boulder[/b] onto the board (never more than 3)."
+    },
+    {
+     "enemy": {
+      "name": "Leech Swarm",
+      "weak": "storm",
+      "sprite": "leech-swarm",
+      "color": "#8a2a3a",
+      "hp": 92,
+      "atk": 7,
+      "cd": 3,
+      "regen": 2,
+      "abilities": [
+       "drain",
+       "regen"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "ooboo",
+      "ooooo",
+      "obobo",
+      "ooooo"
+     ],
+     "tip": "Drains you and [b]regenerates[/b]. Keep up the pressure."
+    },
+    {
+     "enemy": {
+      "name": "Swamp Hag",
+      "weak": "fire",
+      "sprite": "swamp-hag",
+      "color": "#5a8a4a",
+      "hp": 104,
+      "atk": 8,
+      "cd": 4,
+      "abilities": [
+       "curse",
+       "summon"
+      ]
+     },
+     "layout": [
+      "booob",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "boooo"
+     ],
+     "tip": "Curses your attack tiles and fills the bog with boulders."
+    },
+    {
+     "enemy": {
+      "name": "Rotting Treant",
+      "weak": "fire",
+      "sprite": "rot-treant",
+      "color": "#4a5a2a",
+      "hp": 175,
+      "atk": 12,
+      "cd": 5,
+      "regen": 3,
+      "boss": true,
+      "abilities": [
+       "summon",
+       "regen"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "obobo",
+      "ooooo",
+      "ooboo",
+      "ooooo"
+     ],
+     "tip": "BOSS · Summons boulders and regrows 3 HP a swipe."
+    }
+   ]
+  },
+  {
+   "name": "Clockwork Citadel",
+   "ic": "⚙️",
+   "gems": {
+    "room": 63,
+    "boss": 210
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Cog Beetle",
+      "weak": "storm",
+      "sprite": "cog-beetle",
+      "color": "#c8963a",
+      "hp": 80,
+      "atk": 7,
+      "cd": 3,
+      "armored": 2
+     },
+     "layout": [
+      "oooooo",
+      "oooooo",
+      "oooooo",
+      "oooooo",
+      "oooooo",
+      "oooooo"
+     ],
+     "tip": "A [b]big 6×6 board[/b]. Armored: tier-2 attacks and up break through."
+    },
+    {
+     "enemy": {
+      "name": "Steam Knight",
+      "weak": "ice",
+      "sprite": "steam-knight",
+      "color": "#b8743a",
+      "hp": 95,
+      "atk": 7,
+      "cd": 3,
+      "abilities": [
+       "burn"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oxooxo",
+      "oooooo",
+      "oooooo",
+      "ooooxo",
+      "oooooo"
+     ],
+     "tip": "Steam [b]burns[/b]. Potions put it out."
+    },
+    {
+     "enemy": {
+      "name": "Brass Hound",
+      "weak": "storm",
+      "sprite": "brass-hound",
+      "color": "#d0a050",
+      "hp": 108,
+      "atk": 8,
+      "cd": 3,
+      "abilities": [
+       "enrage"
+      ]
+     },
+     "layout": [
+      "xooooo",
+      "oooooo",
+      "ooxooo",
+      "oooooo",
+      "oooooo",
+      "ooooox"
+     ],
+     "tip": "[b]Enraged[/b]: each attack hits 1 harder."
+    },
+    {
+     "enemy": {
+      "name": "Tinker Gnome",
+      "weak": "storm",
+      "sprite": "tinker-gnome",
+      "color": "#8aa04a",
+      "hp": 120,
+      "atk": 9,
+      "cd": 4,
+      "abilities": [
+       "spikes",
+       "summon"
+      ]
+     },
+     "layout": [
+      "ooxooo",
+      "oooooo",
+      "booooo",
+      "oooooo",
+      "oooooo",
+      "oooxoo"
+     ],
+     "tip": "Spiked gadgets and summoned scrap."
+    },
+    {
+     "enemy": {
+      "name": "Clock Colossus",
+      "weak": "storm",
+      "sprite": "clock-colossus",
+      "color": "#b08030",
+      "hp": 210,
+      "atk": 13,
+      "cd": 5,
+      "armored": 3,
+      "boss": true,
+      "abilities": [
+       "spikes",
+       "enrage"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oooooo",
+      "ooxxoo",
+      "ooxooo",
+      "oooooo",
+      "oooooo"
+     ],
+     "tip": "BOSS · Armored, spiked and enraged. Tier-3 attacks only."
+    }
+   ]
+  },
+  {
+   "name": "Shrunken Garden",
+   "ic": "🐞",
+   "gems": {
+    "room": 72,
+    "boss": 240
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Garden Ant",
+      "weak": "fire",
+      "sprite": "garden-ant",
+      "color": "#c83a2a",
+      "hp": 60,
+      "atk": 7,
+      "cd": 3
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "A [b]tiny 4×4 board[/b]: every swipe counts."
+    },
+    {
+     "enemy": {
+      "name": "Dew Spider",
+      "weak": "fire",
+      "sprite": "dew-spider",
+      "color": "#5ab04a",
+      "hp": 70,
+      "atk": 8,
+      "cd": 3,
+      "abilities": [
+       "poison"
+      ]
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "[b]Poison[/b] drains 1 HP per swipe. A potion cures it."
+    },
+    {
+     "enemy": {
+      "name": "Stag Beetle",
+      "weak": "fire",
+      "sprite": "stag-beetle",
+      "color": "#3a4a9a",
+      "hp": 80,
+      "atk": 8,
+      "cd": 4,
+      "armored": 2
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "Armored: tier-2 attacks and up break through."
+    },
+    {
+     "enemy": {
+      "name": "Wasp Queen",
+      "weak": "ice",
+      "sprite": "wasp-queen",
+      "color": "#e8c03a",
+      "hp": 92,
+      "atk": 9,
+      "cd": 4,
+      "abilities": [
+       "poison",
+       "drain"
+      ]
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "Poisons [b]and[/b] drains. Keep a potion close."
+    },
+    {
+     "enemy": {
+      "name": "Giant Mantis",
+      "weak": "fire",
+      "sprite": "giant-mantis",
+      "color": "#6ac83a",
+      "hp": 150,
+      "atk": 13,
+      "cd": 5,
+      "boss": true,
+      "abilities": [
+       "enrage",
+       "curse"
+      ]
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "BOSS · Enraged and cursing, on a tiny board."
+    }
+   ]
+  },
+  {
+   "name": "Storm Spire",
+   "ic": "⚡",
+   "gems": {
+    "room": 81,
+    "boss": 270
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Storm Harpy",
+      "weak": "ice",
+      "sprite": "storm-harpy",
+      "color": "#7a9ac8",
+      "hp": 100,
+      "atk": 8,
+      "cd": 3,
+      "abilities": [
+       "dodge"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "oxobo",
+      "ooooo",
+      "oooxo",
+      "ooooo"
+     ],
+     "tip": "[b]Dodges[/b] 1 in 5 hits. Arcane Bolt never misses."
+    },
+    {
+     "enemy": {
+      "name": "Cloud Wisp",
+      "weak": "fire",
+      "sprite": "cloud-wisp",
+      "color": "#8a96b0",
+      "hp": 115,
+      "atk": 8,
+      "cd": 3,
+      "regen": 2,
+      "abilities": [
+       "dodge",
+       "regen"
+      ]
+     },
+     "layout": [
+      "xoooo",
+      "ooooo",
+      "ooboo",
+      "ooooo",
+      "oooox"
+     ],
+     "tip": "Slippery and it regenerates."
+    },
+    {
+     "enemy": {
+      "name": "Thunder Hawk",
+      "weak": "ice",
+      "sprite": "thunder-hawk",
+      "color": "#3a8ae8",
+      "hp": 130,
+      "atk": 9,
+      "cd": 3,
+      "abilities": [
+       "dodge",
+       "enrage"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooooo"
+     ],
+     "tip": "Dodges and gets angrier with every attack."
+    },
+    {
+     "enemy": {
+      "name": "Sky Golem",
+      "weak": "venom",
+      "sprite": "sky-golem",
+      "color": "#d8dce8",
+      "hp": 145,
+      "atk": 10,
+      "cd": 4,
+      "wardAmt": 12,
+      "armored": 3,
+      "abilities": [
+       "ward"
+      ]
+     },
+     "layout": [
+      "ooxoo",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooxoo"
+     ],
+     "tip": "Armored and [b]warded[/b]. Venom eats through."
+    },
+    {
+     "enemy": {
+      "name": "Tempest Roc",
+      "weak": "ice",
+      "sprite": "tempest-roc",
+      "color": "#2a6ad8",
+      "hp": 260,
+      "atk": 14,
+      "cd": 5,
+      "boss": true,
+      "abilities": [
+       "dodge",
+       "enrage",
+       "curse"
+      ]
+     },
+     "layout": [
+      "xooox",
+      "ooooo",
+      "ooboo",
+      "ooooo",
+      "ooooo"
+     ],
+     "tip": "BOSS · Dodging, enraged and cursing."
+    }
+   ]
+  },
+  {
+   "name": "Arcane Library",
+   "ic": "📚",
+   "gems": {
+    "room": 90,
+    "boss": 300
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Living Tome",
+      "weak": "fire",
+      "sprite": "living-tome",
+      "color": "#8a4ac8",
+      "hp": 115,
+      "atk": 8,
+      "cd": 3,
+      "abilities": [
+       "manaburn"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oxxooo",
+      "oooooo",
+      "oooooo",
+      "ooooxo",
+      "oooooo"
+     ],
+     "tip": "It [b]burns your mana[/b] when it attacks. Cast Arcane Bolt early."
+    },
+    {
+     "enemy": {
+      "name": "Ink Blob",
+      "weak": "storm",
+      "sprite": "ink-blob",
+      "color": "#2a2a3a",
+      "hp": 110,
+      "atk": 9,
+      "cd": 4,
+      "regen": 3,
+      "abilities": [
+       "regen",
+       "poison"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oooooo",
+      "xxoooo",
+      "ooooxo",
+      "oooooo",
+      "oooooo"
+     ],
+     "tip": "Inky regeneration and poison."
+    },
+    {
+     "enemy": {
+      "name": "Arcane Owl",
+      "weak": "storm",
+      "sprite": "arcane-owl",
+      "color": "#9a6ad8",
+      "hp": 150,
+      "atk": 10,
+      "cd": 4,
+      "abilities": [
+       "manaburn",
+       "dodge"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oxooxo",
+      "oooooo",
+      "oooooo",
+      "ooooxo",
+      "oooooo"
+     ],
+     "tip": "Burns mana and dodges hits."
+    },
+    {
+     "enemy": {
+      "name": "Spell Mimic",
+      "weak": "fire",
+      "sprite": "spell-mimic",
+      "color": "#a86a3a",
+      "hp": 165,
+      "atk": 10,
+      "cd": 4,
+      "abilities": [
+       "summon",
+       "curse"
+      ]
+     },
+     "layout": [
+      "booooo",
+      "oooooo",
+      "ooxooo",
+      "oooxoo",
+      "oooooo",
+      "oooooo"
+     ],
+     "tip": "Summons boulders and curses your attack tiles."
+    },
+    {
+     "enemy": {
+      "name": "Grand Archivist",
+      "weak": "fire",
+      "sprite": "grand-archivist",
+      "color": "#c8a8f0",
+      "hp": 300,
+      "atk": 15,
+      "cd": 5,
+      "wardAmt": 15,
+      "boss": true,
+      "abilities": [
+       "manaburn",
+       "ward",
+       "curse"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "xxoooo",
+      "oooooo",
+      "oooooo",
+      "ooooxo",
+      "oooooo"
+     ],
+     "tip": "BOSS · Wards, curses and burns mana."
+    }
+   ]
+  },
+  {
+   "name": "The Void Throne",
+   "ic": "🌌",
+   "gems": {
+    "room": 99,
+    "boss": 330
+   },
+   "rooms": [
+    {
+     "enemy": {
+      "name": "Void Eye",
+      "weak": "storm",
+      "sprite": "void-eye",
+      "color": "#a84ae8",
+      "hp": 130,
+      "atk": 9,
+      "cd": 3,
+      "abilities": [
+       "curse",
+       "manaburn"
+      ]
+     },
+     "layout": [
+      "oooo",
+      "oooo",
+      "oooo",
+      "oooo"
+     ],
+     "tip": "The Void bends the board. 4×4 here."
+    },
+    {
+     "enemy": {
+      "name": "Shade Wraith",
+      "weak": "fire",
+      "sprite": "shade-wraith",
+      "color": "#4a3a6a",
+      "hp": 150,
+      "atk": 10,
+      "cd": 3,
+      "abilities": [
+       "drain",
+       "dodge"
+      ]
+     },
+     "layout": [
+      "xooox",
+      "ooooo",
+      "ooooo",
+      "ooooo",
+      "ooxoo"
+     ],
+     "tip": "Drains and dodges."
+    },
+    {
+     "enemy": {
+      "name": "Star Jelly",
+      "weak": "storm",
+      "sprite": "star-jelly",
+      "color": "#c87ae8",
+      "hp": 170,
+      "atk": 10,
+      "cd": 4,
+      "regen": 3,
+      "abilities": [
+       "spikes",
+       "regen"
+      ]
+     },
+     "layout": [
+      "oooooo",
+      "oboobo",
+      "oooooo",
+      "oooooo",
+      "oooobo",
+      "oooooo"
+     ],
+     "tip": "Spiked and regenerating, on a 6×6 full of boulders."
+    },
+    {
+     "enemy": {
+      "name": "Chaos Knight",
+      "weak": "ice",
+      "sprite": "chaos-knight",
+      "color": "#6a2a8a",
+      "hp": 190,
+      "atk": 11,
+      "cd": 4,
+      "armored": 3,
+      "abilities": [
+       "burn",
+       "enrage"
+      ]
+     },
+     "layout": [
+      "ooooo",
+      "ooooo",
+      "boxob",
+      "ooooo",
+      "ooooo"
+     ],
+     "tip": "Armored, burning and enraged."
+    },
+    {
+     "enemy": {
+      "name": "Void Emperor",
+      "weak": "fire",
+      "sprite": "void-emperor",
+      "color": "#e8c84a",
+      "hp": 380,
+      "atk": 16,
+      "cd": 5,
+      "wardAmt": 15,
+      "boss": true,
+      "abilities": [
+       "ward",
+       "summon",
+       "dodge",
+       "spikes",
+       "enrage"
+      ]
+     },
+     "layout": [
+      "xoooo",
+      "ooboo",
+      "ooooo",
+      "ooooo",
+      "oooox"
+     ],
+     "tip": "FINAL BOSS · Every trick the Void knows."
+    }
+   ]
+  }
+ ],
+ "RELICS": {
+  "whetstone": {
+   "ic": "🪨",
+   "name": "Whetstone",
+   "desc": "Attack hits deal +2 damage."
+  },
+  "alchemist": {
+   "ic": "⚗️",
+   "name": "Alchemist Belt",
+   "desc": "Potion merges heal 50% more."
+  },
+  "spiked": {
+   "ic": "🌵",
+   "name": "Thorn Mail",
+   "desc": "Damage soaked by overheal is dealt back to the enemy."
+  },
+  "leech": {
+   "ic": "🩸",
+   "name": "Leech Blade",
+   "desc": "Every attack hit heals 1 HP."
+  },
+  "drum": {
+   "ic": "🥁",
+   "name": "War Drum",
+   "desc": "Combo multiplier grows twice as fast (cap ×4)."
+  },
+  "hourglass": {
+   "ic": "⏳",
+   "name": "Cracked Hourglass",
+   "desc": "Enemies attack 1 swipe later."
+  },
+  "dice": {
+   "ic": "🎲",
+   "name": "Loaded Dice",
+   "desc": "25% of spawns arrive as tier 2."
+  },
+  "hide": {
+   "ic": "🧌",
+   "name": "Troll Hide",
+   "desc": "+10 max HP and heal 10 now."
+  },
+  "executioner": {
+   "ic": "🪓",
+   "name": "Executioner",
+   "desc": "Attack hits deal ×1.5 damage to enemies below 30% HP."
+  },
+  "watch": {
+   "ic": "⌚",
+   "name": "Pocket Watch",
+   "desc": "+1 undo charge every fight."
+  }
+ },
+ "ITEM_INFO": {
+  "smash": {
+   "ic": "🔨",
+   "pic": "skin-hammer",
+   "name": "Smash"
+  },
+  "blades": {
+   "ic": "⚔️⚔️",
+   "pic": "tile-sword",
+   "name": "Blades"
+  },
+  "potions": {
+   "ic": "🧪🧪",
+   "pic": "tile-potion",
+   "name": "Potions"
+  },
+  "undo": {
+   "ic": "↶",
+   "name": "Undo"
+  },
+  "revive": {
+   "ic": "💖",
+   "name": "Revive"
+  }
+ },
+ "MARKET": {
+  "items": [
+   {
+    "id": "smash3",
+    "item": "smash",
+    "qty": 3,
+    "cost": 60,
+    "desc": "Delete any tile. No turn used."
+   },
+   {
+    "id": "blades2",
+    "item": "blades",
+    "qty": 2,
+    "cost": 90,
+    "desc": "Drop two tier-2 attack tiles side by side: instant tier-3 hit."
+   },
+   {
+    "id": "potions2",
+    "item": "potions",
+    "qty": 2,
+    "cost": 70,
+    "desc": "Drop two tier-2 potions side by side."
+   },
+   {
+    "id": "undo5",
+    "item": "undo",
+    "qty": 5,
+    "cost": 60,
+    "desc": "Take back a swipe after your free one."
+   },
+   {
+    "id": "revive1",
+    "item": "revive",
+    "qty": 1,
+    "cost": 90,
+    "desc": "Get back up at half HP when you fall."
+   }
+  ],
+  "boosts": [
+   {
+    "id": "ration",
+    "ic": "🍖",
+    "name": "Iron Ration",
+    "cost": 75,
+    "desc": "+10 max HP for your next run."
+   },
+   {
+    "id": "elixir",
+    "ic": "✨",
+    "name": "Starting Elixir",
+    "cost": 60,
+    "desc": "Next run: begin every fight with 6 overheal."
+   },
+   {
+    "id": "map",
+    "ic": "🗺️",
+    "name": "Treasure Map",
+    "cost": 50,
+    "desc": "Next run: relic choices show 4 options instead of 3."
+   },
+   {
+    "id": "whet",
+    "ic": "🪨",
+    "name": "Sharpened Start",
+    "cost": 100,
+    "desc": "Next run: begin with the Whetstone relic."
+   }
+  ],
+  "gems": [
+   {
+    "id": "g30",
+    "gems": 30,
+    "price": "$0.99",
+    "name": "Handful of Gems"
+   },
+   {
+    "id": "g160",
+    "gems": 160,
+    "price": "$4.99",
+    "name": "Pouch of Gems",
+    "tag": "+6% BONUS"
+   },
+   {
+    "id": "g350",
+    "gems": 350,
+    "price": "$9.99",
+    "name": "Sack of Gems",
+    "tag": "+16% BONUS"
+   },
+   {
+    "id": "g1900",
+    "gems": 1900,
+    "price": "$49.99",
+    "name": "Chest of Gems",
+    "tag": "+25% BONUS"
+   },
+   {
+    "id": "g4000",
+    "gems": 4000,
+    "price": "$99.99",
+    "name": "Vault of Gems",
+    "tag": "BEST VALUE · +32%"
+   }
+  ]
+ },
+ "UPGRADES": [
+  {
+   "id": "sharp",
+   "ic": "🗡️",
+   "name": "Sharpened Edge",
+   "cost": [
+    150,
+    250,
+    400,
+    600,
+    850
+   ],
+   "desc": [
+    "Attack damage +0% → +10%",
+    "Attack damage +10% → +20%",
+    "Attack damage +20% → +30%",
+    "Attack damage +30% → +40%",
+    "Attack damage +40% → +50%",
+    "Attack damage +50% → +60%"
+   ]
+  },
+  {
+   "id": "vigor",
+   "ic": "❤️",
+   "name": "Vigor",
+   "cost": [
+    125,
+    200,
+    300,
+    450,
+    650
+   ],
+   "desc": [
+    "Max HP +0 → +5",
+    "Max HP +5 → +10",
+    "Max HP +10 → +15",
+    "Max HP +15 → +20",
+    "Max HP +20 → +25",
+    "Max HP +25 → +30"
+   ]
+  },
+  {
+   "id": "brew",
+   "ic": "⚗️",
+   "name": "Brewmaster",
+   "cost": [
+    150,
+    300,
+    500
+   ],
+   "desc": [
+    "Potions heal +0% → +15%",
+    "Potions heal +15% → +30%",
+    "Potions heal +30% → +45%",
+    "Potions heal +45% → +60%"
+   ]
+  },
+  {
+   "id": "tempo",
+   "ic": "🥁",
+   "name": "Battle Rhythm",
+   "cost": [
+    200,
+    400,
+    650
+   ],
+   "desc": [
+    "Combo bonus per hit +20% → +25%",
+    "Combo bonus per hit +25% → +30%",
+    "Combo bonus per hit +30% → +35%",
+    "Combo bonus per hit +35% → +40%"
+   ]
+  },
+  {
+   "id": "toolkit",
+   "ic": "🧰",
+   "name": "Toolkit",
+   "cost": [
+    450
+   ],
+   "desc": [
+    "+1 free Smash every fight.",
+    "+1 free Smash every fight."
+   ]
+  }
+ ],
+ "SKINS": {
+  "sword": {
+   "name": "Knight Sword",
+   "cost": 0,
+   "flame": false,
+   "art": "tile-sword"
+  },
+  "axe": {
+   "name": "Battle Axe",
+   "cost": 300,
+   "flame": false,
+   "art": "skin-axe"
+  },
+  "hammer": {
+   "name": "War Hammer",
+   "cost": 400,
+   "flame": false,
+   "art": "skin-hammer"
+  },
+  "bow": {
+   "name": "Longbow",
+   "cost": 500,
+   "flame": false,
+   "art": "skin-bow"
+  },
+  "spear": {
+   "name": "Spear",
+   "cost": 300,
+   "flame": false,
+   "art": "skin-spear"
+  },
+  "dagger": {
+   "name": "Twin Daggers",
+   "cost": 450,
+   "flame": false,
+   "art": "skin-dagger"
+  },
+  "flame": {
+   "name": "Flame Blade",
+   "cost": 750,
+   "flame": true,
+   "art": "tile-sword"
+  }
+ },
+ "TILE_SKINS": {
+  "potion": {
+   "label": "Potion",
+   "def": "Classic Flask",
+   "list": [
+    [
+     "apple",
+     "Golden Apple",
+     300
+    ],
+    [
+     "heart",
+     "Heart Crystal",
+     450
+    ],
+    [
+     "tea",
+     "Healing Tea",
+     600
+    ]
+   ]
+  },
+  "fire": {
+   "label": "Fire",
+   "def": "Ember Blade",
+   "list": [
+    [
+     "wand",
+     "Ember Wand",
+     400
+    ],
+    [
+     "phoenix",
+     "Phoenix Feather",
+     550
+    ],
+    [
+     "axe",
+     "Magma Axe",
+     700
+    ]
+   ]
+  },
+  "ice": {
+   "label": "Ice",
+   "def": "Frost Blade",
+   "list": [
+    [
+     "wand",
+     "Frost Wand",
+     400
+    ],
+    [
+     "shuriken",
+     "Snowflake Star",
+     550
+    ],
+    [
+     "hammer",
+     "Glacier Hammer",
+     700
+    ]
+   ]
+  },
+  "storm": {
+   "label": "Storm",
+   "def": "Storm Blade",
+   "list": [
+    [
+     "hammer",
+     "Thunder Hammer",
+     400
+    ],
+    [
+     "staff",
+     "Storm Staff",
+     550
+    ],
+    [
+     "orb",
+     "Lightning Orb",
+     700
+    ]
+   ]
+  },
+  "venom": {
+   "label": "Venom",
+   "def": "Venom Fang",
+   "list": [
+    [
+     "scorpion",
+     "Scorpion Tail",
+     400
+    ],
+    [
+     "dagger",
+     "Poison Dagger",
+     550
+    ],
+    [
+     "staff",
+     "Snake Staff",
+     700
+    ]
+   ]
+  },
+  "aegis": {
+   "label": "Aegis",
+   "def": "Aegis Shield",
+   "list": [
+    [
+     "kite",
+     "Kite Shield",
+     300
+    ],
+    [
+     "buckler",
+     "Round Buckler",
+     450
+    ],
+    [
+     "bubble",
+     "Magic Bubble",
+     600
+    ]
+   ]
+  },
+  "thorn": {
+   "label": "Thorn",
+   "def": "Thorn Bark",
+   "list": [
+    [
+     "cactus",
+     "Cactus",
+     300
+    ],
+    [
+     "rose",
+     "Thorny Rose",
+     450
+    ],
+    [
+     "shell",
+     "Spiky Shell",
+     600
+    ]
+   ]
+  },
+  "herb": {
+   "label": "Herb",
+   "def": "Cleansing Herb",
+   "list": [
+    [
+     "clover",
+     "Lucky Clover",
+     300
+    ],
+    [
+     "aloe",
+     "Aloe Leaf",
+     450
+    ],
+    [
+     "mushroom",
+     "Glow Mushroom",
+     600
+    ]
+   ]
+  },
+  "stone": {
+   "label": "Stone",
+   "def": "Stoneskin",
+   "list": [
+    [
+     "iron",
+     "Iron Plate",
+     300
+    ],
+    [
+     "geode",
+     "Crystal Geode",
+     450
+    ],
+    [
+     "turtle",
+     "Turtle Shell",
+     600
+    ]
+   ]
+  }
+ },
+ "STARTER": {
+  "price": "$1.99",
+  "gems": 150,
+  "items": {
+   "smash": 3,
+   "blades": 2,
+   "potions": 2,
+   "revive": 1
+  }
+ }
+}

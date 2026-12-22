@@ -1,0 +1,50 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Dungeon Swipe"
+config/description="Merge-to-attack dungeon crawler"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.07, 0.055, 0.09, 1)
+config/icon="res://assets/icons/nav-fight.webp"
+
+[display]
+
+window/size/viewport_width=440
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+[autoload]
+
+App="*res://autoload/app.gd"
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
+[dungeon_swipe]
+
+ads/rewarded_android="ca-app-pub-3940256099942544/5224354917"
+ads/rewarded_ios="ca-app-pub-3940256099942544/1712485313"
+cloud/leaderboard_android=""
+cloud/leaderboard_ios=""
