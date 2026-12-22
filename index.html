@@ -148,6 +148,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cell.wall{background:linear-gradient(160deg,var(--wallHi,#6b6175),var(--wallLo,#2e2836));border-radius:10px;
   box-shadow:inset 0 3px 0 #ffffff30, inset 0 -5px 0 #0008, 0 3px 6px #000a;border:1px solid #0009}
 .cell.wall::after{content:'';position:absolute;inset:22%;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff10 0 4px,#0000 4px 9px)}
+/* clock blocker: a brass clock face, countdown in the middle, ring shows time left */
+.cell.clock{background:linear-gradient(160deg,#8a6a2a,#3a2810);display:grid;place-items:center}
+.cell.clock::after{display:none}
+.clk{position:relative;width:86%;height:86%;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#ffd77a calc(var(--f,1)*360deg),#0006 0);padding:7%;box-sizing:border-box;box-shadow:0 2px 5px #000a}
+.clk::before{content:'';position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6dc,#e8d4a0 60%,#b89a5a);box-shadow:inset 0 0 0 2px #6a4a18}
+.clk svg{position:absolute;inset:9%;width:82%;height:82%;stroke:#5a3c12;stroke-width:1.6;stroke-linecap:round}
+.clk svg .hand{stroke:#5a3c1260;stroke-width:2.4}
+.clk b{position:relative;font-size:min(7vw,30px);font-weight:900;color:#3a2408;text-shadow:0 1px 0 #fff8}
+#board[data-n="6"] .clk b{font-size:min(6vw,24px)}
+.cell.clock[data-n="1"] .clk{background:conic-gradient(#ff6a4a calc(var(--f,1)*360deg),#0006 0);animation:clkwarn .5s ease-in-out infinite alternate}
+.cell.clock[data-n="1"] .clk b{color:#a8200a}
+@keyframes clkwarn{to{transform:scale(1.06)}}
+/* ice block: breaks after 3 tile hits (cracks spread), or 1 fire hit */
+.cell.ice{background:none;border:0;box-shadow:none}
+.cell.ice::after{display:none}
+.icb{position:absolute;inset:0;border-radius:10px;overflow:hidden;
+  background:linear-gradient(150deg,#e8f8ff 0%,#9fd8f2 35%,#5aa6d0 75%,#3a7aa8);
+  box-shadow:inset 0 3px 0 #ffffffa0, inset 0 -5px 0 #1a4a7080, inset 0 0 12px #ffffff60, 0 3px 6px #000a;border:1px solid #2a5a80}
+.icb::before{content:'';position:absolute;left:12%;top:10%;width:30%;height:14%;border-radius:50%;background:#fff9;transform:rotate(-20deg);filter:blur(1px)}
+.icb svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;opacity:.95;filter:drop-shadow(0 0 1px #1a4a70)}
+.icb svg path{display:none}
+.cell.ice[data-hp="2"] .icb svg .k1,.cell.ice[data-hp="1"] .icb svg path{display:block}
+.cell.ice[data-hp="1"] .icb{filter:saturate(.7) brightness(1.08)}
+.icb .pip{position:absolute;bottom:7%;left:0;right:0;display:flex;justify-content:center;gap:3px}
+.icb .pip i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #1a4a70}
+.cell.ice[data-hp="2"] .pip i:nth-child(3),.cell.ice[data-hp="1"] .pip i:nth-child(n+2){background:#1a4a7060;box-shadow:none}
 .tile.pop{z-index:2}
 .face{width:100%;height:100%;border-radius:12px;display:grid;place-items:center;position:relative;
   background:linear-gradient(160deg, hsl(var(--h) var(--s) calc(40% + var(--lv)*3.5%)), hsl(var(--h) var(--s) calc(24% + var(--lv)*2%)));
@@ -438,11 +465,13 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 let N = 5;                       // board size: set per room from its layout (4, 5 or 6)
 let WALL = [];                   // fixed wall cells for the current room (true = wall)
 const MAXL = 10, SLIDE = 100;
-/* room layouts: rows of o (empty), x (fixed wall), b (boulder: a junk tile that slides but never merges) */
+let BASE_WALL = [];              // the room's permanent walls; WALL = these + live clock blockers
+const CLOCK_T = 3, CLOCK_MAX = 3, ICE_HP = 3; // clock blockers vanish after 3 swipes; at most 3 on the board
+/* room layouts: rows of o (empty), x (fixed wall), b (boulder: a junk tile that slides but never merges), c (clock blocker: a wall that vanishes after 3 swipes), i (ice block: a wall that breaks after 3 tile hits, or 1 fire hit) */
 function parseLayout(L) {
-  const rows = L || ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo'], n = rows.length, walls = [], boulders = [];
-  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'x') walls[y * n + x] = true; else if (c === 'b') boulders.push(y * n + x); }));
-  return { n, walls, boulders };
+  const rows = L || ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo'], n = rows.length, walls = [], boulders = [], clocks = [], ice = [];
+  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'x') walls[y * n + x] = true; else if (c === 'b') boulders.push(y * n + x); else if (c === 'c') clocks.push(y * n + x); else if (c === 'i') ice.push(y * n + x); }));
+  return { n, walls, boulders, clocks, ice };
 }
 const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -599,15 +628,15 @@ const WORLDS = [
       tip:'BOSS · <b>Armored</b>: only tier-3 attacks break through.' },
   ]},
   { name:'Frozen Crypt', ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
-    { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 },
-      tip:'A new world: same rules, tougher foes.' },
-    { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] },
+    { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
+      tip:'<b>Ice blocks</b> crack when tiles slam into them: 3 hits, or 1 from a fire tile.' },
+    { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] }, layout:['ooioo','ooooo','ioooi','ooooo','ooooo'],
       tip:'It <b>drains</b>: heals for the damage it deals. Keep overheal up.' },
-    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] },
+    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] }, layout:['ooooo','oiooo','ooooo','oooio','ooioo'],
       tip:'<b>Enrage</b>: each attack hits 1 harder. End it fast.' },
-    { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] },
+    { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] }, layout:['ioooo','ooooo','ooioo','ooooo','oooio'],
       tip:'Her <b>curse</b> knocks your best attack tile down a tier.' },
-    { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true },
+    { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
       tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
   ]},
   { name:'Ember Forge', ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
@@ -646,16 +675,16 @@ const WORLDS = [
       tip:'BOSS · Summons boulders and regrows 3 HP a swipe.' },
   ]},
   { name:'Clockwork Citadel', ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
-    { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2 }, layout:['oooooo','oooooo','oooooo','oooooo','oooooo','oooooo'],
-      tip:'A <b>big 6×6 board</b>. Armored: tier-2 attacks and up break through.' },
-    { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'],
-      tip:'Steam <b>burns</b>. Potions put it out.' },
-    { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage'] }, layout:['xooooo','oooooo','ooxooo','oooooo','oooooo','ooooox'],
-      tip:'<b>Enraged</b>: each attack hits 1 harder.' },
-    { enemy:{ name:'Tinker Gnome', weak:'storm', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon'] }, layout:['ooxooo','oooooo','booooo','oooooo','oooooo','oooxoo'],
+    { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2, abilities:['clockwork'] }, layout:['oooooo','oooooo','oocooo','oooooo','oooooo','oooooo'],
+      tip:'A <b>big 6×6 board</b> with <b>clock blocks</b>: walls that vanish after 3 swipes. Armored: tier-2 attacks and up break through.' },
+    { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn','clockwork'] }, layout:['oooooo','ocoooo','oooooo','oooooo','ooooco','oooooo'],
+      tip:'Steam <b>burns</b>. Its attacks wind new <b>clock blocks</b> onto the board.' },
+    { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage','clockwork'] }, layout:['cooooo','oooooo','ooocoo','oooooo','oooooo','ooooco'],
+      tip:'<b>Enraged</b>, and it jams the board with ticking clock blocks.' },
+    { enemy:{ name:'Tinker Gnome', weak:'storm', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon','clockwork'] }, layout:['oocooo','oooooo','booooo','ooooco','oooooo','oooooo'],
       tip:'Spiked gadgets and summoned scrap.' },
-    { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage'] }, layout:['oooooo','oooooo','ooxxoo','ooxooo','oooooo','oooooo'],
-      tip:'BOSS · Armored, spiked and enraged. Tier-3 attacks only.' },
+    { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage','clockwork'] }, layout:['oooooo','oooooo','oocooo','ooocoo','oooooo','oooooo'],
+      tip:'BOSS · Armored, spiked, enraged, and it winds clock blocks onto the board. Tier-3 attacks only.' },
   ]},
   { name:'Shrunken Garden', ic:'🐞', gems:{ room:72, boss:240 }, rooms:[
     { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:60, atk:7, cd:3 }, layout:['oooo','oooo','oooo','oooo'],
@@ -918,6 +947,68 @@ function buildCells() {           // (re)build the cell grid for the current N a
   }
 }
 buildCells();
+/* clock blockers: walls with a countdown that tick down on each swipe */
+function syncWalls() {
+  WALL = BASE_WALL.slice();
+  for (const i in F?.clocks || {}) WALL[i] = true;
+  for (const i in F?.ice || {}) WALL[i] = true;
+}
+const CLOCK_SVG = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<line x1="20" y1="3.5" x2="20" y2="${k % 3 ? 6 : 7.5}" transform="rotate(${k * 30} 20 20)"/>`).join('')}<line class="hand" x1="20" y1="20" x2="20" y2="9"/><line class="hand min" x1="20" y1="20" x2="28" y2="20"/></svg>`;
+const ICE_HTML = `<div class="icb"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="k1" d="M20 2 L17 12 L23 18 L18 27"/><path class="k2" d="M2 16 L12 19 L17 12 M23 18 L33 22 L38 30"/><path class="k2" d="M18 27 L13 38 M18 27 L27 36"/></svg><span class="pip"><i></i><i></i><i></i></span></div>`;
+function renderClocks(fresh = []) {
+  cellEls.forEach((c, i) => {
+    const n = F?.clocks?.[i], hp = F?.ice?.[i];
+    if (hp) {
+      if (!c.classList.contains('ice')) c.innerHTML = ICE_HTML;
+      c.className = 'cell wall ice'; c.dataset.hp = hp;
+    } else if (c.classList.contains('ice')) {
+      c.className = BASE_WALL[i] ? 'cell wall' : 'cell'; c.innerHTML = ''; delete c.dataset.hp;
+    }
+    if (n) {
+      if (!c.classList.contains('clock')) c.innerHTML = `<div class="clk">${CLOCK_SVG}<b></b></div>`;
+      c.className = 'cell wall clock'; c.style.setProperty('--f', n / CLOCK_T); c.dataset.n = n;
+      c.querySelector('b').textContent = n;
+      if (fresh.includes(i)) c.querySelector('.clk').animate([{ transform: 'scale(.2) rotate(-90deg)', opacity: 0 }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    } else if (c.classList.contains('clock')) {
+      c.className = BASE_WALL[i] ? 'cell wall' : 'cell'; c.innerHTML = ''; delete c.dataset.n;
+    }
+  });
+}
+function tickClocks() {
+  const gone = [];
+  for (const i in F.clocks) if (--F.clocks[i] <= 0) { delete F.clocks[i]; gone.push(+i); }
+  if (gone.length) {
+    for (const i of gone) { const r = cellRect(i); sparks(r.left + r.width / 2, r.top + r.height / 2, 12, '#e8c06a', 70); }
+    tone(1800, .08, 'triangle', .06, 900);
+  } else if (Object.keys(F.clocks).length) tone(1200, .03, 'square', .03);
+  syncWalls(); renderClocks();
+  for (const i in F.clocks) cellEls[i].querySelector('.clk')?.animate([{ transform: 'rotate(-8deg)' }, { transform: 'rotate(6deg)' }, { transform: 'none' }], { duration: 220 });
+}
+/* ice: a tile that slides and stops against an ice block chips it; a fire attack tile shatters it outright */
+async function hitIce(prev, res, dir) {
+  if (!F.ice || !Object.keys(F.ice).length) return;
+  const from = {}; prev.forEach((t, i) => { if (t) from[t.id] = i; });
+  const moved = new Set(); for (const m of res.moves) if (from[m.id] !== m.to) moved.add(m.to);
+  const step = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[dir];
+  const broke = [], chipped = [];
+  for (const d of moved) {
+    const t = F.grid[d]; if (!t) continue;
+    const x = d % N + step[0], y = ((d / N) | 0) + step[1]; if (x < 0 || y < 0 || x >= N || y >= N) continue;
+    const j = y * N + x; if (!F.ice[j]) continue;
+    const fire = TYPE[t.t]?.el === 'fire';
+    F.ice[j] = fire ? 0 : F.ice[j] - 1;
+    if (F.ice[j] <= 0) { delete F.ice[j]; broke.push([j, fire]); } else chipped.push(j);
+  }
+  if (!broke.length && !chipped.length) return;
+  for (const j of chipped) cellEls[j].querySelector('.icb')?.animate([{ transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'none' }], { duration: 160 });
+  if (chipped.length) { tone(2200, .05, 'triangle', .05, 1400); noise(.05, .08, 3000); }
+  for (const [j, fire] of broke) {
+    const r = cellRect(j); sparks(r.left + r.width / 2, r.top + r.height / 2, 18, fire ? '#ffb14d' : '#bfe6ff', 90);
+    floatAtCell(j, fire ? 'melted!' : 'shattered!', 'block');
+  }
+  if (broke.length) { tone(2600, .12, 'triangle', .07, 700); noise(.12, .18, 4000); shake(boardEl, 4, 140); }
+  syncWalls(); renderClocks();
+}
 function faceHTML(t) {
   const pips = t.t === 'junk' ? '' : `<div class="pips">${'<i></i>'.repeat(Math.min(t.l, 6))}</div>`;
   const icon = tilePic(t.t);
@@ -984,7 +1075,7 @@ function hud() {
   $('#eBar .ward').style.width = clamp((e.ward || 0) / e.maxHp * 100, 0, 100) + '%';
   const tr = [];
   if (e.armored) tr.push(`<b>ARMORED</b> tier ${e.armored}+`);
-  const AB = { poison: 'poisons', curse: 'weakens your best attack', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regen ${e.regen}/swipe`, ward: `wards +${e.wardAmt}`, spikes: 'spiked', summon: 'summons a boulder every 3rd attack', dodge: 'dodges 20%', manaburn: 'burns mana' };
+  const AB = { poison: 'poisons', curse: 'weakens your best attack', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regen ${e.regen}/swipe`, ward: `wards +${e.wardAmt}`, spikes: 'spiked', summon: 'summons a boulder every 3rd attack', dodge: 'dodges 20%', manaburn: 'burns mana', clockwork: 'drops clock blocks' };
   for (const k of e.abilities || []) tr.push(AB[k]);
   if (e.weak) tr.push(`weak <span class="etag">${EL[e.weak].ic}</span>`);
   if (e.resist) tr.push(`resists <span class="etag">${EL[e.resist].ic}</span>`);
@@ -1554,10 +1645,12 @@ async function doSwipe(dir) {
   sfx.swipe();
   for (const m of res.moves) { const el = els.get(m.id); if (el) setPos(el, m.to); }
   await wait(SLIDE);
+  const prevGrid = F.grid;
   F.grid = res.grid;
   F.swipes++; RUN.stats.swipes++;
 
   renderBoard({ pop: res.merges.map(m => m.tile.id) });
+  await hitIce(prevGrid, res, dir);
 
   // support merges fly into the HUD. Spent types also leave the board; kept types stay and can merge again.
   const SINK = { potion: '#hBar', aegis: '#hBar', thorn: '#hBar', herb: '#hBar', stone: '#hBar', mana: '#skill' };
@@ -1602,13 +1695,19 @@ async function doSwipe(dir) {
       potion = true; heal(potionHeal(l), m.at);
     }
   }
-  // bombs: clear the 8 surrounding tiles and the bomb, hit for each tile cleared
+  // bombs: clear the 8 surrounding tiles and the bomb, hit for each tile cleared; ice blocks in the blast shatter
   for (const m of bombs) {
     if (!F.grid[m.at]) continue;
-    const x0 = m.at % N, y0 = (m.at / N) | 0, gone = [];
+    const x0 = m.at % N, y0 = (m.at / N) | 0, gone = [], iced = [];
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const x = x0 + dx, y = y0 + dy; if (x < 0 || y < 0 || x >= N || y >= N) continue;
       const i = y * N + x; if (F.grid[i]) { gone.push(F.grid[i].id); F.grid[i] = null; }
+      if (F.ice?.[i]) { delete F.ice[i]; iced.push(i); }
+    }
+    if (iced.length) {
+      syncWalls(); renderClocks();
+      for (const j of iced) { const r = cellRect(j); sparks(r.left + r.width / 2, r.top + r.height / 2, 18, '#bfe6ff', 90); floatAtCell(j, 'shattered!', 'block'); }
+      tone(2600, .12, 'triangle', .07, 700); noise(.12, .18, 4000);
     }
     const rect = cellRect(m.at), n = gone.length - 1;
     renderBoard({ crumble: gone }); sparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 30, '#ffb14d', 120);
@@ -1638,6 +1737,7 @@ async function doSwipe(dir) {
   if (F.burn > 0 && !potion) { RUN.hp -= 2; F.burn--; floatAtHero('-2 burn', 'hurt', -20); }
   if (ab('regen') && !(F.enemy.venom > 0)) enemyHeal(F.enemy.regen);        // venom stops regeneration
 
+  tickClocks();
   const spawnId = spawnTile();
   renderBoard({ spawn: spawnId });
 
@@ -1711,6 +1811,14 @@ async function enemyAttack() {
       sfx.junk(); shake(boardEl, 4, 140); floatAtCell(i, 'boulder!', 'junk'); await wait(200);
     } else if (free.length) floatAtHero('summon fizzled', 'oh');
   }
+  if (ab('clockwork')) {
+    const free = empties();
+    if (Object.keys(F.clocks).length < CLOCK_MAX && free.length > 2) {   // never fill the last gaps
+      const i = pick(free); F.clocks[i] = CLOCK_T; syncWalls(); renderClocks([i]);
+      tone(1400, .05, 'square', .05); setTimeout(() => tone(1000, .05, 'square', .05), 120);
+      shake(boardEl, 3, 120); floatAtCell(i, 'tick tock!', 'junk'); await wait(220);
+    }
+  }
   if (ab('manaburn') && F.mana > 0) {
     if (RUN.gear.manaGuard) floatAtHero('mana guarded', 'oh');
     else { F.mana = 0; floatAtHero('mana burned!', 'curse'); tone(320, .25, 'sawtooth', .06, 120); hud(); await wait(150); }
@@ -1751,7 +1859,7 @@ function undo() {
   if (wasOver) $('#endScreen').classList.add('hidden');
   F.over = false;
   for (const el of els.values()) el.remove(); els.clear();
-  renderBoard({ instant: true }); hud(); showCombo(F.combo);
+  syncWalls(); renderBoard({ instant: true }); renderClocks(); hud(); showCombo(F.combo);
   tone(600, .12, 'sine', .08, 300);
 }
 
@@ -1776,9 +1884,12 @@ function startFight(r) {
   const def = ROOMS[r].enemy;
   const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) + RUN.gear.cdPlus : Infinity;
   const lay = parseLayout(ROOMS[r].layout);
-  N = lay.n; WALL = lay.walls;
+  N = lay.n; BASE_WALL = lay.walls;
   F = { grid: Array(N * N).fill(null), enemy: { ...def, resist: def.weak ? OPP[def.weak] : undefined, abilities: def.abilities || [], ward: 0, maxHp: def.hp, cdMax, cd: cdMax }, oh: 0, poison: false, burn: 0, combo: 0, mana: 0,
-    pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false };
+    pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false, clocks: {}, ice: {} };
+  for (const i of lay.clocks) F.clocks[i] = CLOCK_T;
+  for (const i of lay.ice) F.ice[i] = ICE_HP;
+  syncWalls();
   smashMode = false;
   if (RUN.elixir && r > 0) F.oh = 6;
   if (RUN.gear.startOh) F.oh = Math.max(F.oh, RUN.gear.startOh);
@@ -1786,7 +1897,7 @@ function startFight(r) {
   F.next = rollTile(); spawnTile(); spawnTile();
   for (const el of els.values()) el.remove(); els.clear();
   buildCells();
-  renderBoard(); mountMonster(); hud(); showCombo(0);
+  renderBoard(); renderClocks(); mountMonster(); hud(); showCombo(0);
   hint(ROOMS[r].tip);
   prog.best[RUN.world] = Math.max(prog.best[RUN.world] || 0, r + 1); saveProg();
   window.Playtest?.progress(r + 1, `world ${RUN.world + 1} room ${r + 1}`);
@@ -2098,6 +2209,8 @@ function renderGear() {
 }
 function openBag() { renderBag(); $('#bagEd').classList.remove('hidden'); }
 function closeBag() { $('#bagEd').classList.add('hidden'); refreshTitle(); }
+let bagFilter = 'all';
+const tileGroup = t => isAtk(t) ? 'attack' : TYPE[t]?.cat === 'potion' ? 'defense' : 'other';
 function renderBag() {
   const o = $('#bagEd');
   const slots = Array.from({ length: BAG_SIZE }, (_, i) => bag[i]
@@ -2105,7 +2218,7 @@ function renderBag() {
     : `<div class="slot empty"></div>`).join('');
   const counts = { attack: 0, potion: 0, mana: 0, wild: 0, bomb: 0 }; for (const k of bag) counts[TYPE[TILE_KINDS[k].t].cat]++;
   const warn = bag.length < BAG_SIZE ? `Fill all ${BAG_SIZE} slots to start a run.` : bagSwords() < 2 ? 'Needs at least 2 attack tiles.' : '';
-  const rows = Object.entries(TILE_KINDS).filter(([k, K]) => !K.dropOnly || tilesOwned[k] > 0).map(([k, K]) => {
+  const rows = Object.entries(TILE_KINDS).filter(([k, K]) => (!K.dropOnly || tilesOwned[k] > 0) && (bagFilter === 'all' || tileGroup(K.t) === bagFilter)).map(([k, K]) => {
     const owned = K.free ? '∞' : (tilesOwned[k] || 0), left = K.free ? '∞' : (tilesOwned[k] || 0) - inBag(k);
     const btn = !K.free && !(tilesOwned[k] > 0) ? `<button class="buy" data-goto="1">SHOP</button>` : `<button class="buy add" data-add="${k}" ${canAdd(k) ? '' : 'disabled'} title="Add to bag">+</button>`;
     return `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>In bag ${inBag(k)} · owned ${owned}${K.free ? '' : ` · spare ${left}`}</em></div>${btn}</div>`;
@@ -2115,9 +2228,11 @@ function renderBag() {
     <div class="slots">${slots}</div>
     <div class="bagmeta"><span>⚔️ <b>${counts.attack}</b> · 🧪 <b>${counts.potion}</b> · 💠 <b>${counts.mana}</b> · 🃏 <b>${counts.wild}</b> · 💣 <b>${counts.bomb}</b></span><span>Tap a slot to remove it</span></div>
     <div class="bagwarn">${warn}</div>
+    <div class="tabs">${[['all', 'All'], ['attack', '⚔️ Attack'], ['defense', '🛡️ Defense'], ['other', 'Others']].map(([k, l]) => `<button data-bf="${k}" class="${bagFilter === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="offers">${rows}</div>
     <div class="mrow"><button class="btn alt" id="bFill">Fill with Attack I</button><button class="btn alt" id="bReset">Reset to starter</button></div>`;
   $('#bBack').onclick = closeBag;
+  o.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bagFilter = b.dataset.bf; tone(500, .04, 'triangle', .05); renderBag(); });
   o.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { bag.splice(+b.dataset.rm, 1); saveBag(); tone(300, .06, 'triangle', .06); renderBag(); });
   o.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const k = b.dataset.add; if (!canAdd(k)) return; bag.push(k); saveBag(); tone(600, .06, 'triangle', .06); renderBag(); });
   o.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { closeBag(); openMarket('tiles'); });
