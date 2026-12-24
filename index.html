@@ -227,6 +227,32 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 #hint b{color:var(--bone)}
 
 /* ---------- fx ---------- */
+#splash{position:absolute;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#120c16 url(bg/arena-6.png) center/cover;transition:opacity .45s}
+#splash::before{content:'';position:absolute;inset:0;background:linear-gradient(#0b0810cc,#0b081044 45%,#0b081088 75%,#0b0810ee)}
+#splash.out{opacity:0;pointer-events:none}
+#spStage{position:absolute;inset:0;pointer-events:none}
+#spStage::after{content:'';position:absolute;left:0;right:0;top:78%;bottom:0;background:linear-gradient(#2a1d14,#120c0a);border-top:3px solid #5a3d24;box-shadow:0 -6px 18px #0008}
+.spTitle{position:absolute;left:0;right:0;top:15%;text-align:center;animation:spDrop .8s cubic-bezier(.3,1.5,.5,1) both}
+.spTitle h1{font-family:'Pirata One',serif;font-size:min(22vw,92px);margin:0;line-height:.86;color:var(--torch);text-shadow:0 5px 0 #5a2200,0 0 50px #ff9a3c88;animation:spGlow 2.4s ease-in-out infinite}
+.spTitle p{margin:12px 0 0;font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:13px;color:var(--bone)}
+.spTap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));text-align:center;z-index:2;font-weight:900;letter-spacing:.2em;color:var(--gold);text-shadow:0 2px 0 #000;animation:spBlink 1.2s ease-in-out infinite}
+.spFoe,.spShot,.spFx{position:absolute;left:0;top:0;will-change:transform;z-index:1}
+.spFoe{filter:drop-shadow(0 6px 4px #0009)}
+.spFoe.hit{filter:brightness(3) drop-shadow(0 0 10px #fff)}
+.spShot{width:42px;filter:drop-shadow(0 0 8px #fff8)}
+.spFx{font-family:'Pirata One',serif;font-size:30px;-webkit-text-stroke:2px #000;paint-order:stroke fill;z-index:2}
+.spSpark{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;z-index:2}
+.spSlash{position:absolute;left:0;top:0;width:90px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 12px #fff;z-index:2}
+@keyframes spDrop{from{transform:translateY(-60px) scale(.7);opacity:0}}
+@keyframes spGlow{50%{text-shadow:0 5px 0 #5a2200,0 0 70px #ffb85ccc}}
+@keyframes spBlink{50%{opacity:.35}}
+.cell.pool{background:radial-gradient(circle,#03161c 0 22%,#0b4a55 55%,#1a7f86 100%) !important;border-color:#2fb3b0aa !important;overflow:hidden;box-shadow:inset 0 0 10px #000a}
+.cell.pool::before,.cell.pool::after{display:none}
+.cell.pool .wp{position:absolute;inset:0;animation:wpSpin 1.6s linear infinite}
+.cell.pool .wp i{position:absolute;inset:8%;border-radius:50%;border:3px solid transparent;border-top-color:#9ff3ee;border-right-color:#5fd6d066}
+.cell.pool .wp i:nth-child(2){inset:22%;border-width:2.5px;transform:rotate(120deg);border-top-color:#c8fffb}
+.cell.pool .wp i:nth-child(3){inset:36%;border-width:2px;transform:rotate(240deg);border-top-color:#e9fffd}
+@keyframes wpSpin{to{transform:rotate(-360deg)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 .proj{position:fixed;z-index:31}
 .proj .face{box-shadow:0 0 24px hsl(var(--h) 95% 60%), 0 0 4px #fff}
@@ -431,7 +457,6 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 
   <div class="overlay" id="title">
    <div id="titleBody">
-    <h1>Dungeon<br>Swipe</h1>
     <div id="worldSel"><button class="wArrow" id="wPrev" title="Previous world">◀</button><div id="wCard"></div><button class="wArrow" id="wNext" title="Next world">▶</button></div>
     <button class="btn" id="startBtn">ENTER DUNGEON</button>
     <div class="titlebar"><b id="titleGems">💎 0</b></div>
@@ -442,6 +467,11 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
    </div>
   </div>
   <div class="overlay hidden" id="settings"></div>
+  <div id="splash" role="button" aria-label="Tap to start">
+    <div id="spStage"></div>
+    <div class="spTitle"><h1>Dungeon<br>Swipe</h1><p>swipe · merge · slay</p></div>
+    <div class="spTap">TAP TO START</div>
+  </div>
   <nav id="titleNav" aria-label="Main menu">
     <button class="navbtn" data-tab="tiles" id="bagBtn" title="Tile bag" aria-label="Tile bag"><i class="ni"></i></button>
     <button class="navbtn" data-tab="gear" id="gearBtn" title="Gear" aria-label="Gear"><i class="ni"></i></button>
@@ -465,13 +495,14 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 let N = 5;                       // board size: set per room from its layout (4, 5 or 6)
 let WALL = [];                   // fixed wall cells for the current room (true = wall)
 const MAXL = 10, SLIDE = 100;
+let POOL = [];                   // whirlpool cells (also walls): each swallows the first tile that slides into it per swipe
 let BASE_WALL = [];              // the room's permanent walls; WALL = these + live clock blockers
 const CLOCK_T = 3, CLOCK_MAX = 3, ICE_HP = 3; // clock blockers vanish after 3 swipes; at most 3 on the board
-/* room layouts: rows of o (empty), x (fixed wall), b (boulder: a junk tile that slides but never merges), c (clock blocker: a wall that vanishes after 3 swipes), i (ice block: a wall that breaks after 3 tile hits, or 1 fire hit) */
+/* room layouts: rows of o (empty), x (fixed wall), b (boulder: a junk tile that slides but never merges), c (clock blocker: a wall that vanishes after 3 swipes), i (ice block: a wall that breaks after 3 tile hits, or 1 fire hit), w (whirlpool: swallows the first tile that slides into it each swipe) */
 function parseLayout(L) {
-  const rows = L || ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo'], n = rows.length, walls = [], boulders = [], clocks = [], ice = [];
-  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'x') walls[y * n + x] = true; else if (c === 'b') boulders.push(y * n + x); else if (c === 'c') clocks.push(y * n + x); else if (c === 'i') ice.push(y * n + x); }));
-  return { n, walls, boulders, clocks, ice };
+  const rows = L || ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo'], n = rows.length, walls = [], boulders = [], clocks = [], ice = [], pools = [];
+  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'x') walls[y * n + x] = true; else if (c === 'b') boulders.push(y * n + x); else if (c === 'c') clocks.push(y * n + x); else if (c === 'i') ice.push(y * n + x); else if (c === 'w') { walls[y * n + x] = true; pools[y * n + x] = true; } }));
+  return { n, walls, boulders, clocks, ice, pools };
 }
 const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -615,9 +646,9 @@ const GEAR = {
 };
 
 const WORLDS = [
-  { name:'Shrunken Garden', art:6, ic:'🐞', gems:{ room:10, boss:30 }, rooms:[
+  { name:'Shrunken Garden', blurb:'Shrunk to bug size in a sunny garden. Every blade of grass is a tower.', art:6, ic:'🐞', gems:{ room:10, boss:30 }, rooms:[
     { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:14, atk:0, cd:Infinity }, layout:['oooo','oooo','oooo','oooo'],
-      types:['attack'], tip:'Merge two <b>attack tiles</b> to strike. This ant won\'t fight back.' },
+      types:['attack'], pin:true, tip:'Merge two <b>attack tiles</b> to strike. This ant won\'t fight back.' },
     { enemy:{ name:'Dew Spider', weak:'ice', sprite:'dew-spider', color:'#5ab04a', hp:24, atk:3, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'],
       tip:'It attacks on a countdown. <b>Poison</b> drains 1 HP per swipe: merge a <b>potion</b> to cure.' },
     { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:32, atk:4, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'],
@@ -627,7 +658,7 @@ const WORLDS = [
     { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:56, atk:6, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'],
       tip:'BOSS · Enraged and cursing. Her <b>curse</b> knocks your best attack tile down a tier.' },
   ]},
-  { name:'Dungeon Depths', art:0, ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
+  { name:'Dungeon Depths', blurb:'Torchlit halls beneath the keep, where slimes and goblins lurk.', art:0, ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
     { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:24, atk:3, cd:3 },
       tip:'A new world: roomier 5×5 boards and tougher foes.' },
     { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
@@ -639,7 +670,7 @@ const WORLDS = [
     { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
       tip:'BOSS · <b>Armored</b>: only tier-3 attacks break through.' },
   ]},
-  { name:'Frozen Crypt', art:1, ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
+  { name:'Frozen Crypt', blurb:'An icy tomb where the dead still walk. Bring fire.', art:1, ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
     { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
       tip:'<b>Ice blocks</b> crack when tiles slam into them: 3 hits, or 1 from a fire tile.' },
     { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] }, layout:['ooioo','ooooo','ioooi','ooooo','ooooo'],
@@ -651,7 +682,7 @@ const WORLDS = [
     { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
       tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
   ]},
-  { name:'Ember Forge', art:2, ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
+  { name:'Ember Forge', blurb:'A volcanic forge of imps and magma. Everything burns.', art:2, ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
     { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
       tip:'<b>Burn</b>: 2 damage per swipe for 3 swipes. Potions put it out.' },
     { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
@@ -662,19 +693,19 @@ const WORLDS = [
       tip:'Curses <b>and</b> burns. Save a potion.' },
     { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
       tip:'BOSS · Armored, burning and enraged. Only tier-3 attacks hurt.' },
-  ]},  { name:'Sunken Grotto', art:3, ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
-    { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooox','ooooo','ooooo','ooooo','xoooo'],
-      tip:'<b>Coral walls</b> never move. Tiles stop against them.' },
-    { enemy:{ name:'Angler Eel', weak:'venom', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','oxooo','ooooo','oooxo','ooooo'],
-      tip:'It <b>drains</b> HP. Work around the walls.' },
-    { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['xoooo','ooooo','ooxoo','ooooo','oooox'],
-      tip:'<b>Spiked</b>: every hit that lands costs you 1 HP. Hit big, not often.' },
-    { enemy:{ name:'Siren', weak:'storm', sprite:'siren', color:'#3fb8b0', hp:90, atk:7, cd:4, abilities:['curse'] }, layout:['ooxoo','ooooo','ooooo','ooooo','xooox'],
-      tip:'Her <b>curse</b> knocks your best attack tile down a tier.' },
-    { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
-      tip:'BOSS · Spiked and enraged. Land few, heavy hits.' },
+  ]},  { name:'Sunken Grotto', blurb:'Drowned ruins where whirlpools swallow anything that drifts in.', art:3, ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
+    { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooow','ooooo','ooooo','ooooo','woooo'],
+      tip:'🌀 <b>Whirlpools</b> swallow the first tile that slides into them each swipe. Feed them junk, keep your best tiles away.' },
+    { enemy:{ name:'Angler Eel', weak:'venom', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','owooo','ooooo','ooowo','ooooo'],
+      tip:'It <b>drains</b> HP. 🌀 Whirlpools eat the front tile that drifts in.' },
+    { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['woooo','ooooo','oowoo','ooooo','ooooo'],
+      tip:'<b>Spiked</b>: every hit that lands costs you 1 HP. Hit big, not often. 🌀 Mind the whirlpools.' },
+    { enemy:{ name:'Siren', weak:'storm', sprite:'siren', color:'#3fb8b0', hp:90, atk:7, cd:4, abilities:['curse'] }, layout:['oowoo','ooooo','ooooo','ooooo','woooo'],
+      tip:'Her <b>curse</b> knocks your best attack tile down a tier. 🌀 Whirlpools swallow drifting tiles.' },
+    { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['wooow','ooooo','ooooo','ooooo','oowoo'],
+      tip:'BOSS · Spiked and enraged. Land few, heavy hits. 🌀 Three whirlpools churn the board.' },
   ]},
-  { name:'Rotting Bog', art:4, ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
+  { name:'Rotting Bog', blurb:'A fetid swamp of spores and boulders that never stops growing.', art:4, ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
     { enemy:{ name:'Bog Toad', weak:'fire', sprite:'bog-toad', color:'#6f8a3a', hp:66, atk:6, cd:3, abilities:['poison'] }, layout:['ooooo','obooo','ooooo','ooobo','ooooo'],
       tip:'<b>Boulders</b> slide but never merge. Smash them or work around them.' },
     { enemy:{ name:'Spore Shroom', weak:'venom', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'],
@@ -686,7 +717,7 @@ const WORLDS = [
     { enemy:{ name:'Rotting Treant', weak:'venom', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'],
       tip:'BOSS · Summons boulders and regrows 3 HP a swipe. 🐍 Venom stops the regrowth.' },
   ]},
-  { name:'Clockwork Citadel', art:5, ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
+  { name:'Clockwork Citadel', blurb:'A ticking fortress of brass and steam. Time is the wall.', art:5, ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
     { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2, abilities:['clockwork'] }, layout:['oooooo','oooooo','oocooo','oooooo','oooooo','oooooo'],
       tip:'A <b>big 6×6 board</b> with <b>clock blocks</b>: walls that vanish after 3 swipes. Armored: tier-2 attacks and up break through.' },
     { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn','clockwork'] }, layout:['oooooo','ocoooo','oooooo','oooooo','ooooco','oooooo'],
@@ -698,7 +729,7 @@ const WORLDS = [
     { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage','clockwork'] }, layout:['oooooo','oooooo','oocooo','ooocoo','oooooo','oooooo'],
       tip:'BOSS · Armored, spiked, enraged, and it winds clock blocks onto the board. Tier-3 attacks only.' },
   ]},
-  { name:'Storm Spire', art:7, ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
+  { name:'Storm Spire', blurb:'A spire above the clouds, where hits slip past on the wind.', art:7, ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
     { enemy:{ name:'Storm Harpy', weak:'ice', sprite:'storm-harpy', color:'#7a9ac8', hp:100, atk:8, cd:3, abilities:['dodge'] }, layout:['ooooo','oxobo','ooooo','oooxo','ooooo'],
       tip:'<b>Dodges</b> 1 in 5 hits. Arcane Bolt never misses.' },
     { enemy:{ name:'Cloud Wisp', weak:'venom', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'],
@@ -710,7 +741,7 @@ const WORLDS = [
     { enemy:{ name:'Tempest Roc', weak:'ice', sprite:'tempest-roc', color:'#2a6ad8', hp:260, atk:14, cd:5, boss:true, abilities:['dodge','enrage','curse'] }, layout:['xooox','ooooo','ooboo','ooooo','ooooo'],
       tip:'BOSS · Dodging, enraged and cursing.' },
   ]},
-  { name:'Arcane Library', art:8, ic:'📚', gems:{ room:90, boss:300 }, rooms:[
+  { name:'Arcane Library', blurb:'Endless shelves of living books that eat your mana.', art:8, ic:'📚', gems:{ room:90, boss:300 }, rooms:[
     { enemy:{ name:'Living Tome', weak:'fire', sprite:'living-tome', color:'#8a4ac8', hp:115, atk:8, cd:3, abilities:['manaburn'] }, layout:['oooooo','oxxooo','oooooo','oooooo','ooooxo','oooooo'],
       tip:'It <b>burns your mana</b> when it attacks. Cast Arcane Bolt early.' },
     { enemy:{ name:'Ink Blob', weak:'venom', sprite:'ink-blob', color:'#2a2a3a', hp:110, atk:9, cd:4, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'],
@@ -722,7 +753,7 @@ const WORLDS = [
     { enemy:{ name:'Grand Archivist', weak:'fire', sprite:'grand-archivist', color:'#c8a8f0', hp:300, atk:15, cd:5, wardAmt:15, boss:true, abilities:['manaburn','ward','curse'] }, layout:['oooooo','xxoooo','oooooo','oooooo','ooooxo','oooooo'],
       tip:'BOSS · Wards, curses and burns mana.' },
   ]},
-  { name:'The Void Throne', art:9, ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
+  { name:'The Void Throne', blurb:'The edge of everything. The Void bends the board.', art:9, ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
     { enemy:{ name:'Void Eye', weak:'storm', sprite:'void-eye', color:'#a84ae8', hp:130, atk:9, cd:3, abilities:['curse','manaburn'] }, layout:['oooo','oooo','oooo','oooo'],
       tip:'The Void bends the board. 4×4 here.' },
     { enemy:{ name:'Shade Wraith', weak:'ice', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
@@ -740,7 +771,7 @@ const roomTypes = () => ROOMS[RUN.room].types || ['attack', 'potion', 'mana', 'w
 const ab = k => !!F?.enemy.abilities?.includes(k);
 /* world progress (saved) */
 const PROG_KEY = 'dswipe_prog';
-let prog = (() => { try { return { unlocked: 0, cleared: [], best: [], ...JSON.parse(store.get(PROG_KEY) || '{}') }; } catch (e) { return { unlocked: 0, cleared: [], best: [] }; } })();
+let prog = (() => { try { return { unlocked: 0, cleared: [], best: [], stage: [], ...JSON.parse(store.get(PROG_KEY) || '{}') }; } catch (e) { return { unlocked: 0, cleared: [], best: [], stage: [] }; } })();
 const saveProg = () => store.set(PROG_KEY, JSON.stringify(prog));
 /* v2: Shrunken Garden moved from world 7 to world 1. Remap saved world indexes by art id (= old index). */
 const worldOfArt = a => WORLDS.findIndex(w => w.art === a);
@@ -754,7 +785,16 @@ else if ((prog.v || 1) < 2) {
   try { const gs = JSON.parse(store.get('dswipe_gear') || 'null');
     if (gs && gs.drops && !gs.dropsV2) { const d = {}; for (const k in gs.drops) { const [w, r] = k.split('-'); d[`${worldOfArt(+w)}-${r}`] = gs.drops[k]; } gs.drops = d; gs.dropsV2 = 1; store.set('dswipe_gear', JSON.stringify(gs)); } } catch (e) {}
 }
-let selWorld = Math.min(prog.unlocked, WORLDS.length - 1);
+/* v3: worlds split into 3 stages. A beaten world keeps every stage open; old best rooms count for stage 3. */
+if ((prog.v || 1) < 3) {
+  if (!Array.isArray(prog.stage)) prog.stage = [];
+  const best = {}; (Array.isArray(prog.best) ? prog.best : []).forEach((v, w) => { if (v != null) best[`${w}-2`] = v; });
+  prog.best = best;
+  (prog.cleared || []).forEach((c, w) => { if (c) prog.stage[w] = 2; });
+  prog.v = 3; saveProg();
+}
+if (!prog.best || Array.isArray(prog.best)) prog.best = {};
+let selWorld = Math.min(prog.unlocked, WORLDS.length - 1), selStage = prog.stage[selWorld] || 0;
 
 const RELICS = {
   whetstone: { ic:'🪨', name:'Whetstone',        desc:'Attack hits deal +2 damage.' },
@@ -778,6 +818,19 @@ const OH_CAP = 0.5;       // overheal cap as a fraction of max HP
 const COST = { smash: 25, blades: 50, potions: 40, undo: 15, revive: 100 };
 const FREE = { smash: 1, undo: 1 };          // free uses per fight
 const GEM_START = 120, FIRST_CLEAR_BONUS = 90;
+/* stages: every world is played as 3 stages of 3, 4 and 5 fights. Same enemies and stats; only stage 3 ends on the boss. */
+const STAGES = [{ n: 3 }, { n: 4 }, { n: 5, boss: true }], STAGE_BONUS = [30, 60, FIRST_CLEAR_BONUS];
+function buildStage(w, s, seed) {
+  const all = WORLDS[w].rooms.map((r, wi) => ({ ...r, wi })), st = STAGES[s];
+  const pinned = all.filter(r => r.pin && !r.enemy.boss), rest = all.filter(r => !r.pin && !r.enemy.boss), boss = all.filter(r => r.enemy.boss);
+  let h = hashSeed(seed + '#w' + w + '#s' + s);
+  const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }   // seeded: replay seed = same order
+  const reg = [...pinned, ...rest].slice(0, st.boss ? st.n - boss.length : st.n);
+  return st.boss ? [...reg, ...boss] : reg;
+}
+const stageOpen = (w, s) => w <= prog.unlocked && s <= (prog.stage[w] || 0);
+const stageDone = (w, s) => s < 2 ? (prog.stage[w] || 0) > s : !!prog.cleared[w];
 const GKEY = 'dswipe_gems';
 let gems = +(store.get(GKEY) ?? GEM_START);
 function setGems(v) {
@@ -884,17 +937,18 @@ function lineIdx(dir, k) {
   return r;
 }
 function computeMove(grid, dir) {
-  const ng = Array(N * N).fill(null), moves = [], merges = []; let moved = false;
+  const ng = Array(N * N).fill(null), moves = [], merges = [], swallowed = []; let moved = false;
   const segs = [];
   for (let k = 0; k < N; k++) {                     // fixed walls split a line: tiles stack against a wall like a board edge
-    let seg = [];
-    for (const i of lineIdx(dir, k)) { if (WALL[i]) { if (seg.length) segs.push(seg); seg = []; } else seg.push(i); }
-    if (seg.length) segs.push(seg);
+    let seg = [], sink = -1;                        // sink: a whirlpool the segment flows into
+    for (const i of lineIdx(dir, k)) { if (WALL[i]) { if (seg.length) segs.push({ idx: seg, sink }); seg = []; sink = POOL[i] ? i : -1; } else seg.push(i); }
+    if (seg.length) segs.push({ idx: seg, sink });
   }
-  for (const idx of segs) {
-    const out = [];
+  for (const { idx, sink } of segs) {
+    const out = []; let gulp = sink >= 0;
     for (const i of idx) {
       const t = grid[i]; if (!t) continue;
+      if (gulp) { gulp = false; moves.push({ id: t.id, to: sink }); swallowed.push({ id: t.id, at: sink }); moved = true; continue; }   // the front tile drifts into the whirlpool
       const last = out[out.length - 1];
       const elMix = last && ((last.tile.t === 'sword' && TYPE[t.t]?.el) || (t.t === 'sword' && TYPE[last.tile.t]?.el));   // element + plain sword
       const defMix = last && ((last.tile.t === 'potion' && TYPE[t.t]?.def) || (t.t === 'potion' && TYPE[last.tile.t]?.def));   // defensive tile + potion
@@ -919,7 +973,7 @@ function computeMove(grid, dir) {
       else ng[dest] = e.tile;
     });
   }
-  return { grid: ng, moves, merges, moved };
+  return { grid: ng, moves, merges, moved, swallowed };
 }
 const anyMove = g => ['left', 'right', 'up', 'down'].some(d => computeMove(g, d).moved);
 function neighbors(i) { const x = i % N, y = (i / N) | 0, r = []; if (x > 0) r.push(i - 1); if (x < N - 1) r.push(i + 1); if (y > 0) r.push(i - N); if (y < N - 1) r.push(i + N); return r.filter(j => !WALL[j]); }
@@ -954,7 +1008,8 @@ function buildCells() {           // (re)build the cell grid for the current N a
   for (const c of cellEls) c.remove(); cellEls.length = 0;
   boardEl.style.setProperty('--n', N); boardEl.dataset.n = N;
   for (let i = 0; i < N * N; i++) {
-    const c = document.createElement('div'); c.className = WALL[i] ? 'cell wall' : 'cell';
+    const c = document.createElement('div'); c.className = POOL[i] ? 'cell wall pool' : WALL[i] ? 'cell wall' : 'cell';
+    if (POOL[i]) c.innerHTML = '<div class="wp"><i></i><i></i><i></i></div>';
     c.style.setProperty('--x', i % N); c.style.setProperty('--y', (i / N) | 0); boardEl.prepend(c); cellEls[i] = c;
   }
 }
@@ -1054,13 +1109,17 @@ function renderBoard(o = {}) {
   });
   for (const [id, el] of els) if (!live.has(id)) {
     els.delete(id);
-    if (o.crumble?.includes(id)) crumble(el); else el.remove();
+    if (o.crumble?.includes(id)) crumble(el); else if (o.swirl?.includes(id)) swirlAway(el); else el.remove();
   }
 }
 function crumble(el) {
   const r = el.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 8, '#8d8496', 50);
   el.animate([{ transform: el.style.transform || getComputedStyle(el).transform, opacity: 1 }, { opacity: 0 }], { duration: 10 });
   el.querySelector('.face').animate([{ transform: 'scale(1) rotate(0)', opacity: 1 }, { transform: 'scale(.2) rotate(40deg)', opacity: 0 }], { duration: 260, easing: 'ease-in' }).finished.then(() => el.remove());
+}
+function swirlAway(el) {            // a tile sucked down a whirlpool: spins and shrinks into the drain
+  el.style.zIndex = 0;
+  el.querySelector('.face').animate([{ transform: 'scale(1) rotate(0)', opacity: 1, filter: 'brightness(1)' }, { transform: 'scale(.55) rotate(300deg)', opacity: .8, filter: 'brightness(.7) hue-rotate(-20deg)', offset: .5 }, { transform: 'scale(0) rotate(720deg)', opacity: 0, filter: 'brightness(.4)' }], { duration: 420, easing: 'ease-in' }).finished.then(() => el.remove());
 }
 const cellRect = i => cellEls[i].getBoundingClientRect();
 
@@ -1126,7 +1185,8 @@ function hud() {
   boardEl.classList.toggle('smashing', smashMode);
   const nx = $('#next .tile'); styleTile(nx, F.next); nx.querySelector('.face').innerHTML = faceHTML(F.next);
   renderRelics();
-  $('#map').innerHTML = `<span class="wtag" title="World ${RUN.world + 1}: ${WORLDS[RUN.world].name}">${WORLDS[RUN.world].ic}</span>` + ROOMS.map((r, i) => `<i class="${i < RUN.room ? 'done' : i === RUN.room ? 'cur' : ''}${gear.drops[`${RUN.world}-${i}`] ? '' : ' gift'}"${gear.drops[`${RUN.world}-${i}`] ? '' : ' title="Gear drop on first defeat"'}>${r.enemy.boss ? '☠' : i + 1}</i>`).join('<b></b>');
+  const gift = r => RUN.stage === 2 && !gear.drops[`${RUN.world}-${r.wi}`];
+  $('#map').innerHTML = `<span class="wtag" title="World ${RUN.world + 1}, stage ${RUN.stage + 1}: ${WORLDS[RUN.world].name}">${WORLDS[RUN.world].ic}</span>` + ROOMS.map((r, i) => `<i class="${i < RUN.room ? 'done' : i === RUN.room ? 'cur' : ''}${gift(r) ? ' gift' : ''}"${gift(r) ? ' title="Gear drop on first defeat"' : ''}>${r.enemy.boss ? '☠' : i + 1}</i>`).join('<b></b>');
 }
 /* relic chips: tap to read, pulse when they trigger */
 let relicTipTimer = 0;
@@ -1661,7 +1721,11 @@ async function doSwipe(dir) {
   F.grid = res.grid;
   F.swipes++; RUN.stats.swipes++;
 
-  renderBoard({ pop: res.merges.map(m => m.tile.id) });
+  renderBoard({ pop: res.merges.map(m => m.tile.id), swirl: res.swallowed.map(w => w.id) });
+  if (res.swallowed.length) {
+    for (const w of res.swallowed) { cellEls[w.at].querySelector('.wp')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 300 }); floatAtCell(w.at, 'gulp!', 'block'); }
+    tone(320, .25, 'sine', .07, 90); noise(.18, .12, 900);
+  }
   await hitIce(prevGrid, res, dir);
 
   // support merges fly into the HUD. Spent types also leave the board; kept types stay and can merge again.
@@ -1876,11 +1940,11 @@ function undo() {
 }
 
 /* ================= flow ================= */
-function startRun(seed, world = selWorld) {
-  ROOMS = WORLDS[world].rooms; app.dataset.world = WORLDS[world].art;
+function startRun(seed, world = selWorld, stage = selStage) {
+  ROOMS = buildStage(world, stage, seed); app.dataset.world = WORLDS[world].art;
   const gfx = gearFx(), hp0 = 40 + 5 * upg.vigor + gfx.maxHp;
   const runBag = bagValid() ? bag.slice() : DEFAULT_BAG.slice();
-  RUN = { seed, world, gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
+  RUN = { seed, world, stage, gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
     stats: { swipes: 0, maxCombo: 0, biggest: 0, dmg: 0, undos: 0, t0: Date.now() } };
   // consume next-run boosts bought in the marketplace
   if (boost.ration) { RUN.maxHp += 10; RUN.hp += 10; }
@@ -1896,7 +1960,7 @@ function startFight(r) {
   const def = ROOMS[r].enemy;
   const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) + RUN.gear.cdPlus : Infinity;
   const lay = parseLayout(ROOMS[r].layout);
-  N = lay.n; BASE_WALL = lay.walls;
+  N = lay.n; BASE_WALL = lay.walls; POOL = lay.pools;
   F = { grid: Array(N * N).fill(null), enemy: { ...def, resist: def.weak ? OPP[def.weak] : undefined, abilities: def.abilities || [], ward: 0, maxHp: def.hp, cdMax, cd: cdMax }, oh: 0, poison: false, burn: 0, combo: 0, mana: 0,
     pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false, clocks: {}, ice: {} };
   for (const i of lay.clocks) F.clocks[i] = CLOCK_T;
@@ -1911,9 +1975,9 @@ function startFight(r) {
   buildCells();
   renderBoard(); renderClocks(); mountMonster(); hud(); showCombo(0);
   hint(ROOMS[r].tip);
-  prog.best[RUN.world] = Math.max(prog.best[RUN.world] || 0, r + 1); saveProg();
-  window.Playtest?.progress(r + 1, `world ${RUN.world + 1} room ${r + 1}`);
-  banner(def.boss ? 'Boss' : r === 0 ? `World ${RUN.world + 1}` : `Room ${r + 1}`, r === 0 ? `${WORLDS[RUN.world].name} · ${def.name}` : def.name, r === 0 ? 900 : 600);
+  const bk = `${RUN.world}-${RUN.stage}`; prog.best[bk] = Math.max(prog.best[bk] || 0, r + 1); saveProg();
+  window.Playtest?.progress(r + 1, `world ${RUN.world + 1} stage ${RUN.stage + 1} room ${r + 1}`);
+  banner(def.boss ? 'Boss' : r === 0 ? `Stage ${RUN.world + 1}-${RUN.stage + 1}` : `Room ${r + 1}`, r === 0 ? `${WORLDS[RUN.world].name} · ${def.name}` : def.name, r === 0 ? 900 : 600);
 }
 async function victory() {
   F.over = true;
@@ -1924,15 +1988,18 @@ async function victory() {
   showCombo(0); sfx.win();
   const W = WORLDS[RUN.world];
   let earned = F.enemy.boss ? W.gems.boss : W.gems.room;
-  if (F.enemy.boss) {
-    RUN.firstClear = !prog.cleared[RUN.world];
-    if (RUN.firstClear) earned += FIRST_CLEAR_BONUS;
-    prog.cleared[RUN.world] = true; prog.unlocked = Math.max(prog.unlocked, Math.min(RUN.world + 1, WORLDS.length - 1)); saveProg();
+  if (RUN.room >= ROOMS.length - 1) {                  // stage cleared
+    const w = RUN.world, st = RUN.stage;
+    RUN.firstClear = !stageDone(w, st);
+    if (RUN.firstClear) earned += STAGE_BONUS[st];
+    if (st < 2) prog.stage[w] = Math.max(prog.stage[w] || 0, st + 1);
+    else { prog.cleared[w] = true; prog.unlocked = Math.max(prog.unlocked, Math.min(w + 1, WORLDS.length - 1)); }
+    saveProg();
   }
   setGems(gems + earned); sfx.coin();
   await banner('Victory', `${F.swipes} swipes · +${earned} 💎`, 600);
-  const dropKey = `${RUN.world}-${RUN.room}`;
-  if (!gear.drops[dropKey]) {               // first defeat of this enemy: claim its drop and save before any screen
+  const dropKey = `${RUN.world}-${ROOMS[RUN.room].wi}`;                   // keyed by the enemy's place in its world
+  if (RUN.stage === 2 && !gear.drops[dropKey]) {                          // gear drops only in stage 3               // first defeat of this enemy: claim its drop and save before any screen
     const id = rollGear(F.enemy.boss ? 1 : 0);
     gear.drops[dropKey] = id || 'gems';
     if (id) await lootScreen(id, grantGear(id));
@@ -1982,11 +2049,12 @@ function endScreen(won, reason) {
   const s = RUN.stats, secs = Math.round((Date.now() - s.t0) / 1000), o = $('#endScreen');
   const canUndo = !won && F.snap, canRevive = !won && !RUN.revived, canSmash = !won && reason === 'locked';
   const tag = (free, item) => free > 0 ? 'free' : inv[item] > 0 ? `📦 ×${inv[item]}` : `💎 ${COST[item]}`;
-  const W = WORLDS[RUN.world], nextW = WORLDS[RUN.world + 1];
-  o.innerHTML = `<h1 style="font-size:50px">${won ? 'World<br>Cleared' : reason === 'locked' ? 'Board<br>Locked' : 'You Fell'}</h1>
-    <p>${won ? `${W.ic} ${W.name}: the ${F.enemy.name} falls.${RUN.firstClear ? ` First clear +${FIRST_CLEAR_BONUS} 💎` : ''}` : `${W.ic} World ${RUN.world + 1} · Room ${RUN.room + 1} · ${F.enemy.name}`}</p>
+  const W = WORLDS[RUN.world], lastStage = RUN.stage === STAGES.length - 1, nextS = !lastStage, nextW = lastStage ? WORLDS[RUN.world + 1] : null;
+  o.innerHTML = `<h1 style="font-size:50px">${won ? (lastStage ? 'World<br>Cleared' : 'Stage<br>Cleared') : reason === 'locked' ? 'Board<br>Locked' : 'You Fell'}</h1>
+    <p>${won ? `${W.ic} ${W.name} ${RUN.world + 1}-${RUN.stage + 1}: the ${F.enemy.name} falls.${RUN.firstClear ? ` First clear +${STAGE_BONUS[RUN.stage]} 💎` : ''}` : `${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · Room ${RUN.room + 1} · ${F.enemy.name}`}</p>
+    ${won && nextS && RUN.firstClear ? `<p style="color:var(--gold);font-weight:800">🔓 Stage ${RUN.world + 1}-${RUN.stage + 2} unlocked${RUN.stage + 1 === 2 ? ': the boss awaits' : ''}</p>` : ''}
     ${won && nextW && RUN.firstClear ? `<p style="color:var(--gold);font-weight:800">🔓 World ${RUN.world + 2} unlocked: ${nextW.ic} ${nextW.name}</p>` : ''}
-    ${won && !nextW ? `<p style="color:var(--gold);font-weight:800">👑 Every world conquered!</p>` : ''}
+    ${won && lastStage && !WORLDS[RUN.world + 1] ? `<p style="color:var(--gold);font-weight:800">👑 Every world conquered!</p>` : ''}
     <div class="stats">
       <div><b>${s.swipes}</b><span>swipes</span></div><div><b>${s.maxCombo}</b><span>best combo</span></div>
       <div><b>${s.biggest}</b><span>biggest hit</span></div><div><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b><span>run time</span></div>
@@ -1995,8 +2063,9 @@ function endScreen(won, reason) {
     ${canUndo ? `<button class="btn alt" id="eUndo">↶ UNDO LAST SWIPE (${tag(F.undos, 'undo')})</button>` : ''}
     ${canRevive ? `<button class="btn ad" id="eRevive">▶ REVIVE <small style="font-weight:600">(rewarded ad · stub)</small></button>
       <button class="btn alt" id="eReviveGem">${inv.revive > 0 ? `📦 REVIVE (×${inv.revive})` : `💎 ${COST.revive} REVIVE`}</button>` : ''}
+    ${won && nextS ? `<button class="btn" id="eNextS">NEXT STAGE ${RUN.world + 1}-${RUN.stage + 2} ▶</button>` : ''}
     ${won && nextW ? `<button class="btn" id="eNext">ENTER WORLD ${RUN.world + 2} ▶</button>` : ''}
-    <button class="btn${won && nextW ? ' alt' : ''}" id="eSame">REPLAY SEED</button>
+    <button class="btn${won && (nextW || nextS) ? ' alt' : ''}" id="eSame">REPLAY SEED</button>
     <button class="btn alt" id="eNew">NEW RUN</button>
     <button class="btn alt" id="eMenu">MAIN MENU</button>
     <div class="seed">seed ${RUN.seed} · relics ${RUN.relics.map(k => RELICS[k].ic).join(' ') || '—'}</div>`;
@@ -2004,9 +2073,10 @@ function endScreen(won, reason) {
   if (canSmash) $('#eSmash').onclick = () => { F.over = false; o.classList.add('hidden'); setSmash(true); hud(); };
   if (canUndo) $('#eUndo').onclick = undo;
   if (canRevive) { $('#eRevive').onclick = revive; $('#eReviveGem').onclick = () => { if (spend('revive')) revive(); }; }
-  if (won && nextW) $('#eNext').onclick = () => { selWorld = RUN.world + 1; startRun(RUN.seed, selWorld); };
-  $('#eSame').onclick = () => startRun(RUN.seed, RUN.world);
-  $('#eNew').onclick = () => startRun(randomSeed(), RUN.world);
+  if (won && nextS) $('#eNextS').onclick = () => { selWorld = RUN.world; selStage = RUN.stage + 1; startRun(RUN.seed, selWorld, selStage); };
+  if (won && nextW) $('#eNext').onclick = () => { selWorld = RUN.world + 1; selStage = 0; startRun(RUN.seed, selWorld, 0); };
+  $('#eSame').onclick = () => startRun(RUN.seed, RUN.world, RUN.stage);
+  $('#eNew').onclick = () => startRun(randomSeed(), RUN.world, RUN.stage);
   $('#eMenu').onclick = () => { o.classList.add('hidden'); showTitle(); };
 }
 function revive() {
@@ -2151,19 +2221,27 @@ function invSummary() {
   return (parts.length ? `📦 ${parts.join('  ')}` : '') + (b.length ? `${parts.length ? '   ·   ' : ''}Next run: ${b.join(' ')}` : '');
 }
 function renderWorldSel() {
-  const w = WORLDS[selWorld], locked = selWorld > prog.unlocked, cleared = prog.cleared[selWorld], best = prog.best[selWorld];
-  const card = $('#wCard');
+  const w = WORLDS[selWorld], locked = selWorld > prog.unlocked, cleared = prog.cleared[selWorld];
+  if (!stageOpen(selWorld, selStage)) selStage = locked ? 0 : prog.stage[selWorld] || 0;
+  const st = STAGES[selStage], card = $('#wCard');
   card.className = locked ? 'locked' : cleared ? 'cleared' : '';
-  const boss = (w.rooms.find(r => r.enemy.boss) || w.rooms[w.rooms.length - 1]).enemy;
   card.title = locked ? `Beat the World ${selWorld} boss to unlock` : '';
-  card.innerHTML = `<div class="wboss"><img src="${spriteURL(boss.sprite)}" alt="${locked ? 'Locked boss' : boss.name}" draggable="false">${locked ? '<i class="wlock"></i>' : cleared ? '<i class="wclear" title="Beaten"></i>' : ''}</div><b>${w.name}</b>`;
+  const pills = STAGES.map((S, i) => { const open = stageOpen(selWorld, i), done = open && stageDone(selWorld, i);
+    return `<button class="wpill${i === selStage ? ' on' : ''}${done ? ' done' : ''}" data-st="${i}" ${open ? '' : 'disabled'} title="Stage ${selWorld + 1}-${i + 1}: ${S.n} fights${S.boss ? ' + boss' : ''}">${done ? '✓' : open ? i + 1 : '🔒'}</button>`; }).join('');
+  card.innerHTML = `<div class="wtitle">${selWorld + 1}. ${w.name}</div>
+    <div class="wscene"><img src="icons/world-${w.art}.webp" alt="" draggable="false" onerror="this.onerror=null;this.src='bg/arena-${w.art}.png';this.classList.add('fb')">${locked ? '<i class="wlock"></i>' : cleared ? '<i class="wclear" title="Beaten"></i>' : ''}</div>
+    <div class="wstages">${pills}</div>
+    <div class="wmeta">${locked ? 'Locked' : `Stage ${selWorld + 1}-${selStage + 1} · ${st.n} fights${st.boss ? ' · <em class="wboss-tag">Boss</em>' : ''}`}</div>
+    <p class="wblurb">${w.blurb || ''}</p>`;
+  card.querySelectorAll('.wpill').forEach(b => b.onclick = () => { selStage = +b.dataset.st; renderWorldSel(); tone(700 + selStage * 120, .05, 'triangle', .05); });
   $('#wPrev').disabled = selWorld === 0; $('#wNext').disabled = selWorld === WORLDS.length - 1;
-  const sb = $('#startBtn'); sb.disabled = locked;
-  sb.textContent = locked ? 'LOCKED' : 'ENTER DUNGEON';
-  sb.title = locked ? `Beat the World ${selWorld} boss to unlock` : `Enter World ${selWorld + 1} (Enter)`;
+  const sb = $('#startBtn'), open = stageOpen(selWorld, selStage); sb.disabled = !open;
+  sb.textContent = open ? `ENTER STAGE ${selWorld + 1}-${selStage + 1}` : 'LOCKED';
+  sb.title = locked ? `Beat the World ${selWorld} boss to unlock` : `Enter stage ${selWorld + 1}-${selStage + 1} (Enter)`;
   app.dataset.world = WORLDS[selWorld].art;
 }
-function stepWorld(d) { selWorld = clamp(selWorld + d, 0, WORLDS.length - 1); renderWorldSel(); tone(500 + selWorld * 120, .06, 'triangle', .06); }
+function stepWorld(d) { selWorld = clamp(selWorld + d, 0, WORLDS.length - 1); selStage = selWorld <= prog.unlocked ? prog.stage[selWorld] || 0 : 0; renderWorldSel(); tone(500 + selWorld * 120, .06, 'triangle', .06); }
+function stepStage(d) { const s = clamp(selStage + d, 0, STAGES.length - 1); if (s === selStage || !stageOpen(selWorld, s)) return; selStage = s; renderWorldSel(); tone(700 + selStage * 120, .05, 'triangle', .05); }
 function miniTile(k) {
   const K = TILE_KINDS[k], sk = K.t === 'sword' ? SKINS[cos.weapon] : null;
   return `<div class="tile${sk?.flame ? ' flame' : ''}" data-t="${K.t}" style="--lv:${K.l}"><div class="face">${faceHTML({ t: K.t, l: K.l })}</div></div>`;
@@ -2388,9 +2466,9 @@ function openPause() {
   paused = true;
   const W = WORLDS[RUN.world], o = $('#pauseMenu');
   o.innerHTML = `<h2>Paused</h2>
-    <p>${W.ic} World ${RUN.world + 1} · ${W.name}<br>Room ${RUN.room + 1} of ${ROOMS.length} · ${F.enemy.name}</p>
+    <p>${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · ${W.name}<br>Room ${RUN.room + 1} of ${ROOMS.length} · ${F.enemy.name}</p>
     <button class="btn" id="pResume">RESUME</button>
-    <button class="btn alt" id="pRestart">RESTART WORLD</button>
+    <button class="btn alt" id="pRestart">RESTART STAGE</button>
     <button class="btn alt" id="pQuit">QUIT TO MAIN MENU</button>
     <button class="btn alt" id="pSound">${sfxLabel()}</button>
     <button class="btn alt" id="pMusic">${musicLabel()}</button>
@@ -2402,7 +2480,7 @@ function openPause() {
     if (btn.dataset.armed) { act(); return; }
     btn.dataset.armed = 1; btn.textContent = label; btn.classList.remove('alt');
   };
-  confirmBtn($('#pRestart'), 'TAP AGAIN TO RESTART', () => { closePause(); startRun(RUN.seed, RUN.world); });
+  confirmBtn($('#pRestart'), 'TAP AGAIN TO RESTART', () => { closePause(); startRun(RUN.seed, RUN.world, RUN.stage); });
   confirmBtn($('#pQuit'), 'TAP AGAIN TO QUIT', () => {
     closePause(); for (const id of ['#relicPick', '#endScreen']) $(id).classList.add('hidden');
     busy = false; queued = null; showTitle();
@@ -2418,6 +2496,7 @@ addEventListener('keydown', e => {
   ac();
   const onTitle = !$('#title').classList.contains('hidden') && $('#market').classList.contains('hidden') && $('#bagEd').classList.contains('hidden') && $('#gearEd').classList.contains('hidden');
   if (onTitle && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepWorld(e.key === 'ArrowLeft' ? -1 : 1); }
+  else if (onTitle && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); stepStage(e.key === 'ArrowUp' ? 1 : -1); }
   else if (KEYS[e.key]) { e.preventDefault(); doSwipe(KEYS[e.key]); }
   else if (e.key === 'z' || e.key === 'Z' || e.key === 'u') undo();
   else if (e.key === 'x' || e.key === 'X') setSmash(!smashMode);
@@ -2451,10 +2530,78 @@ const params = new URLSearchParams(location.search);
 const daily = new Date().toISOString().slice(0, 10);
 const initialSeed = params.get('seed') || ('daily-' + daily);
 $('#titleSeed').textContent = `seed: ${initialSeed}${params.get('seed') ? '' : ' (daily — same board for everyone today)'}`;
-$('#startBtn').onclick = () => { ac(); if (selWorld > prog.unlocked) return; if (!bagValid()) { openBag(); return; } startRun(initialSeed, selWorld); };
+$('#startBtn').onclick = () => { ac(); if (!stageOpen(selWorld, selStage)) return; if (!bagValid()) { openBag(); return; } startRun(initialSeed, selWorld, selStage); };
 $('#wPrev').onclick = () => stepWorld(-1);
 $('#wNext').onclick = () => stepWorld(1);
 renderWorldSel();
+// ---- Splash: enemies charge in from the right, thrown attack tiles knock them away. Tap or any key to continue.
+(function splash() {
+  const sp = $('#splash'), stg = $('#spStage'); if (!sp) return;
+  const FOES = ['garden-ant', 'goblin', 'cave-slime', 'skeleton', 'fire-imp', 'ghost', 'reef-crab', 'brass-hound', 'plague-rat', 'dew-spider', 'stag-beetle', 'bog-toad', 'magma-slime', 'ghoul', 'cog-beetle', 'spore-shroom'];
+  const FLIP = new Set(['garden-ant', 'plague-rat', 'cog-beetle', 'skeleton', 'ghoul', 'reef-crab', 'goblin', 'fire-imp']);   // sprites that face right: mirror them so everyone runs face-first
+  const SHOTS = [['sword', '#ffe9a8'], ['fire', '#ff8a3c'], ['ice', '#9be7ff'], ['storm', '#ffe14d'], ['venom', '#8dff6a'], ['bomb', '#ff5a3c']];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const foes = [], shots = [], fx = []; let run = true, last = performance.now(), tSpawn = .2, tShot = .9;
+  const W = () => stg.clientWidth, G = () => stg.clientHeight * .78;
+  const add = (tag, cls, src) => { const e = document.createElement(tag); e.className = cls; if (src) { e.src = src; e.draggable = false; e.alt = ''; } stg.appendChild(e); return e; };
+  const put = (e, x, y, r = 0, sx = 1) => e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scaleX(${sx})`;
+  function spawn() {
+    const name = FOES[Math.random() * FOES.length | 0], s = 78 + Math.random() * 46, e = add('img', 'spFoe', spriteURL(name));
+    e.style.width = s + 'px';
+    foes.push({ e, s, sx: FLIP.has(name) ? -1 : 1, x: W() + 10, y: 0, v: 80 + Math.random() * 70, ph: Math.random() * 6, dead: 0, vx: 0, vy: 0, r: 0, lunge: 0 });
+  }
+  function shoot() {
+    const t = foes.find(f => !f.dead && !f.aim && f.x < W() - f.s * .6 && f.x > W() * .3); if (!t) return;
+    t.aim = 1; const [k, col] = SHOTS[Math.random() * SHOTS.length | 0];
+    shots.push({ e: add('img', 'spShot', `icons/tile-${k}.webp`), col, t, x: -40, y: G() - 120 - Math.random() * 60, r: 0 });
+  }
+  function hit(f, col) {
+    f.dead = 1; f.vx = 240 + Math.random() * 120; f.vy = -380 - Math.random() * 160; f.e.classList.add('hit'); setTimeout(() => f.e.classList.remove('hit'), 110);
+    const cx = f.x + f.s / 2, cy = G() - f.s / 2 + f.y;
+    for (let i = 0; i < 12; i++) { const a = Math.random() * 6.28, sp = 120 + Math.random() * 260, e = add('div', 'spSpark'); e.style.background = col; e.style.boxShadow = `0 0 8px ${col}`; fx.push({ e, x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120, g: 700, life: .5 }); }
+    const sl = add('div', 'spSlash'); fx.push({ e: sl, x: cx - 45, y: cy, vx: 0, vy: 0, g: 0, life: .18, r: -30 + Math.random() * 60 });
+    const n = add('div', 'spFx'); n.textContent = (8 + Math.random() * 40 | 0) + '!'; n.style.color = col; fx.push({ e: n, x: cx - 14, y: cy - f.s * .6, vx: 0, vy: -70, g: 0, life: .8 });
+    if (navigator.userActivation?.hasBeenActive) tone(220 + Math.random() * 200, .08, 'square', .03);
+  }
+  function frame(now) {
+    if (!run) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if ((tSpawn -= dt) <= 0 && foes.length < 8) { spawn(); tSpawn = .4 + Math.random() * .6; }
+    if ((tShot -= dt) <= 0) { shoot(); tShot = .5 + Math.random() * .6; }
+    const g = G();
+    for (let i = foes.length; i--;) {
+      const f = foes[i];
+      if (f.dead) { f.x += f.vx * dt; f.vy += 1100 * dt; f.y += f.vy * dt; f.r += 540 * dt; }
+      else {
+        f.ph += dt * f.v / 9; f.x -= f.v * dt; f.y = -Math.abs(Math.sin(f.ph)) * 12;
+        if (!f.lunge && f.x < W() * .14) { f.lunge = 1; f.v *= 2.6; }   // charges past the edge if nobody stops it
+      }
+      put(f.e, f.x, g - f.s + f.y + 4, f.dead ? f.r : Math.sin(f.ph * 2) * 5, f.sx);
+      if (f.x < -f.s - 20 || f.y > 300) { f.e.remove(); foes.splice(i, 1); }
+    }
+    for (let i = shots.length; i--;) {
+      const s = shots[i], t = s.t, tx = t.x + t.s / 2 - 21, ty = g - t.s / 2 + t.y - 21, dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy), sp = 620 * dt;
+      s.r += 900 * dt;
+      if (t.dead || !t.e.isConnected) { s.e.remove(); shots.splice(i, 1); continue; }
+      if (d < sp + 18) { hit(t, s.col); s.e.remove(); shots.splice(i, 1); continue; }
+      s.x += dx / d * sp; s.y += dy / d * sp - Math.sin(Math.min(1, s.x / W()) * 3.14) * 90 * dt;
+      put(s.e, s.x, s.y, s.r);
+    }
+    for (let i = fx.length; i--;) {
+      const p = fx[i]; p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      put(p.e, p.x, p.y, p.r || 0); p.e.style.opacity = Math.min(1, p.life * 4);
+      if (p.life <= 0) { p.e.remove(); fx.splice(i, 1); }
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!still) requestAnimationFrame(frame);
+  function close(e) {
+    if (e?.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
+    run = false; ac(); sp.classList.add('out'); removeEventListener('keydown', close, true);
+    setTimeout(() => sp.remove(), 500);
+  }
+  sp.addEventListener('pointerup', close); addEventListener('keydown', close, true);
+})();
 $('#marketBtn').onclick = () => { ac(); openMarket('tiles'); };
 $('#bagBtn').onclick = () => { ac(); openBag(); };
 $('#gearBtn').onclick = () => { ac(); openGear(); };
@@ -2470,7 +2617,7 @@ function openSettings() {
     <p class="seed">${$('#titleSeed').textContent}</p>`;
   o.classList.remove('hidden');
   audioButtons('s');
-  $('#sUnlock').onclick = () => { prog.unlocked = WORLDS.length - 1; saveProg(); renderWorldSel(); $('#sUnlock').textContent = '✓ ALL WORLDS UNLOCKED'; };
+  $('#sUnlock').onclick = () => { prog.unlocked = WORLDS.length - 1; prog.stage = WORLDS.map(() => 2); saveProg(); renderWorldSel(); $('#sUnlock').textContent = '✓ ALL WORLDS UNLOCKED'; };
   $('#sGems').onclick = () => { setGems(gems + 1000); $('#sGems').textContent = `✓ GEMS: ${gems}`; };
   $('#sBack').onclick = () => o.classList.add('hidden');
 }
@@ -2503,7 +2650,7 @@ $('#skill').onclick = castBolt;
 refreshTitle();
 
 // debug hooks for playtesting / automated checks
-window.DS = { get F() { return F; }, move: computeMove, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
+window.DS = { get F() { return F; }, get ROOMS() { return ROOMS; }, move: computeMove, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
 })();
 </script>
 </body>

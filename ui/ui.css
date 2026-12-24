@@ -64,23 +64,36 @@ body{background:radial-gradient(circle at 50% 0%, #2a1f3640 0, #0b0810c0 70%);im
 .offer.gear .rar{color:var(--rc)}
 .card.loot{box-shadow:inset 0 0 0 2px var(--rc), 0 0 28px color-mix(in srgb, var(--rc) 40%, transparent)}
 
-/* ---------- world select:  <  boss  >  with the world name centred underneath ---------- */
-#worldSel{max-width:360px;align-items:flex-start;justify-content:center;gap:4px;margin:14px 0 6px}
-#wCard{flex:none;width:200px;min-width:0;height:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;
-  border:0;border-image:none;background:none;box-shadow:none;text-align:center}
-#wCard .wboss{width:192px;height:192px;position:relative;image-rendering:pixelated}
-#wCard .wboss::before{content:'';position:absolute;left:20%;right:20%;bottom:3%;height:8%;border-radius:50%;background:#0008}
-#wCard .wboss img{position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;
-  filter:drop-shadow(0 4px 0 #0008);animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
-#wCard b{font-family:'Pirata One',serif;font-size:28px;font-weight:400;line-height:1;white-space:nowrap;color:var(--bone);text-shadow:0 3px 0 #000}
-#wCard.cleared b{color:#ffe27a}
+/* ---------- world select: a chapter card (title bar, world scene, stage pills, blurb) between two chevrons ---------- */
+#worldSel{max-width:380px;align-items:flex-start;justify-content:center;gap:2px;margin:10px 0 2px}
+#wCard{flex:none;width:262px;min-width:0;height:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 4px;
+  border:14px solid transparent;border-image:url(panel.png) 7 fill / 14px repeat;background:none;box-shadow:0 8px 24px #0008;text-align:center}
+#wCard .wtitle{align-self:stretch;margin:-4px -4px 0;padding:6px 8px 7px;font-family:'Pirata One',serif;font-size:24px;line-height:1;color:var(--bone);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 #000;
+  background:linear-gradient(#3a5a8a,#24395c);box-shadow:inset 0 2px 0 #ffffff30, inset 0 -3px 0 #0006, 0 2px 0 #0008;border-radius:4px}
+#wCard .wscene{width:200px;height:200px;position:relative;display:grid;place-items:center}
+#wCard .wscene::before{content:'';position:absolute;left:14%;right:14%;bottom:4%;height:9%;border-radius:50%;background:#0007;filter:blur(2px)}
+#wCard .wscene img{position:relative;width:100%;height:100%;object-fit:contain;display:block;image-rendering:auto;
+  filter:drop-shadow(0 6px 0 #0006);animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+#wCard .wscene img.fb{width:94%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;animation:none;box-shadow:0 0 0 2px #0008}
+#wCard .wstages{display:flex;gap:8px;justify-content:center}
+#wCard .wpill{width:38px;height:30px;padding:0;border-radius:8px;font:800 14px Rubik,sans-serif;color:var(--bone);
+  background:linear-gradient(#4a4258,#2e2838);border:2px solid #0009;box-shadow:inset 0 2px 0 #ffffff22;image-rendering:auto}
+#wCard .wpill.done{color:#7cf0a2}
+#wCard .wpill.on{background:linear-gradient(#ffcf6a,#d88a2a);color:#2a1206;border-color:#5a3208;box-shadow:inset 0 2px 0 #fff8, 0 0 10px #ffb14d88}
+#wCard .wpill:disabled{opacity:.55;font-size:12px}
+#wCard .wmeta{font-size:12px;color:var(--dim);font-weight:600}
+#wCard .wmeta .wboss-tag{color:#ff8b7d;font-style:normal;font-weight:800}
+#wCard .wscene:has(img.fb)::before{display:none}
+#wCard .wblurb{margin:0 4px;font-size:12px;line-height:1.35;color:var(--bone);opacity:.85;min-height:2.7em}
+#wCard.cleared .wtitle{color:#ffe27a}
 #wCard.locked{filter:none;opacity:1}
-#wCard.locked .wboss img{filter:brightness(0) drop-shadow(0 0 2px #ffd35a66);animation:none}
-#wCard.locked b{color:var(--dim)}
-#wCard .wlock{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-40%);
+#wCard.locked .wscene img{filter:grayscale(1) brightness(.35) drop-shadow(0 0 2px #ffd35a66);animation:none}
+#wCard.locked .wtitle{color:var(--dim);background:linear-gradient(#444,#2a2a2a)}
+#wCard .wlock{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);
   background:url(ic-lock.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #000)}
 /* plain chevrons, centred on the sprite (not on sprite + name) */
-#worldSel .wArrow{flex:none;width:44px;height:64px;margin-top:64px;padding:0;border:0;border-image:none;font-size:0;color:transparent;text-shadow:none;
+#worldSel .wArrow{flex:none;width:44px;height:64px;margin-top:150px;padding:0;border:0;border-image:none;font-size:0;color:transparent;text-shadow:none;
   background:center/30px 42px no-repeat;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #000a);transition:transform .1s}
 #wPrev{background-image:url(chev-l.png)!important}
 #wNext{background-image:url(chev-r.png)!important}
@@ -123,7 +136,7 @@ body{background:radial-gradient(circle at 50% 0%, #2a1f3640 0, #0b0810c0 70%);im
 .navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 #settings{z-index:46}
 
-/* beaten world: gold medal on the boss + gold name */
+/* beaten world: gold medal on the scene + gold title */
 #wCard .wclear{position:absolute;right:4px;top:6px;width:48px;height:48px;z-index:1;
   background:url(../icons/medal-cleared.webp) center/contain no-repeat;image-rendering:auto;
   filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 8px #ffd35a66);animation:wclearIn .4s cubic-bezier(.3,1.6,.6,1)}
