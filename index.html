@@ -615,9 +615,21 @@ const GEAR = {
 };
 
 const WORLDS = [
-  { name:'Dungeon Depths', ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
-    { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:16, atk:0, cd:Infinity },
-      types:['attack'], tip:'Merge two <b>attack tiles</b> to strike. This slime won\'t fight back.' },
+  { name:'Shrunken Garden', art:6, ic:'🐞', gems:{ room:10, boss:30 }, rooms:[
+    { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:14, atk:0, cd:Infinity }, layout:['oooo','oooo','oooo','oooo'],
+      types:['attack'], tip:'Merge two <b>attack tiles</b> to strike. This ant won\'t fight back.' },
+    { enemy:{ name:'Dew Spider', weak:'ice', sprite:'dew-spider', color:'#5ab04a', hp:24, atk:3, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'It attacks on a countdown. <b>Poison</b> drains 1 HP per swipe: merge a <b>potion</b> to cure.' },
+    { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:32, atk:4, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'Armored: tier-2 attacks and up break through.' },
+    { enemy:{ name:'Wasp Queen', weak:'ice', sprite:'wasp-queen', color:'#e8c03a', hp:40, atk:4, cd:4, abilities:['poison','drain'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'Poisons <b>and</b> drains. Keep a potion close.' },
+    { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:56, atk:6, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'],
+      tip:'BOSS · Enraged and cursing. Her <b>curse</b> knocks your best attack tile down a tier.' },
+  ]},
+  { name:'Dungeon Depths', art:0, ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
+    { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:24, atk:3, cd:3 },
+      tip:'A new world: roomier 5×5 boards and tougher foes.' },
     { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
       tip:'It attacks on a countdown. Extra healing becomes <b>overheal</b>.' },
     { enemy:{ name:'Plague Rat', weak:'storm', sprite:'plague-rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] },
@@ -627,7 +639,7 @@ const WORLDS = [
     { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
       tip:'BOSS · <b>Armored</b>: only tier-3 attacks break through.' },
   ]},
-  { name:'Frozen Crypt', ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
+  { name:'Frozen Crypt', art:1, ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
     { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
       tip:'<b>Ice blocks</b> crack when tiles slam into them: 3 hits, or 1 from a fire tile.' },
     { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] }, layout:['ooioo','ooooo','ioooi','ooooo','ooooo'],
@@ -639,7 +651,7 @@ const WORLDS = [
     { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
       tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
   ]},
-  { name:'Ember Forge', ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
+  { name:'Ember Forge', art:2, ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
     { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
       tip:'<b>Burn</b>: 2 damage per swipe for 3 swipes. Potions put it out.' },
     { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
@@ -650,10 +662,10 @@ const WORLDS = [
       tip:'Curses <b>and</b> burns. Save a potion.' },
     { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
       tip:'BOSS · Armored, burning and enraged. Only tier-3 attacks hurt.' },
-  ]},  { name:'Sunken Grotto', ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
+  ]},  { name:'Sunken Grotto', art:3, ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
     { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooox','ooooo','ooooo','ooooo','xoooo'],
       tip:'<b>Coral walls</b> never move. Tiles stop against them.' },
-    { enemy:{ name:'Angler Eel', weak:'storm', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','oxooo','ooooo','oooxo','ooooo'],
+    { enemy:{ name:'Angler Eel', weak:'venom', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','oxooo','ooooo','oooxo','ooooo'],
       tip:'It <b>drains</b> HP. Work around the walls.' },
     { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['xoooo','ooooo','ooxoo','ooooo','oooox'],
       tip:'<b>Spiked</b>: every hit that lands costs you 1 HP. Hit big, not often.' },
@@ -662,47 +674,35 @@ const WORLDS = [
     { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
       tip:'BOSS · Spiked and enraged. Land few, heavy hits.' },
   ]},
-  { name:'Rotting Bog', ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
+  { name:'Rotting Bog', art:4, ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
     { enemy:{ name:'Bog Toad', weak:'fire', sprite:'bog-toad', color:'#6f8a3a', hp:66, atk:6, cd:3, abilities:['poison'] }, layout:['ooooo','obooo','ooooo','ooobo','ooooo'],
       tip:'<b>Boulders</b> slide but never merge. Smash them or work around them.' },
-    { enemy:{ name:'Spore Shroom', weak:'fire', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'],
+    { enemy:{ name:'Spore Shroom', weak:'venom', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'],
       tip:'Every 3rd attack it <b>summons a boulder</b> onto the board (never more than 3).' },
-    { enemy:{ name:'Leech Swarm', weak:'storm', sprite:'leech-swarm', color:'#8a2a3a', hp:92, atk:7, cd:3, regen:2, abilities:['drain','regen'] }, layout:['ooooo','ooboo','ooooo','obobo','ooooo'],
-      tip:'Drains you and <b>regenerates</b>. Keep up the pressure.' },
+    { enemy:{ name:'Leech Swarm', weak:'venom', sprite:'leech-swarm', color:'#8a2a3a', hp:92, atk:7, cd:3, regen:2, abilities:['drain','regen'] }, layout:['ooooo','ooboo','ooooo','obobo','ooooo'],
+      tip:'Drains you and <b>regenerates</b>. 🐍 Venom stops the regrowth.' },
     { enemy:{ name:'Swamp Hag', weak:'fire', sprite:'swamp-hag', color:'#5a8a4a', hp:104, atk:8, cd:4, abilities:['curse','summon'] }, layout:['booob','ooooo','ooooo','ooooo','boooo'],
       tip:'Curses your attack tiles and fills the bog with boulders.' },
-    { enemy:{ name:'Rotting Treant', weak:'fire', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'],
-      tip:'BOSS · Summons boulders and regrows 3 HP a swipe.' },
+    { enemy:{ name:'Rotting Treant', weak:'venom', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'],
+      tip:'BOSS · Summons boulders and regrows 3 HP a swipe. 🐍 Venom stops the regrowth.' },
   ]},
-  { name:'Clockwork Citadel', ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
+  { name:'Clockwork Citadel', art:5, ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
     { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2, abilities:['clockwork'] }, layout:['oooooo','oooooo','oocooo','oooooo','oooooo','oooooo'],
       tip:'A <b>big 6×6 board</b> with <b>clock blocks</b>: walls that vanish after 3 swipes. Armored: tier-2 attacks and up break through.' },
     { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn','clockwork'] }, layout:['oooooo','ocoooo','oooooo','oooooo','ooooco','oooooo'],
       tip:'Steam <b>burns</b>. Its attacks wind new <b>clock blocks</b> onto the board.' },
     { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage','clockwork'] }, layout:['cooooo','oooooo','ooocoo','oooooo','oooooo','ooooco'],
       tip:'<b>Enraged</b>, and it jams the board with ticking clock blocks.' },
-    { enemy:{ name:'Tinker Gnome', weak:'storm', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon','clockwork'] }, layout:['oocooo','oooooo','booooo','ooooco','oooooo','oooooo'],
+    { enemy:{ name:'Tinker Gnome', weak:'venom', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon','clockwork'] }, layout:['oocooo','oooooo','booooo','ooooco','oooooo','oooooo'],
       tip:'Spiked gadgets and summoned scrap.' },
     { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage','clockwork'] }, layout:['oooooo','oooooo','oocooo','ooocoo','oooooo','oooooo'],
       tip:'BOSS · Armored, spiked, enraged, and it winds clock blocks onto the board. Tier-3 attacks only.' },
   ]},
-  { name:'Shrunken Garden', ic:'🐞', gems:{ room:72, boss:240 }, rooms:[
-    { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:60, atk:7, cd:3 }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'A <b>tiny 4×4 board</b>: every swipe counts.' },
-    { enemy:{ name:'Dew Spider', weak:'fire', sprite:'dew-spider', color:'#5ab04a', hp:70, atk:8, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'<b>Poison</b> drains 1 HP per swipe. A potion cures it.' },
-    { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:80, atk:8, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'Armored: tier-2 attacks and up break through.' },
-    { enemy:{ name:'Wasp Queen', weak:'ice', sprite:'wasp-queen', color:'#e8c03a', hp:92, atk:9, cd:4, abilities:['poison','drain'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'Poisons <b>and</b> drains. Keep a potion close.' },
-    { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:150, atk:13, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'BOSS · Enraged and cursing, on a tiny board.' },
-  ]},
-  { name:'Storm Spire', ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
+  { name:'Storm Spire', art:7, ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
     { enemy:{ name:'Storm Harpy', weak:'ice', sprite:'storm-harpy', color:'#7a9ac8', hp:100, atk:8, cd:3, abilities:['dodge'] }, layout:['ooooo','oxobo','ooooo','oooxo','ooooo'],
       tip:'<b>Dodges</b> 1 in 5 hits. Arcane Bolt never misses.' },
-    { enemy:{ name:'Cloud Wisp', weak:'fire', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'],
-      tip:'Slippery and it regenerates.' },
+    { enemy:{ name:'Cloud Wisp', weak:'venom', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'],
+      tip:'Slippery and it regenerates. 🐍 Venom stops the regrowth.' },
     { enemy:{ name:'Thunder Hawk', weak:'ice', sprite:'thunder-hawk', color:'#3a8ae8', hp:130, atk:9, cd:3, abilities:['dodge','enrage'] }, layout:['ooooo','ooooo','ooooo','ooooo','ooooo'],
       tip:'Dodges and gets angrier with every attack.' },
     { enemy:{ name:'Sky Golem', weak:'venom', sprite:'sky-golem', color:'#d8dce8', hp:145, atk:10, cd:4, wardAmt:12, armored:3, abilities:['ward'] }, layout:['ooxoo','ooooo','ooooo','ooooo','ooxoo'],
@@ -710,11 +710,11 @@ const WORLDS = [
     { enemy:{ name:'Tempest Roc', weak:'ice', sprite:'tempest-roc', color:'#2a6ad8', hp:260, atk:14, cd:5, boss:true, abilities:['dodge','enrage','curse'] }, layout:['xooox','ooooo','ooboo','ooooo','ooooo'],
       tip:'BOSS · Dodging, enraged and cursing.' },
   ]},
-  { name:'Arcane Library', ic:'📚', gems:{ room:90, boss:300 }, rooms:[
+  { name:'Arcane Library', art:8, ic:'📚', gems:{ room:90, boss:300 }, rooms:[
     { enemy:{ name:'Living Tome', weak:'fire', sprite:'living-tome', color:'#8a4ac8', hp:115, atk:8, cd:3, abilities:['manaburn'] }, layout:['oooooo','oxxooo','oooooo','oooooo','ooooxo','oooooo'],
       tip:'It <b>burns your mana</b> when it attacks. Cast Arcane Bolt early.' },
-    { enemy:{ name:'Ink Blob', weak:'storm', sprite:'ink-blob', color:'#2a2a3a', hp:110, atk:9, cd:4, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'],
-      tip:'Inky regeneration and poison.' },
+    { enemy:{ name:'Ink Blob', weak:'venom', sprite:'ink-blob', color:'#2a2a3a', hp:110, atk:9, cd:4, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'],
+      tip:'Inky regeneration and poison. 🐍 Venom stops the regrowth.' },
     { enemy:{ name:'Arcane Owl', weak:'storm', sprite:'arcane-owl', color:'#9a6ad8', hp:150, atk:10, cd:4, abilities:['manaburn','dodge'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'],
       tip:'Burns mana and dodges hits.' },
     { enemy:{ name:'Spell Mimic', weak:'fire', sprite:'spell-mimic', color:'#a86a3a', hp:165, atk:10, cd:4, abilities:['summon','curse'] }, layout:['booooo','oooooo','ooxooo','oooxoo','oooooo','oooooo'],
@@ -722,13 +722,13 @@ const WORLDS = [
     { enemy:{ name:'Grand Archivist', weak:'fire', sprite:'grand-archivist', color:'#c8a8f0', hp:300, atk:15, cd:5, wardAmt:15, boss:true, abilities:['manaburn','ward','curse'] }, layout:['oooooo','xxoooo','oooooo','oooooo','ooooxo','oooooo'],
       tip:'BOSS · Wards, curses and burns mana.' },
   ]},
-  { name:'The Void Throne', ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
+  { name:'The Void Throne', art:9, ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
     { enemy:{ name:'Void Eye', weak:'storm', sprite:'void-eye', color:'#a84ae8', hp:130, atk:9, cd:3, abilities:['curse','manaburn'] }, layout:['oooo','oooo','oooo','oooo'],
       tip:'The Void bends the board. 4×4 here.' },
-    { enemy:{ name:'Shade Wraith', weak:'fire', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
+    { enemy:{ name:'Shade Wraith', weak:'ice', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
       tip:'Drains and dodges.' },
-    { enemy:{ name:'Star Jelly', weak:'storm', sprite:'star-jelly', color:'#c87ae8', hp:170, atk:10, cd:4, regen:3, abilities:['spikes','regen'] }, layout:['oooooo','oboobo','oooooo','oooooo','oooobo','oooooo'],
-      tip:'Spiked and regenerating, on a 6×6 full of boulders.' },
+    { enemy:{ name:'Star Jelly', weak:'venom', sprite:'star-jelly', color:'#c87ae8', hp:170, atk:10, cd:4, regen:3, abilities:['spikes','regen'] }, layout:['oooooo','oboobo','oooooo','oooooo','oooobo','oooooo'],
+      tip:'Spiked and regenerating, on a 6×6 full of boulders. 🐍 Venom stops the regrowth.' },
     { enemy:{ name:'Chaos Knight', weak:'ice', sprite:'chaos-knight', color:'#6a2a8a', hp:190, atk:11, cd:4, armored:3, abilities:['burn','enrage'] }, layout:['ooooo','ooooo','boxob','ooooo','ooooo'],
       tip:'Armored, burning and enraged.' },
     { enemy:{ name:'Void Emperor', weak:'fire', sprite:'void-emperor', color:'#e8c84a', hp:380, atk:16, cd:5, wardAmt:15, boss:true, abilities:['ward','summon','dodge','spikes','enrage'] }, layout:['xoooo','ooboo','ooooo','ooooo','oooox'],
@@ -742,6 +742,18 @@ const ab = k => !!F?.enemy.abilities?.includes(k);
 const PROG_KEY = 'dswipe_prog';
 let prog = (() => { try { return { unlocked: 0, cleared: [], best: [], ...JSON.parse(store.get(PROG_KEY) || '{}') }; } catch (e) { return { unlocked: 0, cleared: [], best: [] }; } })();
 const saveProg = () => store.set(PROG_KEY, JSON.stringify(prog));
+/* v2: Shrunken Garden moved from world 7 to world 1. Remap saved world indexes by art id (= old index). */
+const worldOfArt = a => WORLDS.findIndex(w => w.art === a);
+if (!store.get(PROG_KEY)) { prog.v = 2; saveProg(); }        // fresh player: nothing to migrate
+else if ((prog.v || 1) < 2) {
+  const remap = arr => { const out = []; (arr || []).forEach((v, i) => { if (v != null) out[worldOfArt(i)] = v; }); return out; };
+  prog.cleared = remap(prog.cleared); prog.best = remap(prog.best);
+  // every world you could reach before stays reachable; Garden (new world 1) is always open
+  let u = 0; for (let a = 0; a <= (prog.unlocked || 0); a++) u = Math.max(u, worldOfArt(a));
+  prog.unlocked = u; prog.v = 2; saveProg();
+  try { const gs = JSON.parse(store.get('dswipe_gear') || 'null');
+    if (gs && gs.drops && !gs.dropsV2) { const d = {}; for (const k in gs.drops) { const [w, r] = k.split('-'); d[`${worldOfArt(+w)}-${r}`] = gs.drops[k]; } gs.drops = d; gs.dropsV2 = 1; store.set('dswipe_gear', JSON.stringify(gs)); } } catch (e) {}
+}
 let selWorld = Math.min(prog.unlocked, WORLDS.length - 1);
 
 const RELICS = {
@@ -1865,7 +1877,7 @@ function undo() {
 
 /* ================= flow ================= */
 function startRun(seed, world = selWorld) {
-  ROOMS = WORLDS[world].rooms; app.dataset.world = world;
+  ROOMS = WORLDS[world].rooms; app.dataset.world = WORLDS[world].art;
   const gfx = gearFx(), hp0 = 40 + 5 * upg.vigor + gfx.maxHp;
   const runBag = bagValid() ? bag.slice() : DEFAULT_BAG.slice();
   RUN = { seed, world, gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
@@ -2149,7 +2161,7 @@ function renderWorldSel() {
   const sb = $('#startBtn'); sb.disabled = locked;
   sb.textContent = locked ? 'LOCKED' : 'ENTER DUNGEON';
   sb.title = locked ? `Beat the World ${selWorld} boss to unlock` : `Enter World ${selWorld + 1} (Enter)`;
-  app.dataset.world = selWorld;
+  app.dataset.world = WORLDS[selWorld].art;
 }
 function stepWorld(d) { selWorld = clamp(selWorld + d, 0, WORLDS.length - 1); renderWorldSel(); tone(500 + selWorld * 120, .06, 'triangle', .06); }
 function miniTile(k) {
