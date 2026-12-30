@@ -1,0 +1,29 @@
+/* coach strip, guide hand, highlights, help tips and trait cards */
+:root{--bw:min(calc(100vw - 24px), 404px, calc(100dvh - 446px))}
+#hint{height:56px;margin:0 12px;padding:4px 10px;font-size:14px;line-height:1.25;color:var(--bone)}
+#hint.coach{background:var(--bone);color:#231d1a;border-radius:6px}
+#hint.coach b{color:#8d2417}
+#hint.nudge{animation:coachNudge .3s}
+@keyframes coachNudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.coach-ring{outline:3px solid #fff3c4!important;outline-offset:2px;border-radius:8px;animation:coachRing .8s infinite alternate}
+@keyframes coachRing{to{outline-color:#ff9a3c}}
+#boardWrap{position:relative}
+#coachHand{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;z-index:20;pointer-events:none;border-radius:50%;background:#fff8e6;border:3px solid #231d1a;display:grid;place-items:center}
+#coachHand svg{width:34px;height:34px}
+#coachHand.go-right{animation:hR 1.3s infinite}#coachHand.go-left{animation:hL 1.3s infinite}#coachHand.go-up{animation:hU 1.3s infinite}#coachHand.go-down{animation:hD 1.3s infinite}
+#coachHand.go-left svg{transform:rotate(180deg)}#coachHand.go-up svg{transform:rotate(-90deg)}#coachHand.go-down svg{transform:rotate(90deg)}
+@keyframes hR{0%{transform:translateX(-90px);opacity:0}20%{opacity:.95}75%{transform:translateX(90px);opacity:.95}100%{transform:translateX(90px);opacity:0}}
+@keyframes hL{0%{transform:translateX(90px);opacity:0}20%{opacity:.95}75%{transform:translateX(-90px);opacity:.95}100%{transform:translateX(-90px);opacity:0}}
+@keyframes hU{0%{transform:translateY(90px);opacity:0}20%{opacity:.95}75%{transform:translateY(-90px);opacity:.95}100%{transform:translateY(-90px);opacity:0}}
+@keyframes hD{0%{transform:translateY(-90px);opacity:0}20%{opacity:.95}75%{transform:translateY(90px);opacity:.95}100%{transform:translateY(90px);opacity:0}}
+#eTraits [data-help]{background:none;border:0;padding:3px 1px;font:inherit;color:inherit}
+[data-help]{cursor:pointer}
+#helpTip{position:absolute;z-index:55;width:max-content;max-width:250px;background:var(--bone);color:#231d1a;border:2px solid #231d1a;border-radius:6px;padding:8px 11px;font-size:13px;line-height:1.35}
+#helpTip b{display:block}
+#traitCard{z-index:46}#howTo{z-index:58;justify-content:flex-start;overflow-y:auto}
+.tcard{max-width:320px;width:100%;margin:6px 0;padding:12px 14px;text-align:left;background:var(--bone);color:#231d1a;border-radius:6px;font-size:14px;line-height:1.4}
+.tcard b{display:block;font-size:16px}
+#howTo dl{max-width:330px;margin:8px 0 16px;text-align:left;font-size:14px;line-height:1.4}
+#howTo dt{font-weight:800;color:var(--bone);margin-top:10px}#howTo dd{margin:0;color:var(--dim)}
+@media (max-height:700px){:root{--bw:min(calc(100vw - 24px), calc(100dvh - 396px))}#stage{min-height:134px}#hint{height:48px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.coach-ring{animation:none}}

@@ -93,8 +93,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- hud ---------- */
 #hud{display:flex;align-items:center;gap:8px;padding:8px 12px 6px;height:66px}
 .hero{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
-.portrait{width:40px;height:40px;border-radius:10px;background:var(--stone2);border:2px solid var(--line);flex:none;overflow:hidden}
-.portrait svg{width:100%;height:100%}
 .bars{flex:1;min-width:0}
 #hBar .fill{background:linear-gradient(#5be08b,#23944c)}
 #hBar.poisoned .fill{background:linear-gradient(#b8e05b,#6a8f1c)}
@@ -136,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- board ---------- */
 #boardWrap{padding:4px 0 0}
 #board{--n:5;position:relative;width:var(--bw);height:var(--bw);margin:0 auto;border-radius:16px;
-  background:linear-gradient(var(--floorDim),var(--floorDim)), var(--floor) center/cover, #150f1b;image-rendering:pixelated;border:2px solid #ffffff12;box-shadow:inset 0 4px 20px #0009, 0 10px 30px #0006}
+  background:linear-gradient(var(--floorDim),var(--floorDim)), var(--floor) center/cover, #4a3024;image-rendering:pixelated;border:2px solid #ffffff12;box-shadow:inset 0 4px 20px #0009, 0 10px 30px #0006}
 .cell,.tile{position:absolute;left:var(--gap);top:var(--gap);
   width:calc((100% - (var(--n) + 1)*var(--gap))/var(--n));height:calc((100% - (var(--n) + 1)*var(--gap))/var(--n));
   transform:translate(calc(var(--x)*(100% + var(--gap))), calc(var(--y)*(100% + var(--gap))))}
@@ -227,7 +225,7 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 #hint b{color:var(--bone)}
 
 /* ---------- fx ---------- */
-#splash{position:absolute;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#120c16 url(bg/arena-6.png) center/cover;transition:opacity .45s}
+#splash{position:absolute;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#120c16; transition:opacity .45s}
 #splash::before{content:'';position:absolute;inset:0;background:linear-gradient(#0b0810cc,#0b081044 45%,#0b081088 75%,#0b0810ee)}
 #splash.out{opacity:0;pointer-events:none}
 #spStage{position:absolute;inset:0;pointer-events:none}
@@ -324,18 +322,6 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .rchip.gear{border-color:var(--rc)}
 #map i{position:relative}
 #map i.gift::after{content:'';position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:#c07cff;box-shadow:0 0 6px #c07cff}
-/* world themes: PixelLab arena + floor art (bg/) */
-#stage > *, #board > *{image-rendering:auto}   /* keep pixelated scaling to the backdrops only */
-#app{--arena:url(bg/arena-0.png);--floor:url(bg/board-0.png);--floorDim:#0009}
-#app[data-world="1"]{--arena:url(bg/arena-1.png);--floor:url(bg/board-1.png);--floorDim:#000b}
-#app[data-world="2"]{--arena:url(bg/arena-2.png);--floor:url(bg/board-2.png);--floorDim:#0009}
-#app[data-world="3"]{--arena:url(bg/arena-3.png);--floor:url(bg/board-3.png);--floorDim:#000a;--wallHi:#3f8a8a;--wallLo:#173a40}
-#app[data-world="4"]{--arena:url(bg/arena-4.png);--floor:url(bg/board-4.png);--floorDim:#000a;--wallHi:#5a7a3a;--wallLo:#22301a}
-#app[data-world="5"]{--arena:url(bg/arena-5.png);--floor:url(bg/board-5.png);--floorDim:#0009;--wallHi:#a8803a;--wallLo:#4a3416}
-#app[data-world="6"]{--arena:url(bg/arena-6.png);--floor:url(bg/board-6.png);--floorDim:#0008;--wallHi:#7a5a3a;--wallLo:#33241a}
-#app[data-world="7"]{--arena:url(bg/arena-7.png);--floor:url(bg/board-7.png);--floorDim:#000a;--wallHi:#8a9ab8;--wallLo:#2e3648}
-#app[data-world="8"]{--arena:url(bg/arena-8.png);--floor:url(bg/board-8.png);--floorDim:#000a;--wallHi:#7a4a9a;--wallLo:#2e1a40}
-#app[data-world="9"]{--arena:url(bg/arena-9.png);--floor:url(bg/board-9.png);--floorDim:#000b;--wallHi:#5a3a8a;--wallLo:#140c24}
 .wtag{font-size:15px;margin-right:4px}
 #worldSel{display:flex;align-items:center;gap:8px;margin:10px 0 2px;width:100%;max-width:340px}
 .wArrow{width:38px;height:64px;border-radius:12px;background:var(--stone2);border:1px solid var(--line);font-size:14px;flex:none}
@@ -406,6 +392,10 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .mrow .btn{min-width:0;font-size:13px;padding:10px 14px}
 </style>
 <link rel="stylesheet" href="ui/ui.css">
+<link rel="stylesheet" href="ui/cartoon.css">
+<link rel="stylesheet" href="ui/tutorial.css">
+<script src="tutorial.js"></script>
+<script src="icons.js"></script>
 <script src="https://play.sinbadstudios.com/playtest/shim.js" data-game="dungeonswipe"></script>
 <script src="https://play.sinbadstudios.com/brand/splash.js"></script>
 </head>
@@ -426,7 +416,7 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
       <div id="eTraits"></div>
     </div>
     <div id="monsterWrap"><div id="monster"><div class="bob"></div></div></div>
-    <div id="intent"><div class="ring"><span id="cdNum">3</span><small id="atkNum">⚔ 3</small></div><div class="lbl">ATTACKS IN</div></div>
+    <div id="intent" data-help="intent"><div class="ring"><span id="cdNum">3</span><small id="atkNum">⚔ 3</small></div><div class="lbl">ATTACKS IN</div></div>
     <div id="combo"><b>×2</b><span>COMBO</span></div>
     <div id="relicBar" aria-label="Active relics"></div>
     <div id="relicTip" hidden></div>
@@ -435,24 +425,24 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 
   <div id="hud">
     <div class="hero">
-      <div class="portrait"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#2c2336"/><path d="M20 8c1-4 6-5 9-3-3 0-5 2-6 4z" fill="#e2403f"/><path d="M8 22C8 13 13 8 20 8s12 5 12 14v10c0 3-5 5-12 5S8 35 8 32z" fill="#b8c0cc"/><path d="M20 8v29" stroke="#8a93a3" stroke-width="2"/><rect x="11" y="20" width="18" height="4" rx="2" fill="#1b1520"/><path d="M14 28h3m6 0h3m-12 3h3m6 0h3" stroke="#6d7585" stroke-width="1.5"/></svg></div>
+      <span class="you">You</span>
       <div class="bars">
         <div class="bar" id="hBar"><i class="ghost"></i><i class="fill"></i><i class="oh"></i><span></span></div>
-        <div class="chips"><span class="chip oh" id="ohChip"></span><span class="chip poison hidden" id="poisonChip">☠ POISON</span><span class="chip def hidden" id="defChip"></span></div>
+        <div class="chips"><span class="chip oh" id="ohChip" data-help="overheal"></span><span class="chip poison hidden" id="poisonChip" data-help="poisoned">☠ POISON</span><span class="chip def hidden" id="defChip" data-help="defence"></span></div>
       </div>
     </div>
     <button id="skill" title="Arcane Bolt (Space)"><span>BOLT<small>0/6</small></span></button>
-    <button id="undo" class="sq" title="Undo (Z)">↶<small>1</small></button>
-    <div id="next">NEXT<div class="tile" style="--x:0;--y:0"><div class="face"></div></div></div>
+    <div id="next" data-help="next">NEXT<div class="tile" style="--x:0;--y:0"><div class="face"></div></div></div>
   </div>
 
-  <div id="boardWrap"><div id="board"></div></div>
+  <div id="hint" role="status" aria-live="polite"></div>
+  <div id="boardWrap"><div id="board"></div><div id="coachHand" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="#231d1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div></div>
   <div id="items">
     <button class="item" id="itSmash" title="Delete any tile. No turn used. (X)"><span class="ic"><img src="icons/skin-hammer.webp" alt="" draggable="false"></span><span><b>Smash</b><small></small></span></button>
     <button class="item" id="itBlades" title="Place two tier-2 attack tiles side by side. No turn used."><span class="ic dbl"><img src="icons/tile-sword.webp" alt="" draggable="false"><img src="icons/tile-sword.webp" alt="" draggable="false"></span><span><b>Blades</b><small></small></span></button>
     <button class="item" id="itPotions" title="Place two tier-2 potions side by side. No turn used."><span class="ic dbl"><img src="icons/tile-potion.webp" alt="" draggable="false"><img src="icons/tile-potion.webp" alt="" draggable="false"></span><span><b>Potions</b><small></small></span></button>
   </div>
-  <div id="hint"></div>
+  <div id="helpTip" class="hidden" role="tooltip"></div>
   <div id="flash"></div>
 
   <div class="overlay" id="title">
@@ -473,11 +463,11 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
     <div class="spTap">TAP TO START</div>
   </div>
   <nav id="titleNav" aria-label="Main menu">
-    <button class="navbtn" data-tab="tiles" id="bagBtn" title="Tile bag" aria-label="Tile bag"><i class="ni"></i></button>
-    <button class="navbtn" data-tab="gear" id="gearBtn" title="Gear" aria-label="Gear"><i class="ni"></i></button>
-    <button class="navbtn fight on" data-tab="fight" id="fightTab" title="Home" aria-label="Home"><i class="ni"></i></button>
-    <button class="navbtn" data-tab="market" id="marketBtn" title="Marketplace" aria-label="Marketplace"><i class="ni"></i></button>
-    <button class="navbtn" data-tab="settings" id="settingsBtn" title="Settings" aria-label="Settings"><i class="ni"></i></button>
+    <button class="navbtn" data-tab="tiles" id="bagBtn" title="Tile bag" aria-label="Tile bag"><i class="ni"></i>Tiles</button>
+    <button class="navbtn" data-tab="gear" id="gearBtn" title="Gear" aria-label="Gear"><i class="ni"></i>Gear</button>
+    <button class="navbtn fight on" data-tab="fight" id="fightTab" title="Home" aria-label="Home"><i class="ni"></i>Home</button>
+    <button class="navbtn" data-tab="market" id="marketBtn" title="Marketplace" aria-label="Marketplace"><i class="ni"></i>Shop</button>
+    <button class="navbtn" data-tab="settings" id="settingsBtn" title="Settings" aria-label="Settings"><i class="ni"></i>Settings</button>
   </nav>
   <div class="overlay market hidden" id="market"></div>
   <div class="overlay market hidden" id="bagEd"></div>
@@ -486,6 +476,8 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
   <div class="overlay hidden" id="pauseMenu"></div>
   <div class="overlay hidden" id="relicPick"></div>
   <div class="overlay hidden" id="endScreen"></div>
+  <div class="overlay hidden" id="traitCard"></div>
+  <div class="overlay hidden" id="howTo"></div>
 </div>
 <div id="fx"></div>
 
@@ -528,7 +520,7 @@ const ICON = {
 /* painted icons (icons/*.webp); the SVGs above stay as the no-image fallback */
 const PIC = (name, cls = 'pic') => `<img class="${cls}" src="icons/${name}.webp" alt="" draggable="false">`;
 const swordPic = k => PIC(SKINS[k] && SKINS[k].svg ? `skin-${k}` : 'tile-sword', 'tic');
-const tilePic = t => t === 'sword' ? swordPic(cos.weapon) : PIC(cos.tile?.[t] ? `skin-${t}-${cos.tile[t]}` : `tile-${t}`, 'tic');
+const tilePic = t => t === 'sword' ? swordPic(cos.weapon) : PIC(cos.tile?.[t] ? `skin-${t}-${cos.tile[t]}` : t === 'junk' ? 'boulder' : `tile-${t}`, 'tic');
 const MANA_MAX = 6, BOLT_DMG = 12;
 /* tile families: attack tiles hit; elements add an effect; wild & bomb bend the rules */
 const TYPE = {
@@ -806,7 +798,6 @@ const RELICS = {
   dice:      { ic:'🎲', name:'Loaded Dice',      desc:'25% of spawns arrive as tier 2.' },
   hide:      { ic:'🧌', name:'Troll Hide',       desc:'+10 max HP and heal 10 now.' },
   executioner:{ ic:'🪓', name:'Executioner',     desc:'Attack hits deal ×1.5 damage to enemies below 30% HP.' },
-  watch:     { ic:'⌚', name:'Pocket Watch',     desc:'+1 undo charge every fight.' },
 };
 
 /* ================= state ================= */
@@ -815,12 +806,17 @@ const SPENT = { potion: false, mana: true };   // does a merge of this type use 
 const SPEND_TIER = Infinity;  // sword merges at this tier or higher leave the board after hitting (3 = spend tier-3 swords; Infinity = swords always stay)
 const OH_CAP = 0.5;       // overheal cap as a fraction of max HP
 /* gem shop: nothing here uses a turn */
-const COST = { smash: 25, blades: 50, potions: 40, undo: 15, revive: 100 };
-const FREE = { smash: 1, undo: 1 };          // free uses per fight
+const COST = { smash: 25, blades: 50, potions: 40, revive: 100 };
+const FREE = { smash: 1 };                    // free uses per fight
 const GEM_START = 120, FIRST_CLEAR_BONUS = 90;
 /* stages: every world is played as 3 stages of 3, 4 and 5 fights. Same enemies and stats; only stage 3 ends on the boss. */
 const STAGES = [{ n: 3 }, { n: 4 }, { n: 5, boss: true }], STAGE_BONUS = [30, 60, FIRST_CLEAR_BONUS];
 function buildStage(w, s, seed) {
+  if (w === 0) return DSTutorial.STAGES[s].map(L => {      // World 1 is the tutorial: fixed fights in a fixed order
+    const base = WORLDS[0].rooms[L.wi], enemy = { ...base.enemy, hp: L.hp, atk: L.atk, cd: L.cd, abilities: L.abilities || [], armored: undefined };
+    if (L.weak !== undefined) enemy.weak = L.weak || undefined;
+    return { ...L, enemy, layout: base.layout };
+  });
   const all = WORLDS[w].rooms.map((r, wi) => ({ ...r, wi })), st = STAGES[s];
   const pinned = all.filter(r => r.pin && !r.enemy.boss), rest = all.filter(r => !r.pin && !r.enemy.boss), boss = all.filter(r => r.enemy.boss);
   let h = hashSeed(seed + '#w' + w + '#s' + s);
@@ -855,7 +851,10 @@ function audioButtons(prefix) {        // wires the Sound / Music toggles in a m
   mb.onclick = () => { setAudio('music', !audioPref.music); mb.textContent = musicLabel(); };
 }
 const INV_KEY = 'dswipe_inv', BOOST_KEY = 'dswipe_boost', META_KEY = 'dswipe_meta';
-let inv = load(INV_KEY, { smash: 0, blades: 0, potions: 0, undo: 0, revive: 0 });
+let inv = load(INV_KEY, { smash: 0, blades: 0, potions: 0, revive: 0 });
+if (inv.undo != null) {   // Undo was removed: refund what it cost (60 gems for 5)
+  gems += (inv.undo || 0) * 12; delete inv.undo; store.set(GKEY, gems); store.set(INV_KEY, JSON.stringify(inv));
+}
 let boost = load(BOOST_KEY, {});
 let meta = load(META_KEY, { starter: false, adDay: '', ads: 0 });
 let upg = load('dswipe_upg', { forged: 0, sharp: 0, vigor: 0, brew: 0, tempo: 0, toolkit: 0 });
@@ -877,9 +876,9 @@ if (!gear.equip || !Array.isArray(gear.equip.rings)) gear.equip = { rings: [null
 if (!gear.drops || typeof gear.drops !== 'object') gear.drops = {};
 const saveGear = () => store.set('dswipe_gear', JSON.stringify(gear));
 const equippedGear = () => [...gear.equip.rings, gear.equip.armor].filter(id => id && GEAR[id] && gear.owned.includes(id));
-function gearFx() {   // combined effect of the equipped gear; fixed for the whole run
+function gearFx(ids = equippedGear()) {   // combined effect of the equipped gear; fixed for the whole run
   const g = { elem: {}, venomPlus: 0, cdPlus: 0, potionMult: 1, manaPlus: 0, comboCap: 0, burnT: 0, burnDmg: 0, chillX: 1, armor: 0, maxHp: 0, startOh: 0, burnImmune: false, junkResist: 0, leech: 0, trueAim: false, manaGuard: false, spikeImmune: false };
-  for (const id of equippedGear()) for (const [k, v] of Object.entries(GEAR[id].fx)) {
+  for (const id of ids) for (const [k, v] of Object.entries(GEAR[id].fx)) {
     if (k === 'elem') for (const [el, n] of Object.entries(v)) g.elem[el] = (g.elem[el] || 0) + n;
     else if (k === 'potionMult') g.potionMult *= v;
     else if (k === 'chillX') g.chillX = Math.max(g.chillX, v);
@@ -907,15 +906,16 @@ function grantGear(id) {   // returns true if it went straight into a free slot
   if (G.slot === 'tile') { tilesOwned[G.tile] = (tilesOwned[G.tile] || 0) + 1; saveTiles(); }
   else if (G.slot === 'ring') { const i = gear.equip.rings.indexOf(null); if (i >= 0) { gear.equip.rings[i] = id; worn = true; } }
   else if (!gear.equip.armor) { gear.equip.armor = id; worn = true; }
-  saveGear(); return worn;
+  saveGear(); navLocks(); return worn;      // the first piece opens the Gear tab, even from a shop chest
 }
 const saveInv = () => store.set(INV_KEY, JSON.stringify(inv));
 const saveBoost = () => store.set(BOOST_KEY, JSON.stringify(boost));
 const saveMeta = () => store.set(META_KEY, JSON.stringify(meta));
 function spend(item, freeKey) {          // returns true if paid: free charge → inventory → gems
   if (freeKey && F[freeKey] > 0) { F[freeKey]--; return true; }
+  if (F?.charges?.[item] > 0) { F.charges[item]--; return true; }
   if (inv[item] > 0) { inv[item]--; saveInv(); return true; }
-  if (gems >= COST[item]) { setGems(gems - COST[item]); gemFloat(-COST[item]); return true; }
+  if (gems >= COST[item] && tut.shopOpen()) { setGems(gems - COST[item]); gemFloat(-COST[item]); return true; }
   noGems(); return false;
 }
 const has = k => RUN.relics.includes(k);
@@ -981,9 +981,10 @@ const empties = () => F.grid.map((t, i) => t || WALL[i] ? -1 : i).filter(i => i 
 
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 function rollTile() {
+  if (F.script?.length) { const [at, t, l] = F.script.shift(); return { t, l, at }; }   // scripted lesson tiles come first
   if (!F.pile || !F.pile.length) {                         // reshuffle the bag when the draw pile runs out
     const types = roomTypes();
-    let src = RUN.bag.filter(k => types.includes(TYPE[TILE_KINDS[k].t].cat));
+    let src = (ROOMS[RUN.room].bag || RUN.bag).filter(k => types.includes(TYPE[TILE_KINDS[k].t].cat));
     if (!src.length) src = ['sword1'];
     F.pile = shuffle(src.slice());
   }
@@ -994,7 +995,7 @@ function rollTile() {
 }
 function spawnTile() {
   const e = empties(); if (!e.length) return null;
-  const tile = { id: nid(), ...F.next }; F.grid[pick(e)] = tile; F.next = rollTile(); return tile.id;
+  const { at, ...nx } = F.next, spot = pick(e), tile = { id: nid(), ...nx }; F.grid[at != null && e.includes(at) ? at : spot] = tile; F.next = rollTile(); return tile.id;
 }
 
 /* ================= combat numbers ================= */
@@ -1145,14 +1146,15 @@ function hud() {
   setBar('#eBar', e.hp, e.maxHp, `${Math.ceil(e.hp)} / ${e.maxHp}${e.ward ? ` · ward ${e.ward}` : ''}`);
   $('#eBar .ward').style.width = clamp((e.ward || 0) / e.maxHp * 100, 0, 100) + '%';
   const tr = [];
-  if (e.armored) tr.push(`<b>ARMORED</b> tier ${e.armored}+`);
-  const AB = { poison: 'poisons', curse: 'weakens your best attack', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regen ${e.regen}/swipe`, ward: `wards +${e.wardAmt}`, spikes: 'spiked', summon: 'summons a boulder every 3rd attack', dodge: 'dodges 20%', manaburn: 'burns mana', clockwork: 'drops clock blocks' };
-  for (const k of e.abilities || []) tr.push(AB[k]);
-  if (e.weak) tr.push(`weak <span class="etag">${EL[e.weak].ic}</span>`);
-  if (e.resist) tr.push(`resists <span class="etag">${EL[e.resist].ic}</span>`);
+  const tag = (key, html) => `<button data-help="${key}">${html}</button>`, here = ROOMS[RUN.room];
+  if (e.armored) tr.push(tag('armored', `<b>ARMORED</b> ${e.armored}+`));
+  const AB = { poison: 'poisons', curse: 'curses', drain: 'drains HP', enrage: 'enrages', burn: 'burns', regen: `regrows ${e.regen}`, ward: `wards +${e.wardAmt}`, spikes: 'spiked', summon: 'boulders', dodge: 'dodges 20%', manaburn: 'burns mana', clockwork: 'clock blocks' };
+  for (const k of e.abilities || []) tr.push(tag(k, AB[k]));
+  if (e.weak && tut.reached('weak', here)) tr.push(tag('weak', `weak <span class="etag">${EL[e.weak].ic}</span>`));
+  if (e.resist && tut.reached('resist', here)) tr.push(tag('resist', `resists <span class="etag">${EL[e.resist].ic}</span>`));
   if (e.burnT > 0) tr.push(`<b>🔥 ${e.burnDmg}×${e.burnT}</b>`);
   if (e.venom > 0) tr.push(`<b>🐍 ${e.venom}</b>`);
-  if (e.boss) tr.unshift('<b>BOSS</b>');
+  if (e.boss) tr.unshift(tag('boss', '<b>BOSS</b>'));
   $('#eTraits').innerHTML = tr.join(' · ');
   const it = $('#intent');
   if (!isFinite(e.cdMax)) { it.className = 'sleep'; $('#cdNum').textContent = 'zzz'; $('#atkNum').textContent = 'harmless'; it.querySelector('.lbl').textContent = 'TRAINING'; }
@@ -1170,22 +1172,27 @@ function hud() {
   sk.style.display = manaOn ? '' : 'none';
   sk.style.setProperty('--p', F.mana / MANA_MAX * 100); sk.classList.toggle('ready', F.mana >= MANA_MAX);
   sk.querySelector('small').textContent = `${F.mana}/${MANA_MAX}`;
-  const u = $('#undo'); u.disabled = !F.snap; u.querySelector('small').textContent = F.undos > 0 ? 'free' : inv.undo > 0 ? `📦${inv.undo}` : `💎${COST.undo}`;
   const price = (el, freeLeft, item) => {
-    const sm = el.querySelector('small');
+    const sm = el.querySelector('small'), free = freeLeft > 0 || inv[item] > 0;
+    el.classList.toggle('spent', !free && !tut.shopOpen());
+    if (!free && !tut.shopOpen()) { sm.textContent = 'used'; sm.classList.remove('free'); return; }
     sm.textContent = freeLeft > 0 ? `FREE ×${freeLeft}` : inv[item] > 0 ? `📦 ×${inv[item]}` : `💎 ${COST[item]}`;
     sm.classList.toggle('free', freeLeft > 0 || inv[item] > 0);
   };
-  price($('#itSmash'), F.smashes, 'smash'); price($('#itBlades'), 0, 'blades'); price($('#itPotions'), 0, 'potions');
+  price($('#itSmash'), F.smashes, 'smash'); price($('#itBlades'), F.charges.blades, 'blades'); price($('#itPotions'), F.charges.potions, 'potions');
   $('#itSmash').classList.toggle('on', smashMode);
   $('#itSmash').disabled = F.over;
   $('#itBlades').disabled = $('#itPotions').disabled = F.over || !adjPair();
-  $('#itPotions').style.display = roomTypes().includes('potion') ? '' : 'none';
+  const show = (id, on) => { $(id).style.display = on ? '' : 'none'; }, shop = tut.shopOpen();
+  const pairs = tut.reached('pairs', here) && (shop || F.charges.blades + F.charges.potions + (here.charges ? 1 : 0) + inv.blades + inv.potions > 0);
+  show('#itSmash', tut.reached('smash', here));
+  show('#itBlades', pairs); show('#itPotions', pairs && roomTypes().includes('potion')); show('#gems', shop);
+  for (const [id, item] of [['#itSmash', 'smash'], ['#itBlades', 'blades'], ['#itPotions', 'potions']]) if ($(id).classList.contains('spent') && !smashMode) $(id).disabled = true;
   setGems(gems);
   boardEl.classList.toggle('smashing', smashMode);
   const nx = $('#next .tile'); styleTile(nx, F.next); nx.querySelector('.face').innerHTML = faceHTML(F.next);
   renderRelics();
-  const gift = r => RUN.stage === 2 && !gear.drops[`${RUN.world}-${r.wi}`];
+  const gift = dropsHere;
   $('#map').innerHTML = `<span class="wtag" title="World ${RUN.world + 1}, stage ${RUN.stage + 1}: ${WORLDS[RUN.world].name}">${WORLDS[RUN.world].ic}</span>` + ROOMS.map((r, i) => `<i class="${i < RUN.room ? 'done' : i === RUN.room ? 'cur' : ''}${gift(r) ? ' gift' : ''}"${gift(r) ? ' title="Gear drop on first defeat"' : ''}>${r.enemy.boss ? '☠' : i + 1}</i>`).join('<b></b>');
 }
 /* relic chips: tap to read, pulse when they trigger */
@@ -1213,7 +1220,7 @@ function pulseRelic(k) {
   const c = document.querySelector(`.rchip[data-relic="${k}"]`); if (!c) return;
   c.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 #ffd35a' }, { transform: 'scale(1.35)', boxShadow: '0 0 18px #ffd35a' }, { transform: 'scale(1)', boxShadow: '0 2px 6px #0009' }], { duration: 420, easing: 'ease-out' });
 }
-function hint(html) { $('#hint').innerHTML = `<span>${html}</span>`; }
+function hint(html, coach = false) { const h = $('#hint'); h.innerHTML = `<span>${html}</span>`; h.classList.toggle('coach', coach); }
 
 /* ================= FX ================= */
 const fx = $('#fx'), stage = $('#stage'), app = $('#app');
@@ -1704,16 +1711,14 @@ function runHits(hits) {
 }
 
 /* ================= turn ================= */
-function snapshot() { return JSON.stringify({ F: { ...F, snap: null }, hp: RUN.hp, rng: RUN.rng, stats: RUN.stats }); }
-
 async function doSwipe(dir) {
   if (!F || F.over || paused) return;
   if (busy) { queued = dir; return; }
+  if (!tut.allow('swipe', dir)) return;
   if (smashMode) setSmash(false);
   const res = computeMove(F.grid, dir);
   if (!res.moved) { boardEl.className = ''; void boardEl.offsetWidth; boardEl.className = 'bump-' + dir; return; }
   busy = true;
-  F.snap = snapshot();
   sfx.swipe();
   for (const m of res.moves) { const el = els.get(m.id); if (el) setPos(el, m.to); }
   await wait(SLIDE);
@@ -1818,16 +1823,19 @@ async function doSwipe(dir) {
   renderBoard({ spawn: spawnId });
 
   // enemy countdown
+  let struck = false;
   if (isFinite(F.enemy.cdMax)) {
     F.enemy.cd--;
-    if (F.enemy.cd <= 0) { hud(); await enemyAttack(); F.enemy.cd = F.enemy.cdMax; }
+    if (F.enemy.cd <= 0) { hud(); await enemyAttack(); F.enemy.cd = F.enemy.cdMax; struck = true; }
   }
   if (F.enemy.hp <= 0 && !F.over) { await victory(); busy = false; return; }   // thorns can kill on the enemy's own turn
   hud();
   if (RUN.hp <= 0) { await defeat('slain'); busy = false; return; }
   if (!anyMove(F.grid)) { await defeat('locked'); busy = false; return; }
   busy = false;
-  if (queued) { const q = queued; queued = null; doSwipe(q); }
+  if (struck) tut.event('attacked');
+  tut.event('swipe', dir);
+  if (queued) { const q = queued; queued = null; if (!tut.state.step?.only) doSwipe(q); }   // in a guided step, let the player read first
 }
 
 
@@ -1918,8 +1926,8 @@ async function enemyAttack() {
 
 
 async function castBolt() {
-  if (!F || F.over || busy || F.mana < MANA_MAX) return;
-  busy = true; F.snap = null; F.mana = 0; hud();
+  if (!F || F.over || busy || F.mana < MANA_MAX || !tut.allow('bolt')) return;
+  busy = true; F.mana = 0; hud();
   banner('Arcane Bolt', `${BOLT_DMG} damage · pierces armor and ward`, 300);
   const r = $('#skill').getBoundingClientRect();
   await runHits([{ kind: 'bolt', tile: { t: 'mana', l: 4 }, rect: r, dmg: BOLT_DMG, pierce: true, color: '#c9a2ff', crit: true }]);
@@ -1927,25 +1935,36 @@ async function castBolt() {
   hud(); busy = false;
 }
 
-function undo() {
-  if (!F || busy || !F.snap) return;
-  if (!spend('undo', 'undos')) return;
-  const s = JSON.parse(F.snap), undos = F.undos, wasOver = F.over;
-  F = s.F; F.undos = undos; F.snap = null; RUN.hp = s.hp; RUN.rng = s.rng; RUN.stats = s.stats; RUN.stats.undos++;
-  if (wasOver) $('#endScreen').classList.add('hidden');
-  F.over = false;
-  for (const el of els.values()) el.remove(); els.clear();
-  syncWalls(); renderBoard({ instant: true }); renderClocks(); hud(); showCombo(F.combo);
-  tone(600, .12, 'sine', .08, 300);
-}
+/* ================= tutorial ================= */
+const tut = DSTutorial.create({
+  $, store, hint,
+  hasProgress: () => prog.unlocked > 0 || prog.stage.some(Boolean) || prog.cleared.some(Boolean) || Object.keys(prog.best).length > 0,
+  metTraits: () => WORLDS.slice(0, prog.unlocked + 1).flatMap(w => w.rooms.flatMap(r => { const l = (r.layout || []).join(''); return [...(r.enemy.abilities || []), r.enemy.armored && 'armored', /i/.test(l) && 'ice', /b/.test(l) && 'boulder', /c/.test(l) && 'clock', /w/.test(l) && 'pool'].filter(Boolean); })).filter((k, i, a) => a.indexOf(k) === i),
+  stage2Done: () => (prog.stage[0] || 0) >= 2 || prog.unlocked > 0,
+  tileAt: i => els.get(F?.grid[i]?.id)?.querySelector('.face'),
+  tileHelp: key => { if (key !== 'next' || !F?.next) return null; const K = TILE_KINDS[F.next.t + Math.min(F.next.l, 3)] || TILE_KINDS[F.next.t + '1']; return K && [`Next tile: ${K.name}`, K.desc]; },
+  inWorld1: () => !!F && RUN?.world === 0,
+  ready: () => !!F && !F.over && !busy && !paused && !smashMode,
+  nudge: () => { const h = $('#hint'); h.classList.remove('nudge'); void h.offsetWidth; h.classList.add('nudge'); },
+  bestDir() {
+    let best = null, top = -1;
+    for (const d of ['left', 'right', 'up', 'down']) {
+      const m = computeMove(F.grid, d); if (!m.moved) continue;
+      const v = m.merges.reduce((n, { tile: t }) => n + 2 ** t.l * (isAtk(t.t) ? elemMult(TYPE[t.t].el, F.enemy) : RUN.hp < RUN.maxHp * .6 ? 1.5 : .4), 0);
+      if (v > top) { top = v; best = d; }
+    }
+    return best;
+  },
+});
+app.addEventListener('click', e => { const el = e.target.closest('[data-help]'); if (el && F && !tut.state.step?.only) tut.explain(el, el.dataset.help); else tut.hideTip(); });
 
 /* ================= flow ================= */
 function startRun(seed, world = selWorld, stage = selStage) {
   ROOMS = buildStage(world, stage, seed); app.dataset.world = WORLDS[world].art;
   const gfx = gearFx(), hp0 = 40 + 5 * upg.vigor + gfx.maxHp;
   const runBag = bagValid() ? bag.slice() : DEFAULT_BAG.slice();
-  RUN = { seed, world, stage, gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
-    stats: { swipes: 0, maxCombo: 0, biggest: 0, dmg: 0, undos: 0, t0: Date.now() } };
+  RUN = { seed, world, stage, tutorial: world === 0 && tut.active(), gear: gfx, gearIds: equippedGear(), rng: hashSeed(seed + '#w' + world), room: 0, bag: runBag, hp: hp0, maxHp: hp0, relics: [], revived: false,
+    stats: { swipes: 0, maxCombo: 0, biggest: 0, dmg: 0, t0: Date.now() } };
   // consume next-run boosts bought in the marketplace
   if (boost.ration) { RUN.maxHp += 10; RUN.hp += 10; }
   if (boost.whet) RUN.relics.push('whetstone');
@@ -1956,13 +1975,13 @@ function startRun(seed, world = selWorld, stage = selStage) {
   startFight(0);
 }
 function startFight(r) {
-  RUN.room = r;
+  RUN.room = r; queued = null;                    // a swipe left over from the last fight must not play here
   const def = ROOMS[r].enemy;
   const cdMax = isFinite(def.cd) ? def.cd + (has('hourglass') ? 1 : 0) + RUN.gear.cdPlus : Infinity;
   const lay = parseLayout(ROOMS[r].layout);
   N = lay.n; BASE_WALL = lay.walls; POOL = lay.pools;
   F = { grid: Array(N * N).fill(null), enemy: { ...def, resist: def.weak ? OPP[def.weak] : undefined, abilities: def.abilities || [], ward: 0, maxHp: def.hp, cdMax, cd: cdMax }, oh: 0, poison: false, burn: 0, combo: 0, mana: 0,
-    pile: null, next: null, undos: FREE.undo + (has('watch') ? 1 : 0), smashes: FREE.smash + upg.toolkit, snap: null, swipes: 0, over: false, clocks: {}, ice: {} };
+    pile: null, next: null, smashes: FREE.smash + upg.toolkit, swipes: 0, over: false, clocks: {}, ice: {} };
   for (const i of lay.clocks) F.clocks[i] = CLOCK_T;
   for (const i of lay.ice) F.ice[i] = ICE_HP;
   syncWalls();
@@ -1970,17 +1989,34 @@ function startFight(r) {
   if (RUN.elixir && r > 0) F.oh = 6;
   if (RUN.gear.startOh) F.oh = Math.max(F.oh, RUN.gear.startOh);
   for (const i of lay.boulders) F.grid[i] = { id: nid(), t: 'junk', l: 1 };
-  F.next = rollTile(); spawnTile(); spawnTile();
+  const room = ROOMS[r], KEY = { a: 'sword', p: 'potion', f: 'fire', i: 'ice', b: 'junk' };
+  F.charges = { blades: 0, potions: 0, ...room.charges };
+  if (room.setup) {
+    F.script = (room.spawns || []).slice();
+    room.setup.forEach((row, y) => row.split(' ').forEach((c, xx) => { if (c !== '.') F.grid[y * N + xx] = { id: nid(), t: KEY[c[0]], l: +c[1] || 1 }; }));
+    if (room.startHp && !tut.learned(room.lesson)) RUN.hp = Math.min(RUN.hp, room.startHp);
+  }
+  F.next = rollTile(); if (!room.setup) { spawnTile(); spawnTile(); }
   for (const el of els.values()) el.remove(); els.clear();
   buildCells();
   renderBoard(); renderClocks(); mountMonster(); hud(); showCombo(0);
-  hint(ROOMS[r].tip);
+  tut.start(room);
   const bk = `${RUN.world}-${RUN.stage}`; prog.best[bk] = Math.max(prog.best[bk] || 0, r + 1); saveProg();
   window.Playtest?.progress(r + 1, `world ${RUN.world + 1} stage ${RUN.stage + 1} room ${r + 1}`);
-  banner(def.boss ? 'Boss' : r === 0 ? `Stage ${RUN.world + 1}-${RUN.stage + 1}` : `Room ${r + 1}`, r === 0 ? `${WORLDS[RUN.world].name} · ${def.name}` : def.name, r === 0 ? 900 : 600);
+  const seen = [...(def.abilities || []), def.armored && 'armored', lay.ice.length && 'ice', lay.boulders.length && 'boulder', lay.clocks.length && 'clock', lay.pools.length && 'pool'].filter(Boolean);
+  tut.intro(seen).then(() => banner(def.boss ? 'Boss' : r === 0 ? `Stage ${RUN.world + 1}-${RUN.stage + 1}` : `Room ${r + 1}`, r === 0 ? `${WORLDS[RUN.world].name} · ${def.name}` : def.name, r === 0 ? 900 : 600));
+}
+/* gear drops in stage 3 only, once per enemy; never during the tutorial, which only lends a piece */
+function dropsHere(r) { return RUN.stage === 2 && !RUN.tutorial && !gear.drops[`${RUN.world}-${r.wi}`]; }
+/* the gear lesson: worn for the rest of this run in place of any armor, never saved */
+async function lendGear(id) {
+  RUN.gearIds = [...RUN.gearIds.filter(k => GEAR[k].slot !== GEAR[id].slot), id]; RUN.gear = gearFx(RUN.gearIds); RUN.lent = id;
+  await lootScreen(id, true, undefined, true);
 }
 async function victory() {
   F.over = true;
+  const room = ROOMS[RUN.room], fresh = !!room.lesson && !tut.learned(room.lesson), canDrop = dropsHere(room), hadShop = tut.shopOpen();
+  tut.finish(room.lesson);
   const mc = monsterCenter();
   sfx.die(); sparks(mc.x, mc.y, 40, F.enemy.color, 160); shake(app, 16, 400);
   await monsterEl.animate([{ transform: 'none', opacity: 1, filter: 'brightness(1)' }, { transform: 'scale(1.15,.85)', filter: 'brightness(3)', offset: .3 }, { transform: 'translateY(30%) scale(.2) rotate(20deg)', opacity: 0, filter: 'brightness(3)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' }).finished;
@@ -1997,26 +2033,36 @@ async function victory() {
     saveProg();
   }
   setGems(gems + earned); sfx.coin();
-  await banner('Victory', `${F.swipes} swipes · +${earned} 💎`, 600);
+  RUN.shopOpened = !hadShop && tut.shopOpen();
+  await banner('Victory', `${F.swipes} swipes${hadShop ? ` · +${earned} 💎` : ''}`, 600);
   const dropKey = `${RUN.world}-${ROOMS[RUN.room].wi}`;                   // keyed by the enemy's place in its world
-  if (RUN.stage === 2 && !gear.drops[dropKey]) {                          // gear drops only in stage 3               // first defeat of this enemy: claim its drop and save before any screen
+  if (canDrop) {                          // gear drops only in stage 3               // first defeat of this enemy: claim its drop and save before any screen
     const id = rollGear(F.enemy.boss ? 1 : 0);
     gear.drops[dropKey] = id || 'gems';
-    if (id) await lootScreen(id, grantGear(id));
+    if (id) {
+      await lootScreen(id, grantGear(id));
+    }
     else { saveGear(); setGems(gems + 60); await banner('Treasure', 'Every item found · +60 💎', 600); }   // pool exhausted
   }
+  if (RUN.tutorial && room.lesson === 'gear') await lendGear(tut.LESSON_GEAR);
   if (RUN.room >= ROOMS.length - 1) return endScreen(true);
-  relicScreen();
+  if (RUN.world === 0 && RUN.stage < 2) {                // relics are not taught yet: rest, then straight on
+    const got = campfire(); if (got) { hud(); floatAtHero(`+${got}`, 'heal'); await wait(500); }
+    startFight(RUN.room + 1); return;
+  }
+  relicScreen(room.lesson === 'relic' && fresh);
 }
+/* rest between fights: 40% of max HP */
+function campfire() { const before = RUN.hp; RUN.hp = Math.min(RUN.maxHp, RUN.hp + Math.ceil(RUN.maxHp * 0.4)); return RUN.hp - before; }
 function gearIcon(id, cls = 'ic') {
   const G = GEAR[id];
   return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${PIC('gear-' + id)}</div>`;
 }
-function lootScreen(id, worn, from = `${F.enemy.name} dropped`) {
+function lootScreen(id, worn, from = `${F.enemy.name} dropped`, lent = false) {
   return new Promise(done => {
     const G = GEAR[id], o = $('#lootPick');
     const note = G.slot === 'tile' ? 'Added to your Tile Bag inventory. Put it in your bag from 👝 Tile Bag.'
-      : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
+      : lent ? 'You are wearing it now. It is on loan until this stage ends.' : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
     o.innerHTML = `<h2>Loot!</h2><p>${from}</p>
       <div class="cards"><div class="card loot rar-${G.rar}">${gearIcon(id)}<div><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div></div></div>
       <p class="lootnote">${note}</p><button class="btn" id="lootOk">CONTINUE</button>`;
@@ -2025,12 +2071,14 @@ function lootScreen(id, worn, from = `${F.enemy.name} dropped`) {
     $('#lootOk').onclick = () => { o.classList.add('hidden'); done(); };
   });
 }
-function relicScreen() {
-  const pool = Object.keys(RELICS).filter(k => !RUN.relics.includes(k)), opts = [];
+function relicScreen(first = false) {
+  let pool = Object.keys(RELICS).filter(k => !RUN.relics.includes(k)); const opts = [];
+  if (first) pool = pool.filter(k => tut.FIRST_RELICS.includes(k));
   while (opts.length < (RUN.map ? 4 : 3) && pool.length) opts.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
-  const heal = Math.ceil(RUN.maxHp * 0.4), before = RUN.hp; RUN.hp = Math.min(RUN.maxHp, RUN.hp + heal);
+  const got = campfire();
   const o = $('#relicPick');
-  o.innerHTML = `<h2>Choose a relic</h2><p>🔥 Campfire: healed ${RUN.hp - before} HP (${RUN.hp}/${RUN.maxHp}).<br>Next: <b style="color:var(--bone)">${ROOMS[RUN.room + 1].enemy.name}</b></p>
+  o.innerHTML = `<h2>Choose a relic</h2>${first ? '<p style="color:var(--bone)">A relic gives you a power for the rest of this stage. Pick the one you like best.</p>' : ''}
+    <p>${got ? `You rested: +${got} health (${RUN.hp}/${RUN.maxHp}).<br>` : ''}Next: <b style="color:var(--bone)">${ROOMS[RUN.room + 1].enemy.name}</b></p>
     <div class="cards">${opts.map(k => `<button class="card" data-k="${k}"><div class="ic">${PIC('relic-' + k)}</div><div><b>${RELICS[k].name}</b><span>${RELICS[k].desc}</span></div></button>`).join('')}</div>`;
   o.classList.remove('hidden');
   o.querySelectorAll('.card').forEach(b => b.onclick = () => {
@@ -2047,40 +2095,48 @@ async function defeat(reason) {
 function endScreen(won, reason) {
   window.Playtest?.progress(RUN.room + 1, won ? 'won' : 'game over');
   const s = RUN.stats, secs = Math.round((Date.now() - s.t0) / 1000), o = $('#endScreen');
-  const canUndo = !won && F.snap, canRevive = !won && !RUN.revived, canSmash = !won && reason === 'locked';
+  const lesson = !won && RUN.world === 0 && tut.active(), shop = tut.shopOpen();
+  const canRevive = !won && !RUN.revived && !lesson, canSmash = !won && reason === 'locked' && !lesson;
   const tag = (free, item) => free > 0 ? 'free' : inv[item] > 0 ? `📦 ×${inv[item]}` : `💎 ${COST[item]}`;
   const W = WORLDS[RUN.world], lastStage = RUN.stage === STAGES.length - 1, nextS = !lastStage, nextW = lastStage ? WORLDS[RUN.world + 1] : null;
-  o.innerHTML = `<h1 style="font-size:50px">${won ? (lastStage ? 'World<br>Cleared' : 'Stage<br>Cleared') : reason === 'locked' ? 'Board<br>Locked' : 'You Fell'}</h1>
-    <p>${won ? `${W.ic} ${W.name} ${RUN.world + 1}-${RUN.stage + 1}: the ${F.enemy.name} falls.${RUN.firstClear ? ` First clear +${STAGE_BONUS[RUN.stage]} 💎` : ''}` : `${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · Room ${RUN.room + 1} · ${F.enemy.name}`}</p>
+  o.classList.toggle('lost', !won);
+  o.innerHTML = `<div class="endCard"><h1 style="font-size:50px">${won ? (lastStage ? 'World<br>Cleared' : 'Stage<br>Cleared') : reason === 'locked' ? 'Board<br>Locked' : 'You Fell'}</h1>
+    <p>${won ? `${W.ic} ${W.name} ${RUN.world + 1}-${RUN.stage + 1}: the ${F.enemy.name} falls.${RUN.firstClear && shop && !RUN.shopOpened ? ` First clear +${STAGE_BONUS[RUN.stage]} 💎` : ''}` : `${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · Room ${RUN.room + 1} · ${F.enemy.name}`}</p>
     ${won && nextS && RUN.firstClear ? `<p style="color:var(--gold);font-weight:800">🔓 Stage ${RUN.world + 1}-${RUN.stage + 2} unlocked${RUN.stage + 1 === 2 ? ': the boss awaits' : ''}</p>` : ''}
     ${won && nextW && RUN.firstClear ? `<p style="color:var(--gold);font-weight:800">🔓 World ${RUN.world + 2} unlocked: ${nextW.ic} ${nextW.name}</p>` : ''}
     ${won && lastStage && !WORLDS[RUN.world + 1] ? `<p style="color:var(--gold);font-weight:800">👑 Every world conquered!</p>` : ''}
+    ${won && RUN.shopOpened ? `<p style="color:var(--gold);font-weight:800">The shop and tile bag are now open. You have ${gems} gems.</p>` : ''}
+    ${won && RUN.lent ? `<p>You hand back the ${GEAR[RUN.lent].name}. Gear you win from here on is yours to keep.</p>` : ''}
+    ${lesson ? '<p>Losing here costs nothing. You start this fight again with full health.</p>' : ''}
     <div class="stats">
       <div><b>${s.swipes}</b><span>swipes</span></div><div><b>${s.maxCombo}</b><span>best combo</span></div>
       <div><b>${s.biggest}</b><span>biggest hit</span></div><div><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b><span>run time</span></div>
-    </div>
+    </div></div>
+    ${lesson ? '<button class="btn" id="eAgain">TRY THIS FIGHT AGAIN</button>' : ''}
     ${canSmash ? `<button class="btn" id="eSmash">🔨 SMASH A TILE (${tag(F.smashes, 'smash')})</button>` : ''}
-    ${canUndo ? `<button class="btn alt" id="eUndo">↶ UNDO LAST SWIPE (${tag(F.undos, 'undo')})</button>` : ''}
     ${canRevive ? `<button class="btn ad" id="eRevive">▶ REVIVE <small style="font-weight:600">(rewarded ad · stub)</small></button>
       <button class="btn alt" id="eReviveGem">${inv.revive > 0 ? `📦 REVIVE (×${inv.revive})` : `💎 ${COST.revive} REVIVE`}</button>` : ''}
     ${won && nextS ? `<button class="btn" id="eNextS">NEXT STAGE ${RUN.world + 1}-${RUN.stage + 2} ▶</button>` : ''}
     ${won && nextW ? `<button class="btn" id="eNext">ENTER WORLD ${RUN.world + 2} ▶</button>` : ''}
-    <button class="btn${won && (nextW || nextS) ? ' alt' : ''}" id="eSame">REPLAY SEED</button>
-    <button class="btn alt" id="eNew">NEW RUN</button>
+    <button class="btn${lesson || (won && (nextW || nextS)) ? ' alt' : ''}" id="eNew">PLAY AGAIN</button>
+    ${DEBUG ? '<button class="btn alt" id="eSame">REPLAY SEED</button>' : ''}
     <button class="btn alt" id="eMenu">MAIN MENU</button>
-    <div class="seed">seed ${RUN.seed} · relics ${RUN.relics.map(k => RELICS[k].ic).join(' ') || '—'}</div>`;
+    ${DEBUG ? `<div class="seed">seed ${RUN.seed}</div>` : ''}`;
   o.classList.remove('hidden');
   if (canSmash) $('#eSmash').onclick = () => { F.over = false; o.classList.add('hidden'); setSmash(true); hud(); };
-  if (canUndo) $('#eUndo').onclick = undo;
+  if (lesson) $('#eAgain').onclick = () => { o.classList.add('hidden'); RUN.hp = RUN.maxHp; startFight(RUN.room); };
   if (canRevive) { $('#eRevive').onclick = revive; $('#eReviveGem').onclick = () => { if (spend('revive')) revive(); }; }
   if (won && nextS) $('#eNextS').onclick = () => { selWorld = RUN.world; selStage = RUN.stage + 1; startRun(RUN.seed, selWorld, selStage); };
   if (won && nextW) $('#eNext').onclick = () => { selWorld = RUN.world + 1; selStage = 0; startRun(RUN.seed, selWorld, 0); };
-  $('#eSame').onclick = () => startRun(RUN.seed, RUN.world, RUN.stage);
+  if (DEBUG) $('#eSame').onclick = () => startRun(RUN.seed, RUN.world, RUN.stage);
   $('#eNew').onclick = () => startRun(randomSeed(), RUN.world, RUN.stage);
-  $('#eMenu').onclick = () => { o.classList.add('hidden'); showTitle(); };
+  $('#eMenu').onclick = () => {
+    if (won && nextS) selStage = RUN.stage + 1; else if (won && nextW) { selWorld = RUN.world + 1; selStage = prog.stage[selWorld] || 0; }   // point the menu at what is next
+    o.classList.add('hidden'); showTitle();
+  };
 }
 function revive() {
-  RUN.revived = true; F.over = false; F.poison = false; F.burn = 0; F.snap = null;
+  RUN.revived = true; F.over = false; F.poison = false; F.burn = 0;
   RUN.hp = Math.max(RUN.hp, Math.ceil(RUN.maxHp / 2));
   if (!anyMove(F.grid)) {
     const lows = F.grid.map((t, i) => ({ t, i })).filter(o => o.t).sort((a, b) => a.t.l - b.t.l).slice(0, 4);
@@ -2092,21 +2148,19 @@ function revive() {
 /* Smash: delete one tile, no swipe used (no countdown tick, no spawn) */
 function setSmash(on) {
   if (on && (!F || F.over || busy)) return;
-  if (on && !(F.smashes > 0) && !(inv.smash > 0) && gems < COST.smash) { noGems(); return; }
-  smashMode = on; hud();
-  hint(on ? '🔨 <b>Tap a tile</b> to smash it. No turn used. (Esc to cancel)' : ROOMS[RUN.room].tip);
+  if (on && !(F.smashes > 0) && !(inv.smash > 0) && (gems < COST.smash || !tut.shopOpen())) { noGems(); return; }
+  if (on && !tut.allow('arm')) return;
+  const was = smashMode; smashMode = on; hud();
+  if (on) tut.event('arm'); else if (was) tut.event('disarm');
+  if (tut.state.step) return;                      // the coach is already saying what to do
+  hint(on ? '<b>Tap a tile</b> to smash it. This does not use a swipe.' : ROOMS[RUN.room].tip || '');
 }
 async function smashAt(i) {
-  const t = F.grid[i]; if (!t || busy) return;
+  const t = F.grid[i]; if (!t || busy || !tut.allow('smash', i)) return;
   if (!spend('smash', 'smashes')) { setSmash(false); return; }
   busy = true; RUN.stats.smashes = (RUN.stats.smashes || 0) + 1;
-  if (F.snap) {   // a smash isn't a move: keep the last swipe undoable, minus the smashed tile and the charge spent
-    const sn = JSON.parse(F.snap), k = sn.F.grid.findIndex(x => x && x.id === t.id);
-    if (k >= 0) sn.F.grid[k] = null;
-    sn.F.smashes = F.smashes; F.snap = JSON.stringify(sn);
-  }
   F.grid[i] = null; renderBoard({ crumble: [t.id] });
-  sfx.junk(); tone(180, .15, 'square', .1, 60); shake(boardEl, 5, 160); floatAtCell(i, 'smash!', 'junk');
+  sfx.junk(); tone(180, .15, 'square', .1, 60); shake(boardEl, 5, 160); floatAtCell(i, 'smash!', 'junk'); tut.event('smash', i);
   setSmash(false);
   await wait(200);
   busy = false;   // a smash always leaves a gap, so the board can always move afterwards
@@ -2141,28 +2195,29 @@ function adjPair() {
 function buyPair(type) {
   if (!F || F.over || busy) return;
   const pairs = adjPair(); if (!pairs) { hint('Needs <b>two empty cells side by side</b>.'); return; }
+  if (!tut.allow('pair', type)) return;
   if (!spend(type === 'sword' ? 'blades' : 'potions')) return;
   if (smashMode) setSmash(false);
-  F.snap = null;
-  const [a, b] = pick(pairs), ids = [nid(), nid()];
+  const spot = tut.place(type), [a, b] = spot && spot.every(c => !F.grid[c]) ? spot : pick(pairs), ids = [nid(), nid()];
   F.grid[a] = { id: ids[0], t: type, l: 2 }; F.grid[b] = { id: ids[1], t: type, l: 2 };
   renderBoard(); ids.forEach(id => els.get(id)?.classList.add('drop'));
-  sfx.coin(); hud();
+  sfx.coin(); hud(); tut.event('pair', type);
 }
 function gemFloat(n) { const r = $('#gems').getBoundingClientRect(); floatText(r.left + r.width / 2, r.bottom + 10, `${n > 0 ? '+' : ''}${n} 💎`, 'gem'); }
-function noGems() { const g = $('#gems'); shake(g, 4, 200); hint('Not enough 💎. Clear rooms to earn more.'); tone(160, .15, 'square', .06); }
+function noGems() {
+  if (!tut.shopOpen()) { hint('None left in this fight.'); tone(160, .15, 'square', .06); return; }
+  const g = $('#gems'); shake(g, 4, 200); hint('Not enough gems. Win fights to earn more.'); tone(160, .15, 'square', .06); }
 
 /* ================= marketplace (main menu) ================= */
 const ITEM_INFO = {
   smash:   { ic: '🔨', pic: 'skin-hammer', name: 'Smash' },   blades: { ic: '⚔️⚔️', pic: 'tile-sword', name: 'Blades' }, potions: { ic: '🧪🧪', pic: 'tile-potion', name: 'Potions' },
-  undo:    { ic: '↶',  name: 'Undo' },    revive: { ic: '💖', name: 'Revive' },
+  revive: { ic: '💖', name: 'Revive' },
 };
 const MARKET = {
   items: [
     { id: 'smash3',   item: 'smash',   qty: 3, cost: 60, desc: 'Delete any tile. No turn used.' },
     { id: 'blades2',  item: 'blades',  qty: 2, cost: 90, desc: 'Drop two tier-2 attack tiles side by side: instant tier-3 hit.' },
     { id: 'potions2', item: 'potions', qty: 2, cost: 70, desc: 'Drop two tier-2 potions side by side.' },
-    { id: 'undo5',    item: 'undo',    qty: 5, cost: 60, desc: 'Take back a swipe after your free one.' },
     { id: 'revive1',  item: 'revive',  qty: 1, cost: 90, desc: 'Get back up at half HP when you fall.' },
   ],
   boosts: [
@@ -2173,10 +2228,9 @@ const MARKET = {
   ],
   gems: [
     { id: 'g30',   gems: 30,   price: '$0.99',  name: 'Handful of Gems' },
-    { id: 'g160',  gems: 160,  price: '$4.99',  name: 'Pouch of Gems',   tag: '+6% BONUS' },
-    { id: 'g350',  gems: 350,  price: '$9.99',  name: 'Sack of Gems',    tag: '+16% BONUS' },
-    { id: 'g1900', gems: 1900, price: '$49.99', name: 'Chest of Gems',   tag: '+25% BONUS' },
-    { id: 'g4000', gems: 4000, price: '$99.99', name: 'Vault of Gems',   tag: 'BEST VALUE · +32%' },
+    { id: 'g160',  gems: 160,  price: '$4.99',  name: 'Pouch of Gems' },
+    { id: 'g350',  gems: 350,  price: '$9.99',  name: 'Sack of Gems' },
+    { id: 'g1900', gems: 1900, price: '$49.99', name: 'Chest of Gems' },
   ],
 };
 /* permanent upgrades (saved). lv = current level; cost[i] = price of level i+1 */
@@ -2229,7 +2283,7 @@ function renderWorldSel() {
   const pills = STAGES.map((S, i) => { const open = stageOpen(selWorld, i), done = open && stageDone(selWorld, i);
     return `<button class="wpill${i === selStage ? ' on' : ''}${done ? ' done' : ''}" data-st="${i}" ${open ? '' : 'disabled'} title="Stage ${selWorld + 1}-${i + 1}: ${S.n} fights${S.boss ? ' + boss' : ''}">${done ? '✓' : open ? i + 1 : '🔒'}</button>`; }).join('');
   card.innerHTML = `<div class="wtitle">${selWorld + 1}. ${w.name}</div>
-    <div class="wscene"><img src="icons/world-${w.art}.webp" alt="" draggable="false" onerror="this.onerror=null;this.src='bg/arena-${w.art}.png';this.classList.add('fb')">${locked ? '<i class="wlock"></i>' : cleared ? '<i class="wclear" title="Beaten"></i>' : ''}</div>
+    <div class="wscene"><img src="icons/world-${w.art}.webp" alt="" draggable="false" onerror="this.onerror=null;this.src='bg/scene-${w.art}.webp';this.classList.add('fb')">${locked ? '<i class="wlock"></i>' : cleared ? '<i class="wclear" title="Beaten"></i>' : ''}</div>
     <div class="wstages">${pills}</div>
     <div class="wmeta">${locked ? 'Locked' : `Stage ${selWorld + 1}-${selStage + 1} · ${st.n} fights${st.boss ? ' · <em class="wboss-tag">Boss</em>' : ''}`}</div>
     <p class="wblurb">${w.blurb || ''}</p>`;
@@ -2331,35 +2385,44 @@ function renderBag() {
     while (bag.length < BAG_SIZE) bag.push('sword1'); saveBag(); renderBag(); };
 }
 function showTitle() {
-  F = null; showCombo(0);
+  F = null; showCombo(0); tut.stop(); navLocks();
   $('#title').classList.remove('hidden'); setGems(gems); renderWorldSel();
   refreshTitle();
 }
 function openMarket(tab = mTab) { mTab = tab; renderMarket(); $('#market').classList.remove('hidden'); }
 function closeMarket() { $('#market').classList.add('hidden'); refreshTitle(); }
-function renderMarket() {
-  const today = new Date().toISOString().slice(0, 10);
-  if (meta.adDay !== today) { meta.adDay = today; meta.ads = 0; saveMeta(); }
+/* the shop: three tabs, each made of sections */
+const SHOP = { tiles: { name: 'Tiles', parts: ['tiles', 'chests'] }, supplies: { name: 'Supplies', parts: ['items', 'boosts', 'upgrades'] }, extras: { name: 'Extras', parts: ['skins', 'gems'] } };
+const SHOP_TITLE = { tiles: 'Tiles', chests: 'Gear chests', items: 'Items', boosts: 'Next run', upgrades: 'Permanent upgrades', skins: 'Skins', gems: 'Gems' };
+const SHOP_NOTE = {
+  tiles: `<p class="mnote">Stronger tiles are your main progression. Put them in your 👝 Tile Bag from the main menu; spawns are drawn from the bag.<br>Element tiles also merge with a plain Attack tile of the same tier, making a <b>½ element</b> tile at half elemental strength. Weakness hits deal ×3; the opposite element (🔥↔❄️, ⚡↔🐍) deals ×0.5.</p>`,
+  chests: `<p class="mnote">Chests never give gear you already own. Gear goes to 🎒 Gear on the title screen; tiles go to your 👝 Tile Bag inventory. Odds shift as you collect, since only rarities with gear left can roll.</p>`,
+  items: `<p class="mnote">Items are kept until you use them. In a run, free charges are used first, then supplies, then gems.</p>`,
+  boosts: `<p class="mnote">Boosts apply to your next run only and are used up when it starts.</p>`,
+  upgrades: `<p class="mnote">Upgrades are permanent and apply to every run in every world.</p>`,
+  skins: `<p class="mnote">Skins are cosmetic only. They never change damage.</p>`,
+};
+function shopSection(sec) {
   let body = '';
-  if (mTab === 'tiles') {
+  if (sec === 'tiles') {
     body = Object.entries(TILE_KINDS).filter(([, K]) => !K.free && !K.dropOnly).map(([k, K]) =>
       `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>Owned ${tilesOwned[k] || 0} · in bag ${inBag(k)}</em></div>
         <button class="buy" data-tile="${k}" ${gems < K.cost ? 'disabled' : ''}>💎 ${K.cost}</button></div>`).join('');
-  } else if (mTab === 'items') {
-    body = MARKET.items.map(o => { const I = ITEM_INFO[o.item]; const unit = Math.round(o.cost / o.qty * 10) / 10;
+  } else if (sec === 'items') {
+    body = MARKET.items.map(o => { const I = ITEM_INFO[o.item];
       return `<div class="offer"><div class="ic">${I.pic ? PIC(I.pic) : I.ic}</div><div class="tx"><b>${I.name} ×${o.qty}</b><span>${o.desc}</span>
-        <em>Owned ${inv[o.item]}${COST[o.item] && COST[o.item] > unit ? ` · save ${Math.round((1 - unit / COST[o.item]) * 100)}% vs in-run` : ''}</em></div>
+        <em>Owned ${inv[o.item]}</em></div>
         <button class="buy" data-buy="${o.id}" ${gems < o.cost ? 'disabled' : ''}>💎 ${o.cost}</button></div>`; }).join('');
-  } else if (mTab === 'boosts') {
+  } else if (sec === 'boosts') {
     body = MARKET.boosts.map(o => `<div class="offer"><div class="ic">${o.ic}</div><div class="tx"><b>${o.name}</b><span>${o.desc}</span>${boost[o.id] ? '<em>Ready for next run</em>' : ''}</div>
         ${boost[o.id] ? '<button class="buy owned" disabled>READY</button>' : `<button class="buy" data-boost="${o.id}" ${gems < o.cost ? 'disabled' : ''}>💎 ${o.cost}</button>`}</div>`).join('');
-  } else if (mTab === 'upgrades') {
+  } else if (sec === 'upgrades') {
     body = UPGRADES.map(u => { const lv = upg[u.id], max = u.cost.length, done = lv >= max, c = u.cost[lv];
       return `<div class="offer${u.id === 'forged' ? ' featured' : ''}"><div class="ic">${u.ic}</div><div class="tx">${u.id === 'forged' ? '<span class="tagline">MAJOR</span>' : ''}<b>${u.name}</b>
         <span>${done ? (max > 1 ? u.desc(lv - 1).split('→')[1].trim() + ' (max)' : u.desc(lv) + ' ✔') : u.desc(lv)}</span>
         <div class="pips2">${Array.from({ length: max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
         ${done ? '<button class="buy owned" disabled>MAX</button>' : `<button class="buy" data-upg="${u.id}" ${gems < c ? 'disabled' : ''}>💎 ${c}</button>`}</div>`; }).join('');
-  } else if (mTab === 'chests') {
+  } else if (sec === 'chests') {
     body = CHESTS.map(c => {
       const { rars } = gearRars(c.col, c.strict), tot = rars.reduce((n, r) => n + RARITY[r].w[c.col], 0);
       const odds = rars.map(r => `<i class="rar-${r}">${RARITY[r].name} ${Math.round(RARITY[r].w[c.col] / tot * 100)}%</i>`).join('');
@@ -2367,7 +2430,7 @@ function renderMarket() {
         <div class="odds">${rars.length ? odds : '<i>Nothing left to find</i>'}</div></div>
         ${rars.length ? `<button class="buy" data-chest="${c.id}" ${gems < c.cost ? 'disabled' : ''}>💎 ${c.cost}</button>` : '<button class="buy owned" disabled>EMPTY</button>'}</div>`;
     }).join('');
-  } else if (mTab === 'skins') {
+  } else if (sec === 'skins') {
     const fams = [['sword', 'Attack'], ...Object.entries(TILE_SKINS).map(([k, f]) => [k, f.label])];
     const card = (fam, id, name, cost, pic, flame) => {
       const key = fam === 'sword' ? id : `${fam}-${id}`, owned = !cost || cos.owned.includes(key);
@@ -2383,7 +2446,7 @@ function renderMarket() {
     body = `<div class="skfam">${fams.map(([k, l]) => `<button data-fam="${k}" class="${skinFam === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="skgrid">${cards.join('')}</div>`;
   } else {
     const st = Object.entries(STARTER.items).map(([k, n]) => `${ITEM_INFO[k].ic}×${n}`).join(' ');
-    body = (meta.starter ? '' : `<div class="offer featured"><div class="ic">🎁</div><div class="tx"><span class="tagline">ONE-TIME</span><b>Starter Pack</b><span>💎 ${STARTER.gems} + ${st}</span></div>
+    body = (meta.starter ? '' : `<div class="offer"><div class="ic">🎁</div><div class="tx"><b>Starter Pack</b><span>💎 ${STARTER.gems} + ${st}</span></div>
         <button class="buy cash" data-starter="1">${STARTER.price}</button></div>`)
       + `<div class="offer"><div class="ic">📺</div><div class="tx"><b>Watch an ad</b><span>+${AD_GEMS} 💎 · ${AD_PER_DAY - meta.ads} left today</span></div>
         <button class="buy cash" data-ad="1" ${meta.ads >= AD_PER_DAY ? 'disabled' : ''}>FREE</button></div>`
@@ -2391,16 +2454,16 @@ function renderMarket() {
         <button class="buy cash" data-gems="${o.id}">${o.price}</button></div>`).join('')
       + `<p class="mnote">Prototype: real-money purchases and ads are stubs. They grant the reward instantly and charge nothing.</p>`;
   }
+  return body + (SHOP_NOTE[sec] || '');
+}
+function renderMarket() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (meta.adDay !== today) { meta.adDay = today; meta.ads = 0; saveMeta(); }
+  const body = SHOP[mTab].parts.map(k => `<h3 class="msec">${SHOP_TITLE[k]}</h3>${shopSection(k)}`).join('');
   const m = $('#market');
-  m.innerHTML = `<div class="mhead"><button class="mback" id="mBack" title="Back (Esc)">←</button><h2>Marketplace</h2><span class="mgems">💎 ${gems}</span></div>
-    <div class="tabs">${[['tiles', 'Tiles'], ['chests', 'Chests'], ['items', 'Items'], ['boosts', 'Boosts'], ['upgrades', 'Upgrades'], ['skins', 'Skins'], ['gems', 'Gems']].map(([k, l]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="offers">${body}</div>
-    ${mTab === 'tiles' ? `<p class="mnote">Stronger tiles are your main progression. Put them in your 👝 Tile Bag from the main menu; spawns are drawn from the bag.<br>Element tiles also merge with a plain Attack tile of the same tier, making a <b>½ element</b> tile at half elemental strength. Weakness hits deal ×3; the opposite element (🔥↔❄️, ⚡↔🐍) deals ×0.5.</p>` : ''}
-    ${mTab === 'chests' ? `<p class="mnote">Chests never give gear you already own. Gear goes to 🎒 Gear on the title screen; tiles go to your 👝 Tile Bag inventory. Odds shift as you collect, since only rarities with gear left can roll.</p>` : ''}
-    ${mTab === 'items' ? `<p class="mnote">Items go into your supplies 📦. In a run, free charges are used first, then supplies, then gems.</p>` : ''}
-    ${mTab === 'boosts' ? `<p class="mnote">Boosts apply to your next run only and are used up when it starts.</p>` : ''}
-    ${mTab === 'upgrades' ? `<p class="mnote">Upgrades are permanent and apply to every run in every world.</p>` : ''}
-    ${mTab === 'skins' ? `<p class="mnote">Skins are cosmetic only. They never change damage.</p>` : ''}`;
+  m.innerHTML = `<div class="mhead"><button class="mback" id="mBack" title="Back (Esc)">←</button><h2>Shop</h2><span class="mgems">💎 ${gems}</span></div>
+    <div class="tabs">${Object.entries(SHOP).map(([k, t]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${t.name}</button>`).join('')}</div>
+    <div class="offers">${body}</div>`;
   $('#mBack').onclick = closeMarket;
   m.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { mTab = b.dataset.tab; renderMarket(); });
   m.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
@@ -2468,6 +2531,8 @@ function openPause() {
   o.innerHTML = `<h2>Paused</h2>
     <p>${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · ${W.name}<br>Room ${RUN.room + 1} of ${ROOMS.length} · ${F.enemy.name}</p>
     <button class="btn" id="pResume">RESUME</button>
+    <button class="btn alt" id="pHow">HOW TO PLAY</button>
+    ${RUN.world === 0 && tut.active() ? '<button class="btn alt" id="pSkip">SKIP TUTORIAL</button>' : ''}
     <button class="btn alt" id="pRestart">RESTART STAGE</button>
     <button class="btn alt" id="pQuit">QUIT TO MAIN MENU</button>
     <button class="btn alt" id="pSound">${sfxLabel()}</button>
@@ -2480,6 +2545,8 @@ function openPause() {
     if (btn.dataset.armed) { act(); return; }
     btn.dataset.armed = 1; btn.textContent = label; btn.classList.remove('alt');
   };
+  $('#pHow').onclick = tut.openHowTo;
+  if ($('#pSkip')) confirmBtn($('#pSkip'), 'TAP AGAIN TO SKIP', () => { tut.skip(); closePause(); hud(); });
   confirmBtn($('#pRestart'), 'TAP AGAIN TO RESTART', () => { closePause(); startRun(RUN.seed, RUN.world, RUN.stage); });
   confirmBtn($('#pQuit'), 'TAP AGAIN TO QUIT', () => {
     closePause(); for (const id of ['#relicPick', '#endScreen']) $(id).classList.add('hidden');
@@ -2498,7 +2565,6 @@ addEventListener('keydown', e => {
   if (onTitle && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepWorld(e.key === 'ArrowLeft' ? -1 : 1); }
   else if (onTitle && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); stepStage(e.key === 'ArrowUp' ? 1 : -1); }
   else if (KEYS[e.key]) { e.preventDefault(); doSwipe(KEYS[e.key]); }
-  else if (e.key === 'z' || e.key === 'Z' || e.key === 'u') undo();
   else if (e.key === 'x' || e.key === 'X') setSmash(!smashMode);
   else if (e.key === ' ') { e.preventDefault(); castBolt(); }
   else if (e.key === 'Escape' && !$('#gearEd').classList.contains('hidden')) closeGear();
@@ -2517,7 +2583,6 @@ addEventListener('pointerup', e => {
   doSwipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
 });
 addEventListener('pointercancel', () => p0 = null);
-$('#undo').onclick = undo;
 $('#itSmash').onclick = () => setSmash(!smashMode);
 $('#itBlades').onclick = () => buyPair('sword');
 $('#itPotions').onclick = () => buyPair('potion');
@@ -2526,7 +2591,7 @@ $('#menuBtn').onclick = () => { if (paused) closePause(); else if (inRun()) open
 $('#muteBtn').onclick = () => { const on = !(audioPref.sfx || audioPref.music); setAudio('sfx', on); setAudio('music', on); };   // quick mute-all
 setAudio('sfx', audioPref.sfx);   // sync the top-bar icon with saved prefs
 
-const params = new URLSearchParams(location.search);
+const params = new URLSearchParams(location.search), DEBUG = params.get('debug') === '1';
 const daily = new Date().toISOString().slice(0, 10);
 const initialSeed = params.get('seed') || ('daily-' + daily);
 $('#titleSeed').textContent = `seed: ${initialSeed}${params.get('seed') ? '' : ' (daily — same board for everyone today)'}`;
@@ -2610,15 +2675,25 @@ function openSettings() {
   o.innerHTML = `<h2>Settings</h2>
     <button class="btn alt" id="sSound">${sfxLabel()}</button>
     <button class="btn alt" id="sMusic">${musicLabel()}</button>
+    <button class="btn alt" id="sHow">HOW TO PLAY</button>
+    <button class="btn alt" id="sReplay">REPLAY TUTORIAL</button>
     <button class="btn" id="sBack">BACK</button>
-    <p class="seed">Debug</p>
-    <button class="btn alt" id="sUnlock">🛠 UNLOCK ALL WORLDS</button>
-    <button class="btn alt" id="sGems">🛠 +1000 GEMS</button>
-    <p class="seed">${$('#titleSeed').textContent}</p>`;
+    <button class="dbgbtn" id="sDebug" aria-expanded="false">Debug</button>
+    <div id="dbgPanel" class="hidden">
+      <button class="btn alt" id="sClear">CLEAR PROGRESS</button>
+      <button class="btn alt" id="sUnlock">UNLOCK ALL STAGES</button>
+      <button class="btn alt" id="sGems">ADD 1000 GEMS</button>
+    </div>`;
   o.classList.remove('hidden');
   audioButtons('s');
-  $('#sUnlock').onclick = () => { prog.unlocked = WORLDS.length - 1; prog.stage = WORLDS.map(() => 2); saveProg(); renderWorldSel(); $('#sUnlock').textContent = '✓ ALL WORLDS UNLOCKED'; };
-  $('#sGems').onclick = () => { setGems(gems + 1000); $('#sGems').textContent = `✓ GEMS: ${gems}`; };
+  $('#sDebug').onclick = e => { const shut = $('#dbgPanel').classList.toggle('hidden'); e.currentTarget.setAttribute('aria-expanded', !shut); if (!shut) $('#dbgPanel').scrollIntoView({ block: 'end' }); };
+  $('#sClear').onclick = e => {                       // wipes every save key except the sound settings, then starts fresh
+    const b = e.currentTarget; if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'TAP AGAIN TO CLEAR'; return; }
+    try { Object.keys(localStorage).filter(k => k.startsWith('dswipe_') && k !== 'dswipe_audio').forEach(k => localStorage.removeItem(k)); } catch (err) {}
+    location.reload();
+  };
+  $('#sUnlock').onclick = e => { prog.unlocked = WORLDS.length - 1; prog.stage = WORLDS.map(() => 2); saveProg(); renderWorldSel(); navLocks(); e.currentTarget.textContent = 'ALL STAGES UNLOCKED'; };
+  $('#sGems').onclick = e => { setGems(gems + 1000); e.currentTarget.textContent = `ADD 1000 GEMS (${gems})`; };
   $('#sBack').onclick = () => o.classList.add('hidden');
 }
 /* ---- bottom tab bar: home (fight) + sub-screens; shown whenever the title screen is up ---- */
@@ -2628,6 +2703,12 @@ const TABS = {
   market:   ['#market',   () => openMarket('tiles'), closeMarket],
   settings: ['#settings', openSettings,            () => $('#settings').classList.add('hidden')],
 };
+/* tabs appear once World 1 has taught what they hold */
+function navLocks() {
+  const shop = tut.shopOpen(), hide = { market: !shop, tiles: !shop, gear: !gear.owned.some(id => GEAR[id] && GEAR[id].slot !== 'tile') };
+  document.querySelectorAll('#titleNav .navbtn').forEach(b => b.classList.toggle('hidden', !!hide[b.dataset.tab]));
+  $('#titleGems').classList.toggle('hidden', !shop); $('#titleBag').classList.toggle('hidden', !shop);
+}
 const curTab = () => Object.keys(TABS).find(k => !$(TABS[k][0]).classList.contains('hidden')) || 'fight';
 function navSync() {
   $('#titleNav').classList.toggle('hidden', $('#title').classList.contains('hidden'));
@@ -2645,12 +2726,12 @@ function goTab(k) {
 document.querySelectorAll('#titleNav .navbtn').forEach(b => b.onclick = () => goTab(b.dataset.tab));
 const navObs = new MutationObserver(navSync);
 for (const id of ['#title', ...Object.values(TABS).map(t => t[0])]) navObs.observe($(id), { attributes: true, attributeFilter: ['class'] });
-navSync();
+navSync(); navLocks();
 $('#skill').onclick = castBolt;
 refreshTitle();
 
 // debug hooks for playtesting / automated checks
-window.DS = { get F() { return F; }, get ROOMS() { return ROOMS; }, move: computeMove, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, undo, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
+window.DS = { get F() { return F; }, get ROOMS() { return ROOMS; }, move: computeMove, get RUN() { return RUN; }, get N() { return N; }, get WALL() { return WALL; }, swipe: doSwipe, skill: castBolt, get bag() { return bag; }, setBag(b) { bag = b; saveBag(); }, get tilesOwned() { return tilesOwned; }, get upg() { return upg; }, get cos() { return cos; }, get prog() { return prog; }, get gear() { return gear; }, setGear(g) { gear = g; saveGear(); }, buyPair, setGems, openMarket, get inv() { return inv; }, get tut() { return tut; }, get boost() { return boost; }, startRun, startFight: r => startFight(r) };
 })();
 </script>
 </body>

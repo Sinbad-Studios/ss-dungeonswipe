@@ -1,0 +1,116 @@
+/* Dungeon Swipe theme: smooth painted-cartoon UI in one brown, loaded after ui.css.
+   Rules: one dark outline colour, brown panels, gold only for the main action and the selected tab.
+   Menus are plain brown. Only the home screen and fights show the world, through --arena, --floor and --home. */
+:root{--ol:#2a1712;--bg:#24150f;--panel:#4b2f27;--panel2:#5f3d31;--main:#f4a92f;--main2:#c9761a;--ink:#2a1306;
+  --bone:#ffeccb;--dim:#d6b79b;--gold:#ffc95a;--torch:#f4a92f;--line:#7a5342;--stone:#3b251e;--stone2:#4b2f27;--stone3:#5f3d31;--menuBg:#2b1a13}
+#app[data-world="0"]{--arena:url(../bg/scene-0.webp);--floor:url(../bg/floor-0.webp);--home:url(../bg/home-0.webp);--wallHi:#6f6153;--wallLo:#3a3029}
+#app[data-world="1"]{--arena:url(../bg/scene-1.webp);--floor:url(../bg/floor-1.webp);--home:url(../bg/home-1.webp);--wallHi:#6d8fa6;--wallLo:#2f4558}
+#app[data-world="2"]{--arena:url(../bg/scene-2.webp);--floor:url(../bg/floor-2.webp);--home:url(../bg/home-2.webp);--wallHi:#6b4a40;--wallLo:#2c1b18}
+#app[data-world="3"]{--arena:url(../bg/scene-3.webp);--floor:url(../bg/floor-3.webp);--home:url(../bg/home-3.webp);--wallHi:#3f8a8a;--wallLo:#173a40}
+#app[data-world="4"]{--arena:url(../bg/scene-4.webp);--floor:url(../bg/floor-4.webp);--home:url(../bg/home-4.webp);--wallHi:#5a7a3a;--wallLo:#22301a}
+#app[data-world="5"]{--arena:url(../bg/scene-5.webp);--floor:url(../bg/floor-5.webp);--home:url(../bg/home-5.webp);--wallHi:#a8803a;--wallLo:#4a3416}
+#app[data-world="6"]{--arena:url(../bg/scene-6.webp);--floor:url(../bg/floor-6.webp);--home:url(../bg/home-6.webp);--wallHi:#7a5a3a;--wallLo:#33241a}
+#app[data-world="7"]{--arena:url(../bg/scene-7.webp);--floor:url(../bg/floor-7.webp);--home:url(../bg/home-7.webp);--wallHi:#8a9ab8;--wallLo:#2e3648}
+#app[data-world="8"]{--arena:url(../bg/scene-8.webp);--floor:url(../bg/floor-8.webp);--home:url(../bg/home-8.webp);--wallHi:#7a4a9a;--wallLo:#2e1a40}
+#app[data-world="9"]{--arena:url(../bg/scene-9.webp);--floor:url(../bg/floor-9.webp);--home:url(../bg/home-9.webp);--wallHi:#5a3a8a;--wallLo:#140c24}
+#app{--floorDim:#0000}
+/* These must stay in this file: url() inside a variable resolves against the stylesheet that uses it. */
+#stage{background:linear-gradient(#000a,#0000 34%,#0000 72%,#0006),var(--arena) center 75%/cover no-repeat,#1d1724}
+#board{background:var(--floor) center/cover,#4a3024}
+html,body{background:var(--bg);image-rendering:auto}
+.overlay,.overlay.market,#settings{background:var(--menuBg)}
+#title{background:linear-gradient(#1c100b40,#1c100b10 45%,#1c100bc0),var(--home) center/cover}
+/* win and lose screens stand in the world just played; the results sit on a card so they read on any scene */
+#endScreen{background:linear-gradient(#1c100b40,#1c100b10 45%,#1c100ba0),var(--home) center/cover,var(--bg);justify-content:safe center;overflow-y:auto;padding:12px 16px}
+#endScreen.lost{background:linear-gradient(#1c100b99,#1c100bb0),var(--home) center/cover,var(--bg)}
+#endScreen .endCard{width:100%;max-width:330px;padding:16px 14px 6px;margin-bottom:8px;border:3px solid var(--ol);border-radius:18px;background:var(--panel);box-shadow:inset 0 2px 0 #ffffff1c,0 4px 0 #0006}
+#endScreen .stats div{background:var(--stone)}
+#splash{background:var(--bg) url(../bg/home-6.webp) center/cover}
+.overlay h1{color:var(--main);text-shadow:0 4px 0 var(--ol)}
+
+/* frames */
+#stage,#board{border:4px solid var(--ol);border-image:none;border-radius:18px;image-rendering:auto;background-clip:border-box;box-shadow:0 4px 0 #0006}
+.cell{background:#0000003d;box-shadow:inset 0 2px 0 #0005}
+.bar{border:2px solid var(--ol);background:#1c100bcc}
+
+/* buttons */
+.btn,.btn.alt,.btn.ad,.iconbtn,.sq,.item,.mback,.tabs button,.skfam button,.buy,.buy.cash,.buy.equip,#wCard .wpill{
+  border:3px solid var(--ol);border-image:none;border-radius:14px;background:var(--panel2);color:var(--bone);
+  box-shadow:inset 0 2px 0 #ffffff26,0 4px 0 var(--ol);filter:none;text-shadow:none;image-rendering:auto}
+.btn{min-width:230px;padding:13px 24px}
+
+.btn:not(.alt):not(.ad),.btn:not(.alt):not(.ad):active,#startBtn{border-image:none;background:linear-gradient(var(--main),var(--main2));color:var(--ink)}
+#startBtn{padding:14px 20px;letter-spacing:.03em}
+#startBtn:not(:disabled){animation:none}
+.btn:active,.btn.alt:active,.btn:not(.alt):not(.ad):active,.iconbtn:active,.sq:active:not(:disabled),.item:active:not(:disabled),.mback:active,.tabs button:active,.buy:active:not(:disabled){
+  border-width:3px;border-image:none;transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff26,0 1px 0 var(--ol)}
+.iconbtn{width:38px;height:36px;font-size:16px;display:grid;place-items:center}
+.tabs button{padding:9px 0;color:var(--bone)}
+.tabs button.on,.skfam button.on,.item.on,#wCard .wpill.on{background:var(--main);color:var(--ink);filter:none;border-image:none;border-color:var(--ol);box-shadow:inset 0 2px 0 #fff6,0 4px 0 var(--ol)}
+.skfam button{padding:8px;box-shadow:none}
+.buy{padding:9px 8px;min-width:78px}
+.buy:disabled{opacity:.55}
+.buy.owned{background:var(--stone);color:var(--dim);border:3px solid var(--ol);border-image:none;box-shadow:none}
+.item{padding:4px 8px}.item:disabled{opacity:.5}
+
+/* panels */
+.card,.offer,.offer.gear,.stats div,.skcard,#wCard{border:3px solid var(--ol);border-image:none;border-radius:16px;background:var(--panel);box-shadow:inset 0 2px 0 #ffffff1c,0 4px 0 #0006;image-rendering:auto}
+.card,.offer,.offer.gear{padding:11px 12px}.stats div{padding:8px 12px}
+.card:hover,.card:focus{border-image:none;border-color:var(--main)}
+.card.loot{box-shadow:inset 0 0 0 2px var(--rc),0 4px 0 #0006}
+.skcard.on{border-color:var(--main);box-shadow:none}
+.mgems,#gems{background:var(--panel);border:3px solid var(--ol);border-radius:12px;color:var(--bone);padding:5px 9px;white-space:nowrap;font-weight:800}
+.titlebar b{color:var(--bone);font-size:15px;background:#2a1712b0;border-radius:10px;padding:4px 12px}
+.mnote{color:var(--dim)}
+.msec{align-self:flex-start;margin:12px 0 0;font:400 24px 'Pirata One',serif;color:var(--bone)}.msec:first-child{margin-top:0}
+
+/* world card */
+#wCard{width:280px;padding:0 0 12px;overflow:hidden}
+#wCard .wtitle{margin:0;padding:10px;border-radius:0;background:var(--panel2);box-shadow:inset 0 -3px 0 var(--ol);text-shadow:none}
+#wCard.locked .wtitle{background:var(--stone)}
+#wCard .wpill.done{color:#9be59b}
+#wCard .wlock{background:url(../icons/lock.svg) center/contain no-repeat;image-rendering:auto;filter:none}
+#worldSel .wArrow,#worldSel .wArrow:active:not(:disabled){background:none!important;filter:none;display:grid;place-items:center}
+#worldSel .wArrow::after{content:'';width:18px;height:18px;border:solid var(--bone);border-width:6px 6px 0 0;border-radius:4px;transform:rotate(45deg);filter:drop-shadow(3px -1px 0 var(--ol))}
+#worldSel #wPrev::after{transform:rotate(225deg)}
+
+/* bottom menu */
+#titleNav{border:0;border-image:none;border-top:4px solid var(--ol);background:var(--panel);image-rendering:auto}
+.navbtn{grid-template-rows:1fr auto;padding:6px 0 7px;font:800 11px Rubik,sans-serif;color:var(--dim)}
+.navbtn + .navbtn::before{display:none}
+.navbtn.on{color:var(--ink)}
+.navbtn.on::after{top:-12px;border:3px solid var(--ol);border-bottom:0;border-image:none;border-radius:16px 16px 0 0;background:var(--main);filter:none}
+.navbtn .ni,.navbtn.fight .ni{width:34px;height:34px;filter:none}
+.navbtn:not(.on) .ni{opacity:1}
+.navbtn.on .ni,.navbtn.on:active .ni{transform:translateY(-5px) scale(1.2)}
+
+/* fight screen */
+#top{height:50px}
+#intent{background:var(--panel);border:3px solid var(--ol);border-radius:14px;width:74px;padding:5px 2px 6px;bottom:8px}
+#intent .ring{width:46px;height:40px;background:none;border:0}
+#intent .lbl{color:var(--bone);font-weight:700;letter-spacing:0;font-size:10px}
+#intent.danger .ring{animation:none}#intent.danger{border-color:#ff6a55}
+#eTraits{background:#2a1712d0;color:var(--bone);border-radius:10px}#eTraits:empty{background:none}
+.you{flex:none;font-weight:800;font-size:14px;color:var(--bone)}
+#hint.coach{border-radius:14px}
+.tile[data-t=junk] .face{background:linear-gradient(160deg,#6b5a50,#3d312b)}
+.rchip{background:var(--panel);border-color:var(--ol)}
+
+/* painted icons inside text */
+.ico{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.36em;margin:0 1px}
+.ico-svg{width:1.3em;height:1.3em;vertical-align:-.3em}
+.offer .ic .ico,.offer .ic .ico-svg{width:40px;height:40px}
+.wtag .ico{width:26px;height:26px}
+.etag{padding:0 2px;background:none}
+#map i .ico-svg{width:12px;height:12px}
+
+/* gear screen */
+.gslot,.gcell{background:var(--panel);border:3px solid var(--rc,var(--line))}
+.gslot.empty{border:2px dashed var(--line)}
+.gcell.worn{background:var(--panel2)}
+.gcell.sel,.gslot.pick{box-shadow:0 0 0 3px var(--main)}
+
+/* settings: small debug toggle */
+.dbgbtn{margin-top:16px;padding:8px 16px;min-height:36px;border:0;background:none;color:var(--dim);font-size:12px;text-decoration:underline}
+#dbgPanel{display:flex;flex-direction:column;align-items:center}
+#settings{justify-content:safe center;overflow-y:auto}
