@@ -1,0 +1,117 @@
+/* Tile Bag and Shop: an icon grid above one detail panel. Loaded after cartoon.css. */
+.overlay.market.gmenu{overflow:hidden;align-items:stretch;text-align:left;padding:12px 0 calc(var(--navH) + 10px + env(safe-area-inset-bottom))}
+.gmenu > *{margin-left:14px;margin-right:14px}
+.gmenu .mhead{width:auto;max-width:none;flex:none;margin-bottom:10px;gap:8px}
+.gmenu .mhead h2{font-size:36px;line-height:1}
+.gmenu .mgems{display:flex;align-items:center;gap:4px;font-size:15px}
+.gmenu .iconbtn{flex:none;font-weight:900}
+.gmenu .tabs{width:auto;max-width:none;flex:none}
+.gmenu .gscroll{flex:1;min-height:0;overflow-y:auto;margin:0 10px;padding:6px 4px 14px;overscroll-behavior:contain}
+.gmenu .gscroll .offers{max-width:none;text-align:left}
+.gmenu .gscroll .buy:not(:disabled):not(.owned):not(.equip){background:linear-gradient(var(--main),var(--main2));color:var(--ink)}
+
+/* the 10 bag slots: two rows on tall screens, one row when space is short */
+.bslots{flex:none;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.bslots button,.bslots i{aspect-ratio:1;min-width:0;border:0;padding:0;background:none;border-radius:8px}
+.bslots i{border:2px dashed var(--line)}
+.bslots .face{border-radius:8px}
+.bslots .lv{font-size:10px;right:3px;top:1px}
+.bslots .pips,.gpanel .art .pips,.icell .pips{display:none}
+.bstate{flex:none;font-size:13px;font-weight:600;color:var(--dim);margin-top:8px;margin-bottom:4px}
+.bstate.warn{color:#ffb0a0}
+@media(min-height:780px){
+  .bslots{grid-template-columns:repeat(5,1fr);gap:8px 10px;padding:0 24px}
+  .bslots .face{border-radius:12px}
+  .bslots .lv{font-size:13px;right:5px;top:2px}
+}
+
+.igrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px}
+.gsect{font:400 22px/1 'Pirata One',serif;margin:14px 0 8px;color:var(--bone)}
+.gsect:first-child{margin-top:0}
+.icell{position:relative;display:block;min-width:0;border:0;padding:0;background:none;text-align:center}
+.art{display:block;position:relative;aspect-ratio:1}
+.icell b{display:block;margin-top:5px;font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icell .n{position:absolute;left:-5px;top:-5px;z-index:2;min-width:22px;height:22px;padding:0 5px;border:2px solid var(--ol);border-radius:11px;background:var(--main);color:var(--ink);font:900 12px/18px Rubik,sans-serif;text-align:center}
+.icell .cost{display:flex;justify-content:center;align-items:center;gap:3px;font:800 12px Rubik,sans-serif;color:var(--dim)}
+.icell .cost img.pic{width:13px;height:13px}
+.icell .none .tile{filter:grayscale(.85) brightness(.55)}
+.icell.sel b{color:var(--main)}
+.icell.sel .art{outline:3px solid var(--main);outline-offset:1px;border-radius:12px}
+.bslots .sel .face{outline:2px solid var(--gold);outline-offset:-2px}
+.apic{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:var(--panel);box-shadow:inset 0 2px 0 #ffffff1c,0 3px 0 #0006}
+.apic img.pic{width:66%;height:66%}
+.apic img[src*=chest-]{width:86%;height:86%}
+
+.overlay.market .gpanel{flex:none;margin:0;min-height:176px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--panel);border-top:4px solid var(--ol);border-radius:20px 20px 0 0}
+.gpanel .what{flex:1;display:flex;gap:12px;align-items:flex-start}
+.gpanel .art{width:58px;height:58px;flex:none}
+.gpanel .apic{background:var(--panel2)}
+.gpanel h3{margin:0 0 3px;font-size:17px;line-height:1.2}
+.gpanel p{margin:0;font-size:14px;line-height:1.35;color:var(--dim)}
+.gpanel .odds{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.gpanel .odds i{font:800 12px Rubik,sans-serif;padding:2px 7px;border-radius:7px;background:#0006;color:var(--rc)}
+.gpanel .act{display:flex;align-items:center;gap:10px;min-height:47px}
+.gpanel .end{margin-left:auto;display:flex;align-items:center;gap:8px;text-align:center;font-size:13px;line-height:1.2;color:var(--dim)}
+.gpanel .end b{display:block;font-size:20px;color:var(--bone)}
+.tiers{display:flex;gap:6px}
+.tiers button,.step{width:44px;height:44px;padding:0;border:3px solid var(--ol);border-radius:12px;background:var(--panel2);color:var(--bone);font-weight:900}
+.tiers .no{background:var(--stone);color:#b08f78}
+.tiers .on{background:var(--main);color:var(--ink)}
+.step{font-size:22px;line-height:1;box-shadow:0 3px 0 var(--ol)}
+.go{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:112px;padding:0 14px;border:3px solid var(--ol);border-radius:14px;background:linear-gradient(var(--main),var(--main2));color:var(--ink);font:900 16px Rubik,sans-serif;box-shadow:inset 0 2px 0 #fff6,0 3px 0 var(--ol)}
+.go img.pic{width:20px;height:20px}
+.go.alt{background:var(--panel2);color:var(--bone);box-shadow:inset 0 2px 0 #ffffff26,0 3px 0 var(--ol)}
+.go:disabled,.step:disabled{background:var(--stone);color:#a5866f;box-shadow:none;cursor:default}
+.go:not(:disabled):active,.step:not(:disabled):active{transform:translateY(2px)}
+.gmenu button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-height:700px){.overlay.market .gpanel{min-height:150px;padding:10px 14px;gap:8px}}
+
+.gsheet{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:#1a0f0bd9}
+.overlay.market .gsheet{margin:0}
+.gsheet > div{max-width:340px;padding:18px;background:var(--panel);border:3px solid var(--ol);border-radius:18px}
+.gsheet p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--bone)}
+.gsheet .go{width:100%;margin-top:10px}
+
+.step ~ .go{min-width:84px;padding:0 10px}
+@media(max-width:380px){.gpanel .act,.gpanel .end{gap:6px}.tiers{gap:4px}.tiers button{width:38px}.step ~ .go{min-width:78px;padding:0 7px;font-size:15px}}
+
+/* opening a gear chest */
+.chx{position:relative;width:180px;height:250px;margin:4px 0 8px;animation:chDrop .4s cubic-bezier(.3,1.4,.6,1) both,chRattle .55s .45s linear}
+.chx .box{position:absolute;z-index:1;left:-15px;bottom:-22px;width:210px;height:210px;transform-origin:50% 85%}
+.chx .box img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0007)}
+.chx .opened,.chx.open .shut{visibility:hidden}
+.chx.open .opened{visibility:visible}
+.chx .prize{position:absolute;z-index:3;left:45px;top:0;width:90px;height:90px;opacity:0;filter:drop-shadow(0 0 14px var(--rc))}
+.chx .pz{width:100%;height:100%;display:grid;place-items:center}
+.chx .pz img.pic{width:90px;height:90px}
+.chx .pz .tile{width:76px;height:76px}
+.chx .rays{position:absolute;left:50%;top:45px;width:300px;height:300px;margin:-150px;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(var(--rc) 0 12deg,#0000 12deg 30deg);-webkit-mask:radial-gradient(#000 10%,#0000 68%);mask:radial-gradient(#000 10%,#0000 68%)}
+.chx.open .box{animation:chPop .45s ease-out both}
+.chx.open .prize{animation:chPrize .8s both}
+.chx.open .rays{animation:chRays .5s .15s both,chSpin 16s linear infinite}
+.chinfo{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;visibility:hidden;opacity:0;position:relative}
+.chinfo .card{width:100%}
+.shown .chinfo{visibility:visible;opacity:1;animation:chInfo .25s ease-out}
+@keyframes chDrop{from{transform:translateY(-240px);opacity:0}}
+@keyframes chRattle{0%,40%,100%{transform:none}8%,56%{transform:rotate(-5deg)}20%,70%{transform:rotate(5deg)}32%,86%{transform:rotate(-3deg)}}
+@keyframes chPop{0%{transform:scale(1.16,.82)}40%{transform:scale(.93,1.1)}70%{transform:scale(1.04,.97)}100%{transform:none}}
+@keyframes chPrize{0%{opacity:1;transform:translateY(115px) scale(.25)}55%{opacity:1;transform:translateY(-14px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes chRays{to{opacity:.4}}
+@keyframes chSpin{to{transform:rotate(1turn)}}
+@keyframes chInfo{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.chx.open .rays{animation:chRays .01s both}}
+/* the × on each tile in the bag: the whole tile is the button */
+.bslots button{position:relative}
+.bslots .x{position:absolute;left:-4px;top:-4px;z-index:2;width:16px;height:16px;border-radius:50%;background:var(--bone);color:#2b1a13;border:2px solid var(--ol);box-sizing:border-box;display:grid;place-items:center;font:900 11px/1 Rubik,sans-serif;pointer-events:none}
+/* copies owned of each tier */
+.tiers button{position:relative}
+.tiers .n{position:absolute;right:-6px;top:-8px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border:2px solid var(--ol);border-radius:10px;background:var(--bone);color:#2b1a13;font:900 11px/16px Rubik,sans-serif}
+.icell .cost{min-height:15px}
+
+/* a tile on its way into the bag */
+.bagfly{position:absolute;z-index:60;pointer-events:none;transform-origin:0 0}
+.bagfly .pips{display:none}
+
+/* skin family buttons: same lettering as the shop tabs above them */
+.gmenu .skfam button{font-weight:800;font-size:12px}

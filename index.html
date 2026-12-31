@@ -299,7 +299,6 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .gsec{width:100%;max-width:400px;text-align:left;font-size:12px;letter-spacing:.08em;color:var(--dim);margin:12px 0 2px}
 .offer.gear{border:1px solid var(--rc)}
 .offer.chest{border-width:2px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 22%,#2e2539),#231b2c)}
-.offer.chest .ic .chestsvg{width:44px;height:44px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--rc) 60%,transparent))}
 .offer .odds{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .offer .odds i{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:#0006;color:var(--rc,var(--dim));border:1px solid color-mix(in srgb,var(--rc,#888) 50%,transparent)}
 .ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px}
@@ -380,19 +379,12 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
 .titlebar b{color:#9be7ff}
 #titleInv,#titleBag,#titleGear{font-size:12px;color:var(--dim);min-height:16px;margin-bottom:4px;max-width:340px}
 .mini .tile{position:relative;left:auto;top:auto;width:100%;height:100%;transform:none}
-.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
-.slot{aspect-ratio:1;border-radius:12px;border:none;padding:0;background:#ffffff08;position:relative}
-.slot.empty{border:2px dashed var(--line);background:transparent}
-.slot .x{position:absolute;top:-6px;left:-6px;width:18px;height:18px;border-radius:50%;background:var(--blood);color:#fff;font-size:11px;font-weight:900;line-height:18px;z-index:3}
 .bagmeta{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:400px;font-size:12px;color:var(--dim);margin-bottom:4px}
 .bagmeta b{color:var(--bone)}
-.bagwarn{color:#ff8b7d;font-weight:800;font-size:12px;min-height:16px;margin:2px 0 8px}
-.offer .add{min-width:44px;font-size:20px;padding:6px 0}
-.mrow{display:flex;gap:8px;margin-top:10px}
-.mrow .btn{min-width:0;font-size:13px;padding:10px 14px}
 </style>
 <link rel="stylesheet" href="ui/ui.css">
 <link rel="stylesheet" href="ui/cartoon.css">
+<link rel="stylesheet" href="ui/menus.css">
 <link rel="stylesheet" href="ui/tutorial.css">
 <script src="tutorial.js"></script>
 <script src="icons.js"></script>
@@ -469,15 +461,15 @@ img.pic,img.tic,.item .ic img,#monster img,.wboss img{image-rendering:auto !impo
     <button class="navbtn" data-tab="market" id="marketBtn" title="Marketplace" aria-label="Marketplace"><i class="ni"></i>Shop</button>
     <button class="navbtn" data-tab="settings" id="settingsBtn" title="Settings" aria-label="Settings"><i class="ni"></i>Settings</button>
   </nav>
-  <div class="overlay market hidden" id="market"></div>
-  <div class="overlay market hidden" id="bagEd"></div>
+  <div class="overlay market gmenu hidden" id="market"></div>
+  <div class="overlay market gmenu hidden" id="bagEd"></div>
   <div class="overlay market hidden" id="gearEd"></div>
   <div class="overlay hidden" id="lootPick"></div>
   <div class="overlay hidden" id="pauseMenu"></div>
   <div class="overlay hidden" id="relicPick"></div>
   <div class="overlay hidden" id="endScreen"></div>
   <div class="overlay hidden" id="traitCard"></div>
-  <div class="overlay hidden" id="howTo"></div>
+  <div class="overlay hidden" id="buyAsk" role="dialog" aria-modal="true" aria-labelledby="buyQ"></div>
 </div>
 <div id="fx"></div>
 
@@ -640,122 +632,73 @@ const GEAR = {
 const WORLDS = [
   { name:'Shrunken Garden', blurb:'Shrunk to bug size in a sunny garden. Every blade of grass is a tower.', art:6, ic:'🐞', gems:{ room:10, boss:30 }, rooms:[
     { enemy:{ name:'Garden Ant', weak:'fire', sprite:'garden-ant', color:'#c83a2a', hp:14, atk:0, cd:Infinity }, layout:['oooo','oooo','oooo','oooo'],
-      types:['attack'], pin:true, tip:'Merge two <b>attack tiles</b> to strike. This ant won\'t fight back.' },
-    { enemy:{ name:'Dew Spider', weak:'ice', sprite:'dew-spider', color:'#5ab04a', hp:24, atk:3, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'It attacks on a countdown. <b>Poison</b> drains 1 HP per swipe: merge a <b>potion</b> to cure.' },
-    { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:32, atk:4, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'Armored: tier-2 attacks and up break through.' },
-    { enemy:{ name:'Wasp Queen', weak:'ice', sprite:'wasp-queen', color:'#e8c03a', hp:40, atk:4, cd:4, abilities:['poison','drain'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'Poisons <b>and</b> drains. Keep a potion close.' },
-    { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:56, atk:6, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'BOSS · Enraged and cursing. Her <b>curse</b> knocks your best attack tile down a tier.' },
+      types:['attack'], pin:true },
+    { enemy:{ name:'Dew Spider', weak:'ice', sprite:'dew-spider', color:'#5ab04a', hp:24, atk:3, cd:3, abilities:['poison'] }, layout:['oooo','oooo','oooo','oooo'] },
+    { enemy:{ name:'Stag Beetle', weak:'fire', sprite:'stag-beetle', color:'#3a4a9a', hp:32, atk:4, cd:4, armored:2 }, layout:['oooo','oooo','oooo','oooo'] },
+    { enemy:{ name:'Wasp Queen', weak:'ice', sprite:'wasp-queen', color:'#e8c03a', hp:40, atk:4, cd:4, abilities:['poison','drain'] }, layout:['oooo','oooo','oooo','oooo'] },
+    { enemy:{ name:'Giant Mantis', weak:'fire', sprite:'giant-mantis', color:'#6ac83a', hp:56, atk:6, cd:5, boss:true, abilities:['enrage','curse'] }, layout:['oooo','oooo','oooo','oooo'] },
   ]},
   { name:'Dungeon Depths', blurb:'Torchlit halls beneath the keep, where slimes and goblins lurk.', art:0, ic:'🏰', gems:{ room:15, boss:45 }, rooms:[
-    { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:24, atk:3, cd:3 },
-      tip:'A new world: roomier 5×5 boards and tougher foes.' },
-    { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 },
-      tip:'It attacks on a countdown. Extra healing becomes <b>overheal</b>.' },
-    { enemy:{ name:'Plague Rat', weak:'storm', sprite:'plague-rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] },
-      tip:'<b>Poison</b> drains 1 HP per swipe. Merge a <b>potion</b> to cure.' },
-    { enemy:{ name:'Hex Witch', weak:'storm', sprite:'hex-witch', color:'#b37ad8', hp:52, atk:5, cd:4, abilities:['curse'] },
-      tip:'Her <b>curse</b> knocks your best attack tile down a tier. Spend big ones fast.' },
-    { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true },
-      tip:'BOSS · <b>Armored</b>: only tier-3 attacks break through.' },
+    { enemy:{ name:'Cave Slime', weak:'fire', sprite:'cave-slime', color:'#6fd46a', hp:24, atk:3, cd:3 } },
+    { enemy:{ name:'Goblin Cutpurse', sprite:'goblin', color:'#94b84a', hp:30, atk:4, cd:3 } },
+    { enemy:{ name:'Plague Rat', weak:'storm', sprite:'plague-rat', color:'#9a8070', hp:40, atk:3, cd:3, abilities:['poison'] } },
+    { enemy:{ name:'Hex Witch', weak:'storm', sprite:'hex-witch', color:'#b37ad8', hp:52, atk:5, cd:4, abilities:['curse'] } },
+    { enemy:{ name:'Iron Golem', weak:'ice', sprite:'iron-golem', color:'#8a96a8', hp:66, atk:8, cd:5, armored:3, boss:true } },
   ]},
   { name:'Frozen Crypt', blurb:'An icy tomb where the dead still walk. Bring fire.', art:1, ic:'❄️', gems:{ room:24, boss:75 }, rooms:[
-    { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
-      tip:'<b>Ice blocks</b> crack when tiles slam into them: 3 hits, or 1 from a fire tile.' },
-    { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] }, layout:['ooioo','ooooo','ioooi','ooooo','ooooo'],
-      tip:'It <b>drains</b>: heals for the damage it deals. Keep overheal up.' },
-    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] }, layout:['ooooo','oiooo','ooooo','oooio','ooioo'],
-      tip:'<b>Enrage</b>: each attack hits 1 harder. End it fast.' },
-    { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] }, layout:['ioooo','ooooo','ooioo','ooooo','oooio'],
-      tip:'Her <b>curse</b> knocks your best attack tile down a tier.' },
-    { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'],
-      tip:'BOSS · Raises a <b>ward</b> on every attack that soaks your hits.' },
+    { enemy:{ name:'Rattling Skeleton', weak:'fire', sprite:'skeleton', color:'#e4e9f0', hp:40, atk:5, cd:3 }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'] },
+    { enemy:{ name:'Wailing Ghost', weak:'storm', sprite:'ghost', color:'#bfe6ff', hp:48, atk:4, cd:3, abilities:['drain'] }, layout:['ooioo','ooooo','ioooi','ooooo','ooooo'] },
+    { enemy:{ name:'Frostbitten Ghoul', weak:'fire', sprite:'ghoul', color:'#8fb7c9', hp:56, atk:4, cd:3, abilities:['enrage'] }, layout:['ooooo','oiooo','ooooo','oooio','ooioo'] },
+    { enemy:{ name:'Ice Witch', weak:'fire', sprite:'ice-witch', color:'#9ad0f0', hp:64, atk:6, cd:4, abilities:['curse'] }, layout:['ioooo','ooooo','ooioo','ooooo','oooio'] },
+    { enemy:{ name:'Lich King', weak:'fire', sprite:'lich-king', color:'#e9eef5', hp:100, atk:9, cd:5, abilities:['ward','curse'], wardAmt:10, boss:true }, layout:['ooooo','oiooo','ooooo','oooio','ooooo'] },
   ]},
   { name:'Ember Forge', blurb:'A volcanic forge of imps and magma. Everything burns.', art:2, ic:'🌋', gems:{ room:36, boss:120 }, rooms:[
-    { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] },
-      tip:'<b>Burn</b>: 2 damage per swipe for 3 swipes. Potions put it out.' },
-    { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 },
-      tip:'<b>Regenerates</b> 2 HP every swipe. Keep the pressure on.' },
-    { enemy:{ name:'Cinder Skeleton', weak:'ice', sprite:'cinder-skeleton', color:'#5a4640', hp:70, atk:6, cd:3, abilities:['enrage'] },
-      tip:'Enraged bones: each attack hits harder.' },
-    { enemy:{ name:'Ash Witch', weak:'storm', sprite:'ash-witch', color:'#c0705a', hp:78, atk:7, cd:4, abilities:['curse','burn'] },
-      tip:'Curses <b>and</b> burns. Save a potion.' },
-    { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true },
-      tip:'BOSS · Armored, burning and enraged. Only tier-3 attacks hurt.' },
+    { enemy:{ name:'Fire Imp', weak:'ice', sprite:'fire-imp', color:'#e8553a', hp:50, atk:5, cd:3, abilities:['burn'] } },
+    { enemy:{ name:'Magma Slime', weak:'ice', sprite:'magma-slime', color:'#ff8a3c', hp:64, atk:6, cd:4, abilities:['regen'], regen:2 } },
+    { enemy:{ name:'Cinder Skeleton', weak:'ice', sprite:'cinder-skeleton', color:'#5a4640', hp:70, atk:6, cd:3, abilities:['enrage'] } },
+    { enemy:{ name:'Ash Witch', weak:'storm', sprite:'ash-witch', color:'#c0705a', hp:78, atk:7, cd:4, abilities:['curse','burn'] } },
+    { enemy:{ name:'Magma Titan', weak:'ice', sprite:'magma-titan', color:'#6a4a44', hp:130, atk:10, cd:5, armored:3, abilities:['burn','enrage'], boss:true } },
   ]},  { name:'Sunken Grotto', blurb:'Drowned ruins where whirlpools swallow anything that drifts in.', art:3, ic:'🌊', gems:{ room:45, boss:150 }, rooms:[
-    { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooow','ooooo','ooooo','ooooo','woooo'],
-      tip:'🌀 <b>Whirlpools</b> swallow the first tile that slides into them each swipe. Feed them junk, keep your best tiles away.' },
-    { enemy:{ name:'Angler Eel', weak:'venom', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','owooo','ooooo','ooowo','ooooo'],
-      tip:'It <b>drains</b> HP. 🌀 Whirlpools eat the front tile that drifts in.' },
-    { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['woooo','ooooo','oowoo','ooooo','ooooo'],
-      tip:'<b>Spiked</b>: every hit that lands costs you 1 HP. Hit big, not often. 🌀 Mind the whirlpools.' },
-    { enemy:{ name:'Siren', weak:'storm', sprite:'siren', color:'#3fb8b0', hp:90, atk:7, cd:4, abilities:['curse'] }, layout:['oowoo','ooooo','ooooo','ooooo','woooo'],
-      tip:'Her <b>curse</b> knocks your best attack tile down a tier. 🌀 Whirlpools swallow drifting tiles.' },
-    { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['wooow','ooooo','ooooo','ooooo','oowoo'],
-      tip:'BOSS · Spiked and enraged. Land few, heavy hits. 🌀 Three whirlpools churn the board.' },
+    { enemy:{ name:'Reef Crab', weak:'storm', sprite:'reef-crab', color:'#e8663a', hp:58, atk:6, cd:3 }, layout:['oooow','ooooo','ooooo','ooooo','woooo'] },
+    { enemy:{ name:'Angler Eel', weak:'venom', sprite:'angler-eel', color:'#2f8f8a', hp:70, atk:6, cd:3, abilities:['drain'] }, layout:['ooooo','owooo','ooooo','ooowo','ooooo'] },
+    { enemy:{ name:'Sea Urchin', weak:'fire', sprite:'sea-urchin', color:'#8a4fc0', hp:80, atk:7, cd:4, abilities:['spikes'] }, layout:['woooo','ooooo','oowoo','ooooo','ooooo'] },
+    { enemy:{ name:'Siren', weak:'storm', sprite:'siren', color:'#3fb8b0', hp:90, atk:7, cd:4, abilities:['curse'] }, layout:['oowoo','ooooo','ooooo','ooooo','woooo'] },
+    { enemy:{ name:'Kraken', weak:'storm', sprite:'kraken', color:'#7a3fa8', hp:150, atk:11, cd:5, boss:true, abilities:['spikes','enrage'] }, layout:['wooow','ooooo','ooooo','ooooo','oowoo'] },
   ]},
   { name:'Rotting Bog', blurb:'A fetid swamp of spores and boulders that never stops growing.', art:4, ic:'🍄', gems:{ room:54, boss:180 }, rooms:[
-    { enemy:{ name:'Bog Toad', weak:'fire', sprite:'bog-toad', color:'#6f8a3a', hp:66, atk:6, cd:3, abilities:['poison'] }, layout:['ooooo','obooo','ooooo','ooobo','ooooo'],
-      tip:'<b>Boulders</b> slide but never merge. Smash them or work around them.' },
-    { enemy:{ name:'Spore Shroom', weak:'venom', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'],
-      tip:'Every 3rd attack it <b>summons a boulder</b> onto the board (never more than 3).' },
-    { enemy:{ name:'Leech Swarm', weak:'venom', sprite:'leech-swarm', color:'#8a2a3a', hp:92, atk:7, cd:3, regen:2, abilities:['drain','regen'] }, layout:['ooooo','ooboo','ooooo','obobo','ooooo'],
-      tip:'Drains you and <b>regenerates</b>. 🐍 Venom stops the regrowth.' },
-    { enemy:{ name:'Swamp Hag', weak:'fire', sprite:'swamp-hag', color:'#5a8a4a', hp:104, atk:8, cd:4, abilities:['curse','summon'] }, layout:['booob','ooooo','ooooo','ooooo','boooo'],
-      tip:'Curses your attack tiles and fills the bog with boulders.' },
-    { enemy:{ name:'Rotting Treant', weak:'venom', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'],
-      tip:'BOSS · Summons boulders and regrows 3 HP a swipe. 🐍 Venom stops the regrowth.' },
+    { enemy:{ name:'Bog Toad', weak:'fire', sprite:'bog-toad', color:'#6f8a3a', hp:66, atk:6, cd:3, abilities:['poison'] }, layout:['ooooo','obooo','ooooo','ooobo','ooooo'] },
+    { enemy:{ name:'Spore Shroom', weak:'venom', sprite:'spore-shroom', color:'#d8443a', hp:80, atk:7, cd:3, abilities:['summon'] }, layout:['booob','ooooo','ooooo','ooooo','ooooo'] },
+    { enemy:{ name:'Leech Swarm', weak:'venom', sprite:'leech-swarm', color:'#8a2a3a', hp:92, atk:7, cd:3, regen:2, abilities:['drain','regen'] }, layout:['ooooo','ooboo','ooooo','obobo','ooooo'] },
+    { enemy:{ name:'Swamp Hag', weak:'fire', sprite:'swamp-hag', color:'#5a8a4a', hp:104, atk:8, cd:4, abilities:['curse','summon'] }, layout:['booob','ooooo','ooooo','ooooo','boooo'] },
+    { enemy:{ name:'Rotting Treant', weak:'venom', sprite:'rot-treant', color:'#4a5a2a', hp:175, atk:12, cd:5, regen:3, boss:true, abilities:['summon','regen'] }, layout:['ooooo','obobo','ooooo','ooboo','ooooo'] },
   ]},
   { name:'Clockwork Citadel', blurb:'A ticking fortress of brass and steam. Time is the wall.', art:5, ic:'⚙️', gems:{ room:63, boss:210 }, rooms:[
-    { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2, abilities:['clockwork'] }, layout:['oooooo','oooooo','oocooo','oooooo','oooooo','oooooo'],
-      tip:'A <b>big 6×6 board</b> with <b>clock blocks</b>: walls that vanish after 3 swipes. Armored: tier-2 attacks and up break through.' },
-    { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn','clockwork'] }, layout:['oooooo','ocoooo','oooooo','oooooo','ooooco','oooooo'],
-      tip:'Steam <b>burns</b>. Its attacks wind new <b>clock blocks</b> onto the board.' },
-    { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage','clockwork'] }, layout:['cooooo','oooooo','ooocoo','oooooo','oooooo','ooooco'],
-      tip:'<b>Enraged</b>, and it jams the board with ticking clock blocks.' },
-    { enemy:{ name:'Tinker Gnome', weak:'venom', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon','clockwork'] }, layout:['oocooo','oooooo','booooo','ooooco','oooooo','oooooo'],
-      tip:'Spiked gadgets and summoned scrap.' },
-    { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage','clockwork'] }, layout:['oooooo','oooooo','oocooo','ooocoo','oooooo','oooooo'],
-      tip:'BOSS · Armored, spiked, enraged, and it winds clock blocks onto the board. Tier-3 attacks only.' },
+    { enemy:{ name:'Cog Beetle', weak:'storm', sprite:'cog-beetle', color:'#c8963a', hp:80, atk:7, cd:3, armored:2, abilities:['clockwork'] }, layout:['oooooo','oooooo','oocooo','oooooo','oooooo','oooooo'] },
+    { enemy:{ name:'Steam Knight', weak:'ice', sprite:'steam-knight', color:'#b8743a', hp:95, atk:7, cd:3, abilities:['burn','clockwork'] }, layout:['oooooo','ocoooo','oooooo','oooooo','ooooco','oooooo'] },
+    { enemy:{ name:'Brass Hound', weak:'storm', sprite:'brass-hound', color:'#d0a050', hp:108, atk:8, cd:3, abilities:['enrage','clockwork'] }, layout:['cooooo','oooooo','ooocoo','oooooo','oooooo','ooooco'] },
+    { enemy:{ name:'Tinker Gnome', weak:'venom', sprite:'tinker-gnome', color:'#8aa04a', hp:120, atk:9, cd:4, abilities:['spikes','summon','clockwork'] }, layout:['oocooo','oooooo','booooo','ooooco','oooooo','oooooo'] },
+    { enemy:{ name:'Clock Colossus', weak:'storm', sprite:'clock-colossus', color:'#b08030', hp:210, atk:13, cd:5, armored:3, boss:true, abilities:['spikes','enrage','clockwork'] }, layout:['oooooo','oooooo','oocooo','ooocoo','oooooo','oooooo'] },
   ]},
   { name:'Storm Spire', blurb:'A spire above the clouds, where hits slip past on the wind.', art:7, ic:'⚡', gems:{ room:81, boss:270 }, rooms:[
-    { enemy:{ name:'Storm Harpy', weak:'ice', sprite:'storm-harpy', color:'#7a9ac8', hp:100, atk:8, cd:3, abilities:['dodge'] }, layout:['ooooo','oxobo','ooooo','oooxo','ooooo'],
-      tip:'<b>Dodges</b> 1 in 5 hits. Arcane Bolt never misses.' },
-    { enemy:{ name:'Cloud Wisp', weak:'venom', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'],
-      tip:'Slippery and it regenerates. 🐍 Venom stops the regrowth.' },
-    { enemy:{ name:'Thunder Hawk', weak:'ice', sprite:'thunder-hawk', color:'#3a8ae8', hp:130, atk:9, cd:3, abilities:['dodge','enrage'] }, layout:['ooooo','ooooo','ooooo','ooooo','ooooo'],
-      tip:'Dodges and gets angrier with every attack.' },
-    { enemy:{ name:'Sky Golem', weak:'venom', sprite:'sky-golem', color:'#d8dce8', hp:145, atk:10, cd:4, wardAmt:12, armored:3, abilities:['ward'] }, layout:['ooxoo','ooooo','ooooo','ooooo','ooxoo'],
-      tip:'Armored and <b>warded</b>. Venom eats through.' },
-    { enemy:{ name:'Tempest Roc', weak:'ice', sprite:'tempest-roc', color:'#2a6ad8', hp:260, atk:14, cd:5, boss:true, abilities:['dodge','enrage','curse'] }, layout:['xooox','ooooo','ooboo','ooooo','ooooo'],
-      tip:'BOSS · Dodging, enraged and cursing.' },
+    { enemy:{ name:'Storm Harpy', weak:'ice', sprite:'storm-harpy', color:'#7a9ac8', hp:100, atk:8, cd:3, abilities:['dodge'] }, layout:['ooooo','oxobo','ooooo','oooxo','ooooo'] },
+    { enemy:{ name:'Cloud Wisp', weak:'venom', sprite:'cloud-wisp', color:'#8a96b0', hp:115, atk:8, cd:3, regen:2, abilities:['dodge','regen'] }, layout:['xoooo','ooooo','ooboo','ooooo','oooox'] },
+    { enemy:{ name:'Thunder Hawk', weak:'ice', sprite:'thunder-hawk', color:'#3a8ae8', hp:130, atk:9, cd:3, abilities:['dodge','enrage'] }, layout:['ooooo','ooooo','ooooo','ooooo','ooooo'] },
+    { enemy:{ name:'Sky Golem', weak:'venom', sprite:'sky-golem', color:'#d8dce8', hp:145, atk:10, cd:4, wardAmt:12, armored:3, abilities:['ward'] }, layout:['ooxoo','ooooo','ooooo','ooooo','ooxoo'] },
+    { enemy:{ name:'Tempest Roc', weak:'ice', sprite:'tempest-roc', color:'#2a6ad8', hp:260, atk:14, cd:5, boss:true, abilities:['dodge','enrage','curse'] }, layout:['xooox','ooooo','ooboo','ooooo','ooooo'] },
   ]},
   { name:'Arcane Library', blurb:'Endless shelves of living books that eat your mana.', art:8, ic:'📚', gems:{ room:90, boss:300 }, rooms:[
-    { enemy:{ name:'Living Tome', weak:'fire', sprite:'living-tome', color:'#8a4ac8', hp:115, atk:8, cd:3, abilities:['manaburn'] }, layout:['oooooo','oxxooo','oooooo','oooooo','ooooxo','oooooo'],
-      tip:'It <b>burns your mana</b> when it attacks. Cast Arcane Bolt early.' },
-    { enemy:{ name:'Ink Blob', weak:'venom', sprite:'ink-blob', color:'#2a2a3a', hp:110, atk:9, cd:4, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'],
-      tip:'Inky regeneration and poison. 🐍 Venom stops the regrowth.' },
-    { enemy:{ name:'Arcane Owl', weak:'storm', sprite:'arcane-owl', color:'#9a6ad8', hp:150, atk:10, cd:4, abilities:['manaburn','dodge'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'],
-      tip:'Burns mana and dodges hits.' },
-    { enemy:{ name:'Spell Mimic', weak:'fire', sprite:'spell-mimic', color:'#a86a3a', hp:165, atk:10, cd:4, abilities:['summon','curse'] }, layout:['booooo','oooooo','ooxooo','oooxoo','oooooo','oooooo'],
-      tip:'Summons boulders and curses your attack tiles.' },
-    { enemy:{ name:'Grand Archivist', weak:'fire', sprite:'grand-archivist', color:'#c8a8f0', hp:300, atk:15, cd:5, wardAmt:15, boss:true, abilities:['manaburn','ward','curse'] }, layout:['oooooo','xxoooo','oooooo','oooooo','ooooxo','oooooo'],
-      tip:'BOSS · Wards, curses and burns mana.' },
+    { enemy:{ name:'Living Tome', weak:'fire', sprite:'living-tome', color:'#8a4ac8', hp:115, atk:8, cd:3, abilities:['manaburn'] }, layout:['oooooo','oxxooo','oooooo','oooooo','ooooxo','oooooo'] },
+    { enemy:{ name:'Ink Blob', weak:'venom', sprite:'ink-blob', color:'#2a2a3a', hp:110, atk:9, cd:4, regen:3, abilities:['regen','poison'] }, layout:['oooooo','oooooo','xxoooo','ooooxo','oooooo','oooooo'] },
+    { enemy:{ name:'Arcane Owl', weak:'storm', sprite:'arcane-owl', color:'#9a6ad8', hp:150, atk:10, cd:4, abilities:['manaburn','dodge'] }, layout:['oooooo','oxooxo','oooooo','oooooo','ooooxo','oooooo'] },
+    { enemy:{ name:'Spell Mimic', weak:'fire', sprite:'spell-mimic', color:'#a86a3a', hp:165, atk:10, cd:4, abilities:['summon','curse'] }, layout:['booooo','oooooo','ooxooo','oooxoo','oooooo','oooooo'] },
+    { enemy:{ name:'Grand Archivist', weak:'fire', sprite:'grand-archivist', color:'#c8a8f0', hp:300, atk:15, cd:5, wardAmt:15, boss:true, abilities:['manaburn','ward','curse'] }, layout:['oooooo','xxoooo','oooooo','oooooo','ooooxo','oooooo'] },
   ]},
   { name:'The Void Throne', blurb:'The edge of everything. The Void bends the board.', art:9, ic:'🌌', gems:{ room:99, boss:330 }, rooms:[
-    { enemy:{ name:'Void Eye', weak:'storm', sprite:'void-eye', color:'#a84ae8', hp:130, atk:9, cd:3, abilities:['curse','manaburn'] }, layout:['oooo','oooo','oooo','oooo'],
-      tip:'The Void bends the board. 4×4 here.' },
-    { enemy:{ name:'Shade Wraith', weak:'ice', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'],
-      tip:'Drains and dodges.' },
-    { enemy:{ name:'Star Jelly', weak:'venom', sprite:'star-jelly', color:'#c87ae8', hp:170, atk:10, cd:4, regen:3, abilities:['spikes','regen'] }, layout:['oooooo','oboobo','oooooo','oooooo','oooobo','oooooo'],
-      tip:'Spiked and regenerating, on a 6×6 full of boulders. 🐍 Venom stops the regrowth.' },
-    { enemy:{ name:'Chaos Knight', weak:'ice', sprite:'chaos-knight', color:'#6a2a8a', hp:190, atk:11, cd:4, armored:3, abilities:['burn','enrage'] }, layout:['ooooo','ooooo','boxob','ooooo','ooooo'],
-      tip:'Armored, burning and enraged.' },
-    { enemy:{ name:'Void Emperor', weak:'fire', sprite:'void-emperor', color:'#e8c84a', hp:380, atk:16, cd:5, wardAmt:15, boss:true, abilities:['ward','summon','dodge','spikes','enrage'] }, layout:['xoooo','ooboo','ooooo','ooooo','oooox'],
-      tip:'FINAL BOSS · Every trick the Void knows.' },
+    { enemy:{ name:'Void Eye', weak:'storm', sprite:'void-eye', color:'#a84ae8', hp:130, atk:9, cd:3, abilities:['curse','manaburn'] }, layout:['oooo','oooo','oooo','oooo'] },
+    { enemy:{ name:'Shade Wraith', weak:'ice', sprite:'shade-wraith', color:'#4a3a6a', hp:150, atk:10, cd:3, abilities:['drain','dodge'] }, layout:['xooox','ooooo','ooooo','ooooo','ooxoo'] },
+    { enemy:{ name:'Star Jelly', weak:'venom', sprite:'star-jelly', color:'#c87ae8', hp:170, atk:10, cd:4, regen:3, abilities:['spikes','regen'] }, layout:['oooooo','oboobo','oooooo','oooooo','oooobo','oooooo'] },
+    { enemy:{ name:'Chaos Knight', weak:'ice', sprite:'chaos-knight', color:'#6a2a8a', hp:190, atk:11, cd:4, armored:3, abilities:['burn','enrage'] }, layout:['ooooo','ooooo','boxob','ooooo','ooooo'] },
+    { enemy:{ name:'Void Emperor', weak:'fire', sprite:'void-emperor', color:'#e8c84a', hp:380, atk:16, cd:5, wardAmt:15, boss:true, abilities:['ward','summon','dodge','spikes','enrage'] }, layout:['xoooo','ooboo','ooooo','ooooo','oooox'] },
   ]},
 ];
 let ROOMS = WORLDS[0].rooms;
@@ -1220,7 +1163,11 @@ function pulseRelic(k) {
   const c = document.querySelector(`.rchip[data-relic="${k}"]`); if (!c) return;
   c.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 #ffd35a' }, { transform: 'scale(1.35)', boxShadow: '0 0 18px #ffd35a' }, { transform: 'scale(1)', boxShadow: '0 2px 6px #0009' }], { duration: 420, easing: 'ease-out' });
 }
-function hint(html, coach = false) { const h = $('#hint'); h.innerHTML = `<span>${html}</span>`; h.classList.toggle('coach', coach); }
+/* the strip above the board: lessons and new mechanics only. With nothing to say it takes no room, and short notices float over the health bar */
+let hintBase = ['', false], hintHold = false, hintT = 0;
+function drawHint(html, coach) { const h = $('#hint'); h.innerHTML = html ? `<span>${html}</span>` : ''; h.classList.toggle('coach', coach); h.classList.toggle('off', !hintBase[0]); }
+function hint(html, coach = false) { clearTimeout(hintT); hintHold = false; hintBase = [html, coach]; drawHint(html, coach); }
+function notice(html, hold = false) { clearTimeout(hintT); hintHold = hold; drawHint(html, false); if (!hold) hintT = setTimeout(() => drawHint(...hintBase), 2500); }
 
 /* ================= FX ================= */
 const fx = $('#fx'), stage = $('#stage'), app = $('#app');
@@ -1346,6 +1293,12 @@ const sfx = {
     }
   },
   whoosh() { noise(.14, .12, 3500); },
+  enter(boss) {   // a heavy door swings and shuts behind you; bosses add a low horn
+    nz(.34, .3, { type: 'bandpass', freq: 260, freqTo: 620, q: 3, attack: .12 });                       // creak of the hinges
+    tone(boss ? 78 : 105, .3, 'sine', .3, 38, .26); nz(.12, .3, { type: 'lowpass', freq: 700, delay: .26 });   // thud
+    if (boss) { tone(73.4, .9, 'sawtooth', .07, null, .42); tone(77.8, .9, 'sawtooth', .06, null, .42); }
+    else tone(392, .16, 'triangle', .05, null, .4), tone(523, .22, 'triangle', .05, null, .5);
+  },
   hit(d, c, el) {
     tone(150, .22, 'sine', .55, 45); noise(.16, .5, 900 + c * 250); tone(420 + c * 90, .07, 'square', .07); if (d >= 12) tone(70, .35, 'sawtooth', .18, 35);
     if (el === 'fire') { nz(.45, .3, { type: 'bandpass', freq: 300, freqTo: 1800, q: .8, attack: .03 }); tone(90, .3, 'sawtooth', .08, 50); }   // flame burst
@@ -1573,7 +1526,7 @@ const MUSIC = [
     },
   },
 ];
-(() => {   // music player: plays the current run's world track only (home screen and menus are silent), honors mute, silent while the tab is hidden
+(() => {   // music player: the current run's world track, or the World 1 track on the splash and home screens; honors mute, silent while the tab is hidden
   const VOL = .34, AHEAD = .2;
   let bus = null, chains = [], out = null, cur = -1, step = 0, loop = 0, next = 0, fadingTo = null;
   const hz = m => 440 * 2 ** ((m - 69) / 12);
@@ -1644,8 +1597,9 @@ const MUSIC = [
     const a = AC;
     if (!a || a.state !== 'running') return;
     if (!bus) setup(a);
-    const want = +(app.dataset.world || 0) % MUSIC.length, now = a.currentTime;
-    if (!audioPref.music || document.hidden || !inRun()) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
+    const logo = $('#sb-splash:not(.out)');                       // stay quiet under the studio logo
+    const want = +(inRun() ? app.dataset.world || 0 : WORLDS[0].art) % MUSIC.length, now = a.currentTime;
+    if (!audioPref.music || document.hidden || logo) { if (cur >= 0) { bus.gain.setTargetAtTime(0, now, .05); cur = -1; } return; }
     if (cur !== want && fadingTo === null) {
       fadingTo = want; bus.gain.cancelScheduledValues(now); bus.gain.setTargetAtTime(0, now, .12);
       setTimeout(() => {
@@ -1660,7 +1614,10 @@ const MUSIC = [
     while (next < now + AHEAD) { playStep(T, next); next += sd; if (++step >= 128) { step = 0; loop++; } }
   }
   setInterval(tick, 40);
-  addEventListener('pointerdown', () => ac(), { once: true });   // unlock audio on the first touch
+  // browsers keep sound off until the player touches the page, and phones only count the end of a touch: keep trying until it runs
+  const EV = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+  const unlock = () => { const a = ac(); if (a) a.resume().then(() => { if (a.state === 'running') EV.forEach(e => removeEventListener(e, unlock, true)); }).catch(() => {}); };
+  EV.forEach(e => addEventListener(e, unlock, true)); unlock();
 })();
 
 /* ================= hits ================= */
@@ -1999,11 +1956,11 @@ function startFight(r) {
   F.next = rollTile(); if (!room.setup) { spawnTile(); spawnTile(); }
   for (const el of els.values()) el.remove(); els.clear();
   buildCells();
-  renderBoard(); renderClocks(); mountMonster(); hud(); showCombo(0);
-  tut.start(room);
+  renderBoard(); renderClocks(); mountMonster(); hud(); showCombo(0); sfx.enter(def.boss);
+  const seen = [...(def.abilities || []), def.armored && 'armored', lay.ice.length && 'ice', lay.boulders.length && 'boulder', lay.clocks.length && 'clock', lay.pools.length && 'pool'].filter(Boolean);
+  tut.start(room, seen);
   const bk = `${RUN.world}-${RUN.stage}`; prog.best[bk] = Math.max(prog.best[bk] || 0, r + 1); saveProg();
   window.Playtest?.progress(r + 1, `world ${RUN.world + 1} stage ${RUN.stage + 1} room ${r + 1}`);
-  const seen = [...(def.abilities || []), def.armored && 'armored', lay.ice.length && 'ice', lay.boulders.length && 'boulder', lay.clocks.length && 'clock', lay.pools.length && 'pool'].filter(Boolean);
   tut.intro(seen).then(() => banner(def.boss ? 'Boss' : r === 0 ? `Stage ${RUN.world + 1}-${RUN.stage + 1}` : `Room ${r + 1}`, r === 0 ? `${WORLDS[RUN.world].name} · ${def.name}` : def.name, r === 0 ? 900 : 600));
 }
 /* gear drops in stage 3 only, once per enemy; never during the tutorial, which only lends a piece */
@@ -2058,14 +2015,43 @@ function gearIcon(id, cls = 'ic') {
   const G = GEAR[id];
   return G.slot === 'tile' ? `<div class="${cls} prev mini">${miniTile(G.tile)}</div>` : `<div class="${cls}">${PIC('gear-' + id)}</div>`;
 }
+/* opening a shop chest: it drops in, rattles, the lid pops and the gear flies out, then its card appears. A tap skips ahead */
+function chestScreen(c, id, worn) {
+  return new Promise(done => {
+    const G = GEAR[id], o = $('#lootPick'), timers = [];
+    o.innerHTML = `<h2>${c.name}</h2>
+      <div class="chx"><i class="rays rar-${G.rar}"></i><div class="box">${PIC('chest-' + c.id, 'shut')}${PIC(`chest-${c.id}-open`, 'opened')}</div><div class="prize rar-${G.rar}">${gearIcon(id, 'pz')}</div></div>
+      <div class="chinfo"><div class="card loot rar-${G.rar}"><div><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${plain(G.desc)}</span></div></div>
+      <p class="lootnote">${lootNote(G, worn)}</p><button class="btn" id="lootOk">CONTINUE</button></div>`;
+    const box = o.querySelector('.chx'), at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const pop = () => {
+      box.classList.add('open');
+      const r = box.getBoundingClientRect(), col = getComputedStyle(box.querySelector('.prize')).getPropertyValue('--rc');
+      sparks(r.left + r.width / 2, r.top + r.height * .55, 26, col, 130); sparks(r.left + r.width / 2, r.top + r.height * .55, 12, '#ffe9a8', 90);
+      tone(220, .18, 'square', .06, 660); [784, 988, 1318, 1568].forEach((f, i) => tone(f, .25, 'triangle', .06, null, .12 + i * .07));
+    };
+    const reveal = () => { if (o.classList.contains('shown')) return; o.classList.add('shown'); $('#lootOk').focus({ preventScroll: true }); };
+    const skip = () => {
+      if (o.classList.contains('shown')) return;
+      timers.forEach(clearTimeout); if (!box.classList.contains('open')) pop();
+      reveal(); o.getAnimations({ subtree: true }).forEach(a => { if (a.effect.getComputedTiming().endTime !== Infinity) a.finish(); });
+    };
+    o.classList.remove('hidden', 'shown'); o.onclick = skip;
+    $('#lootOk').onclick = e => { e.stopPropagation(); o.onclick = null; o.classList.remove('shown'); o.classList.add('hidden'); done(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return skip();
+    at(260, () => tone(110, .12, 'square', .08, 60));
+    [480, 600, 820, 940].forEach(t => at(t, () => tone(150, .05, 'square', .05, 90)));
+    at(1150, pop); at(2000, reveal);
+  });
+}
+const lootNote = (G, worn, lent) => G.slot === 'tile' ? 'Added to your Tile Bag inventory. Put it in your bag from 👝 Tile Bag.'
+  : lent ? 'You are wearing it now. It is on loan until this stage ends.' : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
 function lootScreen(id, worn, from = `${F.enemy.name} dropped`, lent = false) {
   return new Promise(done => {
     const G = GEAR[id], o = $('#lootPick');
-    const note = G.slot === 'tile' ? 'Added to your Tile Bag inventory. Put it in your bag from 👝 Tile Bag.'
-      : lent ? 'You are wearing it now. It is on loan until this stage ends.' : worn ? 'Equipped. It takes effect from your next run.' : 'Your slots are full. Swap it in from 🎒 Gear on the title screen.';
     o.innerHTML = `<h2>Loot!</h2><p>${from}</p>
       <div class="cards"><div class="card loot rar-${G.rar}">${gearIcon(id)}<div><span class="rar">${RARITY[G.rar].name} ${SLOTNAME[G.slot]}</span><b>${G.name}</b><span>${G.desc}</span></div></div></div>
-      <p class="lootnote">${note}</p><button class="btn" id="lootOk">CONTINUE</button>`;
+      <p class="lootnote">${lootNote(G, worn, lent)}</p><button class="btn" id="lootOk">CONTINUE</button>`;
     o.classList.remove('hidden');
     [784, 988, 1318, 1568].forEach((f, i) => tone(f, .25, 'triangle', .06, null, .1 + i * .07));
     $('#lootOk').onclick = () => { o.classList.add('hidden'); done(); };
@@ -2153,7 +2139,7 @@ function setSmash(on) {
   const was = smashMode; smashMode = on; hud();
   if (on) tut.event('arm'); else if (was) tut.event('disarm');
   if (tut.state.step) return;                      // the coach is already saying what to do
-  hint(on ? '<b>Tap a tile</b> to smash it. This does not use a swipe.' : ROOMS[RUN.room].tip || '');
+  if (on) notice('<b>Tap a tile</b> to smash it. This does not use a swipe.', true); else if (hintHold) hint(...hintBase);
 }
 async function smashAt(i) {
   const t = F.grid[i]; if (!t || busy || !tut.allow('smash', i)) return;
@@ -2194,7 +2180,7 @@ function adjPair() {
 }
 function buyPair(type) {
   if (!F || F.over || busy) return;
-  const pairs = adjPair(); if (!pairs) { hint('Needs <b>two empty cells side by side</b>.'); return; }
+  const pairs = adjPair(); if (!pairs) { notice('Needs <b>two empty cells side by side</b>.'); return; }
   if (!tut.allow('pair', type)) return;
   if (!spend(type === 'sword' ? 'blades' : 'potions')) return;
   if (smashMode) setSmash(false);
@@ -2205,8 +2191,8 @@ function buyPair(type) {
 }
 function gemFloat(n) { const r = $('#gems').getBoundingClientRect(); floatText(r.left + r.width / 2, r.bottom + 10, `${n > 0 ? '+' : ''}${n} 💎`, 'gem'); }
 function noGems() {
-  if (!tut.shopOpen()) { hint('None left in this fight.'); tone(160, .15, 'square', .06); return; }
-  const g = $('#gems'); shake(g, 4, 200); hint('Not enough gems. Win fights to earn more.'); tone(160, .15, 'square', .06); }
+  if (!tut.shopOpen()) { notice('None left in this fight.'); tone(160, .15, 'square', .06); return; }
+  const g = $('#gems'); shake(g, 4, 200); notice('Not enough gems. Win fights to earn more.'); tone(160, .15, 'square', .06); }
 
 /* ================= marketplace (main menu) ================= */
 const ITEM_INFO = {
@@ -2241,7 +2227,6 @@ const UPGRADES = [
   { id: 'tempo',  ic: '🥁', name: 'Battle Rhythm',  cost: [200, 400, 650],           desc: l => `Combo bonus per hit +${20 + l * 5}% → +${25 + l * 5}%` },
   { id: 'toolkit',ic: '🧰', name: 'Toolkit',        cost: [450],                   desc: () => '+1 free Smash every fight.' },
 ];
-const CHEST_SVG = '<svg class="chestsvg" viewBox="0 0 32 32"><path d="M4 14h24v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#6b4320"/><path d="M4 14v-3a7 7 0 0 1 7-7h10a7 7 0 0 1 7 7v3z" fill="#8a5a2c"/><path d="M4 14h24v3H4z" fill="var(--rc)"/><path d="M9 4.6V29M23 4.6V29" stroke="var(--rc)" stroke-width="2.4"/><rect x="13" y="12" width="6" height="8" rx="1.5" fill="#f2c14e" stroke="#2a1d10" stroke-width="1"/><circle cx="16" cy="16.5" r="1.2" fill="#2a1d10"/></svg>';
 /* cosmetic weapon skins: change how sword tiles look, nothing else */
 const SK = (inner, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const SKINS = {
@@ -2353,36 +2338,100 @@ function renderGear() {
 }
 function openBag() { renderBag(); $('#bagEd').classList.remove('hidden'); }
 function closeBag() { $('#bagEd').classList.add('hidden'); refreshTitle(); }
-let bagFilter = 'all';
-const tileGroup = t => isAtk(t) ? 'attack' : TYPE[t]?.cat === 'potion' ? 'defense' : 'other';
+/* ---- icon grid + detail panel, shared by the Tile Bag and the Shop. One cell per tile family; tiers are picked in the panel ---- */
+const FAMS = [['sword', 'Attack'], ['fire', 'Fire'], ['ice', 'Ice'], ['storm', 'Storm'], ['venom', 'Venom'], ['vamp', 'Vampire'], ['potion', 'Potion'], ['aegis', 'Aegis'],
+  ['thorn', 'Thorn'], ['herb', 'Herb'], ['stone', 'Stone'], ['mana', 'Mana'], ['wild', 'Wild'], ['bomb', 'Bomb']];
+const ROMAN = ['', 'I', 'II', 'III'];
+const famTiers = t => Object.keys(TILE_KINDS).filter(k => TILE_KINDS[k].t === t).sort((a, b) => TILE_KINDS[a].l - TILE_KINDS[b].l);
+const hasTile = k => TILE_KINDS[k].free || tilesOwned[k] > 0;
+const ownedOf = k => TILE_KINDS[k].free ? 0 : tilesOwned[k] || 0;                         // copies won or bought; free tiles have no limit
+const famOwned = t => { const ks = famTiers(t), n = ks.reduce((a, k) => a + ownedOf(k), 0); return ks.some(k => TILE_KINDS[k].free) ? n ? `Free + ${n}` : 'Free' : n ? `Own ${n}` : ''; };
+const plain = s => s.replace(/(?:[\u{1F300}-\u{1FAFF}]|[⚔⚗⚡❄❤☠✨])\uFE0F?\s?/gu, '');   // the panel already shows the art
+const artTile = k => `<div class="art mini${hasTile(k) ? '' : ' none'}">${miniTile(k)}</div>`;
+const artPic = html => `<div class="art"><span class="apic">${html}</span></div>`;
+const gridCell = (id, art, name, { sel, n, cost } = {}) => `<button class="icell${sel ? ' sel' : ''}" data-pick="${id}" aria-pressed="${!!sel}">${n ? `<span class="n">${n}</span>` : ''}${art}<b>${name}</b>${
+  cost == null ? '' : `<span class="cost">${typeof cost === 'number' ? PIC('gem') + cost : cost}</span>`}</button>`;
+const gridPanel = (art, name, desc, act) => `<section class="gpanel" aria-live="polite"><div class="what">${art}<div><h3>${name}</h3><p>${desc}</p></div></div><div class="act">${act}</div></section>`;
+const buyBtn = (attr, cost) => `<button class="go" ${attr} ${gems < cost ? 'disabled' : ''} aria-label="Buy for ${cost} gems">${PIC('gem')}${cost}</button>`;
+const FOUND = 'Found from enemies<br>and gear chests';
+const tierBtns = k => { const ts = famTiers(TILE_KINDS[k].t); return ts.length < 2 ? '' : `<div class="tiers">${ts.map(x =>
+  `<button data-pick="${x}" class="${x === k ? 'on' : hasTile(x) ? '' : 'no'}" aria-label="Tier ${TILE_KINDS[x].l}" aria-pressed="${x === k}">${ROMAN[TILE_KINDS[x].l]}${ownedOf(x) ? `<span class="n" aria-label="own ${ownedOf(x)}">${ownedOf(x)}</span>` : ''}</button>`).join('')}</div>`; };
+function gridHTML(o, html) {   // redraw, keeping the scroll position and keyboard focus
+  const top = o.querySelector('.gscroll')?.scrollTop || 0, a = o.contains(document.activeElement) ? document.activeElement : null;
+  const key = a && (a.id ? '#' + a.id : a.dataset.pick ? `${a.classList.contains('icell') ? '.icell' : a.closest('.tiers') ? '.tiers' : '.bslots'}${a.classList.contains('icell') ? '' : ' '}[data-pick="${a.dataset.pick}"]` : '');
+  o.innerHTML = html;
+  o.querySelector('.gscroll').scrollTop = top;
+  if (key) o.querySelector(key)?.focus({ preventScroll: true });
+}
+function gridSheet(o, html) {
+  const d = document.createElement('div'); d.className = 'gsheet';
+  d.innerHTML = `<div role="dialog" aria-modal="true">${html}<button class="go" data-ok="1">Close</button></div>`;
+  d.onclick = e => { if (e.target === d || e.target.closest('[data-ok]')) d.remove(); };
+  o.append(d); d.querySelector('[data-ok]').focus(); return d;
+}
+function buyTile(k) {   // returns true if paid; the new tile goes straight into the bag when there is room
+  const K = TILE_KINDS[k]; if (!K.cost || gems < K.cost) return false;
+  setGems(gems - K.cost); tilesOwned[k] = (tilesOwned[k] || 0) + 1; saveTiles();
+  if (canAdd(k)) { bag.push(k); saveBag(); }
+  return true;
+}
+let bagPick = 'sword1';
+/* put one copy in the bag: the tile flies from `from` (a box on screen) into its slot. If it cannot go in, the reason shakes */
+function bagAdd(k, from) {
+  const o = $('#bagEd'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canAdd(k)) {
+    tone(160, .12, 'square', .05); const full = bag.length >= BAG_SIZE;
+    for (const el of [full ? o.querySelector('.bslots') : null, full ? o.querySelector('.bstate') : o.querySelector('.gpanel .act')]) if (el && !calm) el.animate([0, -6, 6, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), 260);
+    return;
+  }
+  bag.push(k); saveBag(); tone(600, .06, 'triangle', .06); renderBag();
+  const slot = o.querySelectorAll('.bslots button')[bag.length - 1]; if (!slot || !from || calm) return;
+  const a = app.getBoundingClientRect(), to = slot.getBoundingClientRect(), g = document.createElement('div'), T = 300;
+  g.className = 'mini bagfly'; g.innerHTML = miniTile(k);
+  Object.assign(g.style, { left: from.left - a.left + 'px', top: from.top - a.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+  const dx = to.left - from.left, dy = to.top - from.top, z = to.width / from.width;
+  app.append(g);
+  g.animate([{ transform: 'none' }, { transform: `translate(${dx * .45}px,${dy * .6 - 24}px) scale(${(1 + z) / 2 + .15})`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(${z})` }], { duration: T, easing: 'ease-in-out' }).onfinish = () => { g.remove(); tone(880, .07, 'triangle', .05); };
+  slot.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(.6)', offset: .58 }, { opacity: 1, transform: 'scale(1.22)', offset: .78 }, { opacity: 1, transform: 'none' }], { duration: T / .58 });
+}
+let bagTap = { k: null, t: 0 };
 function renderBag() {
-  const o = $('#bagEd');
+  const o = $('#bagEd'), k = bagPick, K = TILE_KINDS[k], left = BAG_SIZE - bag.length;
   const slots = Array.from({ length: BAG_SIZE }, (_, i) => bag[i]
-    ? `<button class="slot mini" data-rm="${i}" title="Remove ${TILE_KINDS[bag[i]].name}">${miniTile(bag[i])}<span class="x">×</span></button>`
-    : `<div class="slot empty"></div>`).join('');
-  const counts = { attack: 0, potion: 0, mana: 0, wild: 0, bomb: 0 }; for (const k of bag) counts[TYPE[TILE_KINDS[k].t].cat]++;
-  const warn = bag.length < BAG_SIZE ? `Fill all ${BAG_SIZE} slots to start a run.` : bagSwords() < 2 ? 'Needs at least 2 attack tiles.' : '';
-  const rows = Object.entries(TILE_KINDS).filter(([k, K]) => (!K.dropOnly || tilesOwned[k] > 0) && (bagFilter === 'all' || tileGroup(K.t) === bagFilter)).map(([k, K]) => {
-    const owned = K.free ? '∞' : (tilesOwned[k] || 0), left = K.free ? '∞' : (tilesOwned[k] || 0) - inBag(k);
-    const btn = !K.free && !(tilesOwned[k] > 0) ? `<button class="buy" data-goto="1">SHOP</button>` : `<button class="buy add" data-add="${k}" ${canAdd(k) ? '' : 'disabled'} title="Add to bag">+</button>`;
-    return `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>In bag ${inBag(k)} · owned ${owned}${K.free ? '' : ` · spare ${left}`}</em></div>${btn}</div>`;
+    ? `<button class="mini${bag[i] === k ? ' sel' : ''}" data-rm="${i}" aria-label="Remove ${TILE_KINDS[bag[i]].name}">${miniTile(bag[i])}<span class="x" aria-hidden="true">×</span></button>` : '<i></i>').join('');
+  const warn = left ? `Add ${left} more tile${left > 1 ? 's' : ''} to start a run.` : bagSwords() < 2 ? 'Needs at least 2 attack tiles.' : '';
+  const cells = FAMS.filter(([t]) => t !== 'vamp' || hasTile('vamp1')).map(([t, name]) => {
+    const show = K.t === t ? k : famTiers(t).filter(hasTile).pop() || famTiers(t)[0];
+    return gridCell(show, artTile(show), name, { sel: K.t === t, n: bag.filter(x => TILE_KINDS[x].t === t).length, cost: famOwned(t) });
   }).join('');
-  o.innerHTML = `<div class="mhead"><button class="mback" id="bBack" title="Back (Esc)">←</button><h2>Tile Bag</h2><span class="mgems">${bag.length}/${BAG_SIZE}</span></div>
-    <div class="bagmeta"><span>Spawns are drawn from these ${BAG_SIZE} tiles, reshuffled when the bag runs out.</span></div>
-    <div class="slots">${slots}</div>
-    <div class="bagmeta"><span>⚔️ <b>${counts.attack}</b> · 🧪 <b>${counts.potion}</b> · 💠 <b>${counts.mana}</b> · 🃏 <b>${counts.wild}</b> · 💣 <b>${counts.bomb}</b></span><span>Tap a slot to remove it</span></div>
-    <div class="bagwarn">${warn}</div>
-    <div class="tabs">${[['all', 'All'], ['attack', '⚔️ Attack'], ['defense', '🛡️ Defense'], ['other', 'Others']].map(([k, l]) => `<button data-bf="${k}" class="${bagFilter === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="offers">${rows}</div>
-    <div class="mrow"><button class="btn alt" id="bFill">Fill with Attack I</button><button class="btn alt" id="bReset">Reset to starter</button></div>`;
-  $('#bBack').onclick = closeBag;
-  o.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bagFilter = b.dataset.bf; tone(500, .04, 'triangle', .05); renderBag(); });
-  o.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { bag.splice(+b.dataset.rm, 1); saveBag(); tone(300, .06, 'triangle', .06); renderBag(); });
-  o.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const k = b.dataset.add; if (!canAdd(k)) return; bag.push(k); saveBag(); tone(600, .06, 'triangle', .06); renderBag(); });
-  o.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { closeBag(); openMarket('tiles'); });
-  $('#bFill').onclick = () => { while (bag.length < BAG_SIZE) bag.push('sword1'); saveBag(); renderBag(); };
-  $('#bReset').onclick = () => { bag = DEFAULT_BAG.filter((k, i, a) => TILE_KINDS[k].free || a.slice(0, i + 1).filter(x => x === k).length <= (tilesOwned[k] || 0));
-    while (bag.length < BAG_SIZE) bag.push('sword1'); saveBag(); renderBag(); };
+  // once every owned copy is in the bag, + turns into a button that buys another
+  const act = hasTile(k)
+    ? `<button class="step" id="bLess" aria-label="Remove one from bag" ${inBag(k) ? '' : 'disabled'}>−</button><span><b>${inBag(k)}${K.free ? '' : `/${tilesOwned[k]}`}</b>in bag</span>${K.cost && inBag(k) >= tilesOwned[k] ? buyBtn('id="bBuy"', K.cost) : `<button class="step" id="bMore" aria-label="Add one to bag" ${canAdd(k) ? '' : 'disabled'}>+</button>`}`
+    : K.dropOnly ? FOUND : buyBtn('id="bBuy"', K.cost);
+  gridHTML(o, `<div class="mhead"><h2>Tile Bag</h2><button class="iconbtn" id="bMenu" aria-label="Bag options">⋯</button><button class="iconbtn" id="bInfo" aria-label="How it works">i</button><span class="mgems">${bag.length}/${BAG_SIZE}</span></div>
+    <div class="bslots">${slots}</div>
+    <div class="bstate${warn ? ' warn' : ''}">${warn || 'Bag full. Remove a tile to swap in another.'}</div>
+    <div class="gscroll"><div class="igrid">${cells}</div></div>
+    ${gridPanel(artTile(k), K.name, plain(K.desc) + (K.free || !hasTile(k) ? '' : ` You own ${tilesOwned[k]}.`), `${tierBtns(k)}<div class="end">${act}</div>`)}`);
+  o.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+    const id = b.dataset.pick, now = performance.now(), cell = b.classList.contains('icell');
+    // second quick tap on the same tile in the list puts it in the bag (the first tap redraws the list, so dblclick never fires)
+    if (cell && bagTap.k === id && now - bagTap.t < 350) { bagTap.k = null; bagAdd(id, b.querySelector('.art').getBoundingClientRect()); return; }
+    bagTap = { k: cell ? id : null, t: now }; bagPick = id; tone(500, .04, 'triangle', .05); renderBag();
+  });
+  const on = (id, fn) => { const b = $(id); if (b) b.onclick = () => fn(b); };
+  // tap a tile in the bag to take it out; it stays selected below, so + puts it back
+  o.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { bagPick = bag.splice(+b.dataset.rm, 1)[0]; saveBag(); tone(300, .06, 'triangle', .06); renderBag(); });
+  on('#bLess', () => { const i = bag.lastIndexOf(k); if (i < 0) return; bag.splice(i, 1); saveBag(); tone(300, .06, 'triangle', .06); renderBag(); });
+  on('#bMore', () => bagAdd(k, o.querySelector('.gpanel .art').getBoundingClientRect()));
+  on('#bBuy', b => { if (buyTile(k)) purchased(b, `+1 ${K.name}`, renderBag); });
+  on('#bInfo', () => gridSheet(o, `<p>New tiles on the board are drawn from these ${BAG_SIZE}. When the bag runs out, it reshuffles.</p><p>Tap a tile in your bag to remove it.</p><p>The yellow number is how many are in your bag. “Own” is how many you have won or bought.</p><p>Tap a tile in the list to read about it. Double tap it to put it in your bag, or use − and +.</p>`));
+  on('#bMenu', () => {
+    const d = gridSheet(o, `<button class="go alt" id="bFill" ${left ? '' : 'disabled'}>Fill with Attack I</button><button class="go alt" id="bReset">Reset to starter</button>`);
+    const fill = () => { while (bag.length < BAG_SIZE) bag.push('sword1'); saveBag(); d.remove(); renderBag(); };
+    $('#bFill').onclick = fill;
+    $('#bReset').onclick = () => { bag = DEFAULT_BAG.filter((k, i, a) => TILE_KINDS[k].free || a.slice(0, i + 1).filter(x => x === k).length <= (tilesOwned[k] || 0)); fill(); };
+  });
 }
 function showTitle() {
   F = null; showCombo(0); tut.stop(); navLocks();
@@ -2391,46 +2440,54 @@ function showTitle() {
 }
 function openMarket(tab = mTab) { mTab = tab; renderMarket(); $('#market').classList.remove('hidden'); }
 function closeMarket() { $('#market').classList.add('hidden'); refreshTitle(); }
-/* the shop: three tabs, each made of sections */
-const SHOP = { tiles: { name: 'Tiles', parts: ['tiles', 'chests'] }, supplies: { name: 'Supplies', parts: ['items', 'boosts', 'upgrades'] }, extras: { name: 'Extras', parts: ['skins', 'gems'] } };
-const SHOP_TITLE = { tiles: 'Tiles', chests: 'Gear chests', items: 'Items', boosts: 'Next run', upgrades: 'Permanent upgrades', skins: 'Skins', gems: 'Gems' };
-const SHOP_NOTE = {
-  tiles: `<p class="mnote">Stronger tiles are your main progression. Put them in your 👝 Tile Bag from the main menu; spawns are drawn from the bag.<br>Element tiles also merge with a plain Attack tile of the same tier, making a <b>½ element</b> tile at half elemental strength. Weakness hits deal ×3; the opposite element (🔥↔❄️, ⚡↔🐍) deals ×0.5.</p>`,
-  chests: `<p class="mnote">Chests never give gear you already own. Gear goes to 🎒 Gear on the title screen; tiles go to your 👝 Tile Bag inventory. Odds shift as you collect, since only rarities with gear left can roll.</p>`,
-  items: `<p class="mnote">Items are kept until you use them. In a run, free charges are used first, then supplies, then gems.</p>`,
-  boosts: `<p class="mnote">Boosts apply to your next run only and are used up when it starts.</p>`,
-  upgrades: `<p class="mnote">Upgrades are permanent and apply to every run in every world.</p>`,
-  skins: `<p class="mnote">Skins are cosmetic only. They never change damage.</p>`,
+/* the shop: Tiles and Supplies are grids with a detail panel; Skins and Gems keep their own lists */
+const SHOP = { tiles: 'Tiles', supplies: 'Supplies', skins: 'Skins', gems: 'Gems' };
+const SHOP_INFO = {
+  tiles: `<p>Tiles you buy go into your Tile Bag if there is room.</p><p>Element tiles also merge with a plain Attack tile of the same tier, at half elemental strength.</p><p>Hitting a weakness deals ×3. The opposite element deals ×0.5: Fire and Ice, Storm and Venom.</p><p>Chests never give gear you already own, so their odds shift as you collect.</p>`,
+  supplies: `<p>Items are kept until you use them. In a run, free charges are used first, then items you own, then gems.</p><p>Next run boosts are used up when your next run starts.</p><p>Upgrades are permanent and apply in every world.</p>`,
+  skins: `<p>Skins are cosmetic only. They never change damage.</p>`,
 };
+const SHOP_ART = { ration: ['Ration', 'skin-potion-apple'], elixir: ['Elixir', 'skin-potion-tea'], map: ['Map', 'map'], whet: ['Whetstone', 'relic-whetstone'],
+  sharp: ['Edge', 'tile-sword'], vigor: ['Vigor', 'skin-potion-heart'], brew: ['Brewing', 'relic-alchemist'], tempo: ['Rhythm', 'relic-drum'], toolkit: ['Toolkit', 'skin-hammer'] };
+const itemArt = o => artPic(PIC(ITEM_INFO[o.item].pic || 'skin-potion-heart'));
+const shopArt = id => artPic(PIC(SHOP_ART[id][1]));
+const chestArt = c => artPic(PIC('chest-' + c.id));
+const shopPick = { tiles: 'sword2', supplies: 'item:smash3' };
+function shopTiles() {
+  const p = shopPick.tiles, c = CHESTS.find(c => 'chest:' + c.id === p), K = TILE_KINDS[p];
+  const lit = k => `<div class="art mini">${miniTile(k)}</div>`;
+  const cells = FAMS.filter(([t]) => famTiers(t).some(k => TILE_KINDS[k].cost)).map(([t, name]) => {
+    const sold = famTiers(t).filter(k => TILE_KINDS[k].cost), sel = !c && K.t === t, k = sel ? p : sold.find(k => !tilesOwned[k]) || sold[sold.length - 1];
+    return gridCell(k, lit(k), name, { sel, cost: TILE_KINDS[k].cost ?? (TILE_KINDS[k].free ? 'Free' : 'Found') });
+  }).join('');
+  const rolls = c => gearRars(c.col, c.strict).rars;
+  const chests = CHESTS.map(x => gridCell('chest:' + x.id, chestArt(x), RARITY[x.id].name, { sel: x === c, cost: rolls(x).length ? x.cost : 'Empty' })).join('');
+  let panel;
+  if (c) {
+    const rars = rolls(c), tot = rars.reduce((n, r) => n + RARITY[r].w[c.col], 0);
+    const odds = rars.map(r => `<i class="rar-${r}">${RARITY[r].name} ${Math.round(RARITY[r].w[c.col] / tot * 100)}%</i>`).join('');
+    panel = gridPanel(chestArt(c), c.name, `${rars.length ? c.desc : 'Nothing left to find.'}${odds ? `<span class="odds">${odds}</span>` : ''}`, `<div class="end">${rars.length ? buyBtn(`data-chest="${c.id}"`, c.cost) : 'Empty'}</div>`);
+  } else panel = gridPanel(lit(p), K.name, plain(K.desc) + (K.free ? '' : ` You own ${tilesOwned[p] || 0}.`), `${tierBtns(p)}<div class="end">${K.free ? 'Free, no limit' : K.dropOnly ? FOUND : buyBtn(`data-tile="${p}"`, K.cost)}</div>`);
+  return `<div class="gscroll"><div class="igrid">${cells}</div><h3 class="gsect">Gear chests</h3><div class="igrid">${chests}</div></div>${panel}`;
+}
+function shopSupplies() {
+  const [kind, id] = shopPick.supplies.split(':'), sec = (name, html) => `<h3 class="gsect">${name}</h3><div class="igrid">${html}</div>`;
+  const body = sec('Items', MARKET.items.map(o => gridCell('item:' + o.id, itemArt(o), ITEM_INFO[o.item].name, { sel: id === o.id, n: inv[o.item], cost: o.cost })).join(''))
+    + sec('Next run', MARKET.boosts.map(o => gridCell('boost:' + o.id, shopArt(o.id), SHOP_ART[o.id][0], { sel: id === o.id, cost: boost[o.id] ? 'Ready' : o.cost })).join(''))
+    + sec('Permanent upgrades', UPGRADES.map(u => gridCell('up:' + u.id, shopArt(u.id), SHOP_ART[u.id][0], { sel: id === u.id, cost: u.cost[upg[u.id]] ?? 'Max' })).join(''));
+  let panel;
+  if (kind === 'item') { const o = MARKET.items.find(x => x.id === id); panel = gridPanel(itemArt(o), `${ITEM_INFO[o.item].name} ×${o.qty}`, `${o.desc} You own ${inv[o.item]}.`, `<div class="end">${buyBtn(`data-buy="${id}"`, o.cost)}</div>`); }
+  else if (kind === 'boost') { const o = MARKET.boosts.find(x => x.id === id); panel = gridPanel(shopArt(id), o.name, o.desc, `<div class="end">${boost[id] ? 'Ready for your next run' : buyBtn(`data-boost="${id}"`, o.cost)}</div>`); }
+  else {
+    const u = UPGRADES.find(x => x.id === id), lv = upg[id], max = u.cost.length, done = lv >= max;
+    const desc = !done ? u.desc(lv) : max > 1 ? `${u.desc(lv - 1).replace(/\+\S+ → /, '')} (max)` : u.desc(lv);
+    panel = gridPanel(shopArt(id), u.name, desc, `<div class="pips2" role="img" aria-label="Level ${lv} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div><div class="end">${done ? 'Fully upgraded' : buyBtn(`data-upg="${id}"`, u.cost[lv])}</div>`);
+  }
+  return `<div class="gscroll">${body}</div>${panel}`;
+}
 function shopSection(sec) {
   let body = '';
-  if (sec === 'tiles') {
-    body = Object.entries(TILE_KINDS).filter(([, K]) => !K.free && !K.dropOnly).map(([k, K]) =>
-      `<div class="offer"><div class="prev mini">${miniTile(k)}</div><div class="tx"><b>${K.name}</b><span>${K.desc}</span><em>Owned ${tilesOwned[k] || 0} · in bag ${inBag(k)}</em></div>
-        <button class="buy" data-tile="${k}" ${gems < K.cost ? 'disabled' : ''}>💎 ${K.cost}</button></div>`).join('');
-  } else if (sec === 'items') {
-    body = MARKET.items.map(o => { const I = ITEM_INFO[o.item];
-      return `<div class="offer"><div class="ic">${I.pic ? PIC(I.pic) : I.ic}</div><div class="tx"><b>${I.name} ×${o.qty}</b><span>${o.desc}</span>
-        <em>Owned ${inv[o.item]}</em></div>
-        <button class="buy" data-buy="${o.id}" ${gems < o.cost ? 'disabled' : ''}>💎 ${o.cost}</button></div>`; }).join('');
-  } else if (sec === 'boosts') {
-    body = MARKET.boosts.map(o => `<div class="offer"><div class="ic">${o.ic}</div><div class="tx"><b>${o.name}</b><span>${o.desc}</span>${boost[o.id] ? '<em>Ready for next run</em>' : ''}</div>
-        ${boost[o.id] ? '<button class="buy owned" disabled>READY</button>' : `<button class="buy" data-boost="${o.id}" ${gems < o.cost ? 'disabled' : ''}>💎 ${o.cost}</button>`}</div>`).join('');
-  } else if (sec === 'upgrades') {
-    body = UPGRADES.map(u => { const lv = upg[u.id], max = u.cost.length, done = lv >= max, c = u.cost[lv];
-      return `<div class="offer${u.id === 'forged' ? ' featured' : ''}"><div class="ic">${u.ic}</div><div class="tx">${u.id === 'forged' ? '<span class="tagline">MAJOR</span>' : ''}<b>${u.name}</b>
-        <span>${done ? (max > 1 ? u.desc(lv - 1).split('→')[1].trim() + ' (max)' : u.desc(lv) + ' ✔') : u.desc(lv)}</span>
-        <div class="pips2">${Array.from({ length: max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
-        ${done ? '<button class="buy owned" disabled>MAX</button>' : `<button class="buy" data-upg="${u.id}" ${gems < c ? 'disabled' : ''}>💎 ${c}</button>`}</div>`; }).join('');
-  } else if (sec === 'chests') {
-    body = CHESTS.map(c => {
-      const { rars } = gearRars(c.col, c.strict), tot = rars.reduce((n, r) => n + RARITY[r].w[c.col], 0);
-      const odds = rars.map(r => `<i class="rar-${r}">${RARITY[r].name} ${Math.round(RARITY[r].w[c.col] / tot * 100)}%</i>`).join('');
-      return `<div class="offer gear chest rar-${c.id}"><div class="ic">${CHEST_SVG}</div><div class="tx"><b>${c.name}</b><span>${c.desc}</span>
-        <div class="odds">${rars.length ? odds : '<i>Nothing left to find</i>'}</div></div>
-        ${rars.length ? `<button class="buy" data-chest="${c.id}" ${gems < c.cost ? 'disabled' : ''}>💎 ${c.cost}</button>` : '<button class="buy owned" disabled>EMPTY</button>'}</div>`;
-    }).join('');
-  } else if (sec === 'skins') {
+  if (sec === 'skins') {
     const fams = [['sword', 'Attack'], ...Object.entries(TILE_SKINS).map(([k, f]) => [k, f.label])];
     const card = (fam, id, name, cost, pic, flame) => {
       const key = fam === 'sword' ? id : `${fam}-${id}`, owned = !cost || cos.owned.includes(key);
@@ -2454,18 +2511,21 @@ function shopSection(sec) {
         <button class="buy cash" data-gems="${o.id}">${o.price}</button></div>`).join('')
       + `<p class="mnote">Prototype: real-money purchases and ads are stubs. They grant the reward instantly and charge nothing.</p>`;
   }
-  return body + (SHOP_NOTE[sec] || '');
+  return body;
 }
 function renderMarket() {
   const today = new Date().toISOString().slice(0, 10);
   if (meta.adDay !== today) { meta.adDay = today; meta.ads = 0; saveMeta(); }
-  const body = SHOP[mTab].parts.map(k => `<h3 class="msec">${SHOP_TITLE[k]}</h3>${shopSection(k)}`).join('');
   const m = $('#market');
-  m.innerHTML = `<div class="mhead"><button class="mback" id="mBack" title="Back (Esc)">←</button><h2>Shop</h2><span class="mgems">💎 ${gems}</span></div>
-    <div class="tabs">${Object.entries(SHOP).map(([k, t]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${t.name}</button>`).join('')}</div>
-    <div class="offers">${body}</div>`;
-  $('#mBack').onclick = closeMarket;
-  m.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { mTab = b.dataset.tab; renderMarket(); });
+  const body = mTab === 'tiles' ? shopTiles() : mTab === 'supplies' ? shopSupplies()
+    : `<div class="gscroll"><div class="offers">${shopSection(mTab)}</div></div>`;
+  gridHTML(m, `<div class="mhead"><h2>Shop</h2>${SHOP_INFO[mTab] ? '<button class="iconbtn" id="mInfo" aria-label="How it works">i</button>' : ''}<span class="mgems">${PIC('gem')}${gems}</span></div>
+    <div class="tabs">${Object.entries(SHOP).map(([k, name]) => `<button data-tab="${k}" class="${mTab === k ? 'on' : ''}">${name}</button>`).join('')}</div>
+    ${body}`);
+  if (SHOP_INFO[mTab]) $('#mInfo').onclick = () => gridSheet(m, SHOP_INFO[mTab]);
+  m.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { shopPick[mTab] = b.dataset.pick; tone(500, .04, 'triangle', .05); renderMarket(); });
+  m.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (mTab === b.dataset.tab) return; mTab = b.dataset.tab; tone(420 + Object.keys(SHOP).indexOf(mTab) * 60, .05, 'triangle', .05);   // same click as the bottom menu
+    renderMarket(); m.querySelector('.gscroll').scrollTop = 0; });
   m.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
     const o = MARKET.items.find(x => x.id === b.dataset.buy); if (gems < o.cost) return;
     setGems(gems - o.cost); inv[o.item] += o.qty; saveInv(); purchased(b, `+${o.qty} ${ITEM_INFO[o.item].name}`);
@@ -2475,17 +2535,15 @@ function renderMarket() {
     setGems(gems - o.cost); boost[o.id] = true; saveBoost(); purchased(b, o.name);
   });
   m.querySelectorAll('[data-tile]').forEach(b => b.onclick = () => {
-    const k = b.dataset.tile, K = TILE_KINDS[k]; if (gems < K.cost) return;
-    setGems(gems - K.cost); tilesOwned[k] = (tilesOwned[k] || 0) + 1; saveTiles();
-    if (canAdd(k)) { bag.push(k); saveBag(); }
-    purchased(b, `+1 ${K.name}`);
+    const k = b.dataset.tile; if (buyTile(k)) purchased(b, `+1 ${TILE_KINDS[k].name}`);
   });
   m.querySelectorAll('[data-chest]').forEach(b => b.onclick = async () => {
     const c = CHESTS.find(x => x.id === b.dataset.chest); if (gems < c.cost) return;
     const id = rollGear(c.col, c.strict); if (!id) return renderMarket();
     setGems(gems - c.cost); const worn = grantGear(id);
     purchased(b, c.name);
-    await lootScreen(id, worn, `You open the ${c.name}`);
+    await Promise.race([wait(1500), Promise.all(['', '-open'].map(x => { const i = new Image(); i.src = `icons/chest-${c.id}${x}.webp`; return i.decode().catch(() => {}); }))]);
+    await chestScreen(c, id, worn);
     renderMarket();
   });
   m.querySelectorAll('[data-upg]').forEach(b => b.onclick = () => {
@@ -2514,10 +2572,10 @@ function renderMarket() {
     if (meta.ads >= AD_PER_DAY) return; meta.ads++; saveMeta(); setGems(gems + AD_GEMS); purchased(e.currentTarget, `+${AD_GEMS} 💎`);
   });
 }
-function purchased(btn, label) {
+function purchased(btn, label, redraw = renderMarket) {
   const r = btn.getBoundingClientRect(); sfx.coin(); sparks(r.left + r.width / 2, r.top + r.height / 2, 14, '#9be7ff', 60);
   floatText(r.left + r.width / 2, r.top - 6, label, 'gem');
-  renderMarket();
+  redraw();
 }
 
 /* pause menu: resume, restart this world, or quit to the main menu */
@@ -2531,7 +2589,6 @@ function openPause() {
   o.innerHTML = `<h2>Paused</h2>
     <p>${W.ic} Stage ${RUN.world + 1}-${RUN.stage + 1} · ${W.name}<br>Room ${RUN.room + 1} of ${ROOMS.length} · ${F.enemy.name}</p>
     <button class="btn" id="pResume">RESUME</button>
-    <button class="btn alt" id="pHow">HOW TO PLAY</button>
     ${RUN.world === 0 && tut.active() ? '<button class="btn alt" id="pSkip">SKIP TUTORIAL</button>' : ''}
     <button class="btn alt" id="pRestart">RESTART STAGE</button>
     <button class="btn alt" id="pQuit">QUIT TO MAIN MENU</button>
@@ -2545,7 +2602,6 @@ function openPause() {
     if (btn.dataset.armed) { act(); return; }
     btn.dataset.armed = 1; btn.textContent = label; btn.classList.remove('alt');
   };
-  $('#pHow').onclick = tut.openHowTo;
   if ($('#pSkip')) confirmBtn($('#pSkip'), 'TAP AGAIN TO SKIP', () => { tut.skip(); closePause(); hud(); });
   confirmBtn($('#pRestart'), 'TAP AGAIN TO RESTART', () => { closePause(); startRun(RUN.seed, RUN.world, RUN.stage); });
   confirmBtn($('#pQuit'), 'TAP AGAIN TO QUIT', () => {
@@ -2565,7 +2621,7 @@ addEventListener('keydown', e => {
   if (onTitle && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepWorld(e.key === 'ArrowLeft' ? -1 : 1); }
   else if (onTitle && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); stepStage(e.key === 'ArrowUp' ? 1 : -1); }
   else if (KEYS[e.key]) { e.preventDefault(); doSwipe(KEYS[e.key]); }
-  else if (e.key === 'x' || e.key === 'X') setSmash(!smashMode);
+  else if (e.key === 'x' || e.key === 'X') $('#itSmash').click();
   else if (e.key === ' ') { e.preventDefault(); castBolt(); }
   else if (e.key === 'Escape' && !$('#gearEd').classList.contains('hidden')) closeGear();
   else if (e.key === 'Escape' && !$('#bagEd').classList.contains('hidden')) closeBag();
@@ -2583,6 +2639,50 @@ addEventListener('pointerup', e => {
   doSwipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
 });
 addEventListener('pointercancel', () => p0 = null);
+/* ---- every gem purchase asks first. One listener sees the tap before the button does; "Buy" then presses the button for real.
+   A new kind of buy button only needs a line in purchaseOf(). Real-money buttons have their own checkout. ---- */
+const costsGems = (item, freeKey) => !(freeKey && F?.[freeKey] > 0) && !(F?.charges?.[item] > 0) && !(inv[item] > 0) && tut.shopOpen();
+function purchaseOf(b) {      // what this button would charge gems for, or null
+  const d = b.dataset, item = (name, k, free, note) => costsGems(k, free) ? { name, cost: COST[k], note } : null, tile = k => ({ name: TILE_KINDS[k].name, cost: TILE_KINDS[k].cost });
+  if (d.buy) { const o = MARKET.items.find(x => x.id === d.buy); return { name: `${ITEM_INFO[o.item].name} ×${o.qty}`, cost: o.cost }; }
+  if (d.boost) return MARKET.boosts.find(x => x.id === d.boost);
+  if (d.chest) return CHESTS.find(x => x.id === d.chest);
+  if (d.upg) { const u = UPGRADES.find(x => x.id === d.upg); return { name: `${u.name}, level ${upg[u.id] + 1}`, cost: u.cost[upg[u.id]] }; }
+  if (d.tskin) { const [f, id] = d.tskin.split(':'), t = f === 'sword' ? null : TILE_SKINS[f].list.find(x => x[0] === id); return t ? { name: `${t[1]} skin`, cost: t[2] } : { name: `${SKINS[id].name} skin`, cost: SKINS[id].cost }; }
+  if (d.tile) return tile(d.tile);
+  if (b.id === 'bBuy') return tile(bagPick);
+  if (b.id === 'eReviveGem') return item('Revive', 'revive');
+  if (!F || busy || tut.state.step?.only) return null;
+  if (b.id === 'itBlades' || b.id === 'itPotions') return adjPair() && (b.id === 'itBlades' ? item('Blades', 'blades') : item('Potions', 'potions'));
+  if (b.id === 'eSmash' || b.id === 'itSmash' && !smashMode) return item('Smash', 'smash', 'smashes', 'You pay when you tap the tile to smash.');
+  return null;
+}
+let buyOk = false;
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (buyOk || !b || b.disabled || b.closest('#buyAsk')) return;
+  const p = purchaseOf(b); if (!p || !(p.cost > 0) || gems < p.cost) return;      // too expensive: the button itself says so
+  e.stopPropagation(); e.preventDefault(); askBuy(p, b);
+}, true);
+function askBuy(p, btn) {
+  const o = $('#buyAsk'), t0 = performance.now();
+  o.innerHTML = `<div class="endCard"><h2 id="buyQ">Buy ${p.name}?</h2>${p.note ? `<p>${p.note}</p>` : ''}
+    <button class="btn" id="buyYes">BUY FOR ${PIC('gem')} ${p.cost}</button><button class="btn alt" id="buyNo">CANCEL</button></div>`;
+  const done = yes => {
+    if (performance.now() - t0 < 300) return;                                     // the second tap of a double tap must not answer
+    tone(yes ? 480 : 420, .05, 'triangle', .05);                                  // same click as the bottom menu
+    o.classList.add('hidden'); removeEventListener('keydown', key, true);
+    if (yes && btn.isConnected) { buyOk = true; try { btn.click(); } finally { buyOk = false; } }
+  };
+  const key = e => {                                                              // the game behind must not see these keys
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { e.preventDefault(); done(false); }
+    else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('#buyNo') ? $('#buyYes') : $('#buyNo')).focus(); }
+    else if (e.key !== 'Enter' && e.key !== ' ') e.preventDefault();
+  };
+  $('#buyYes').onclick = () => done(true); $('#buyNo').onclick = () => done(false);
+  o.onclick = e => { if (e.target === o) done(false); };
+  addEventListener('keydown', key, true); o.classList.remove('hidden'); $('#buyNo').focus();
+}
 $('#itSmash').onclick = () => setSmash(!smashMode);
 $('#itBlades').onclick = () => buyPair('sword');
 $('#itPotions').onclick = () => buyPair('potion');
@@ -2595,7 +2695,26 @@ const params = new URLSearchParams(location.search), DEBUG = params.get('debug')
 const daily = new Date().toISOString().slice(0, 10);
 const initialSeed = params.get('seed') || ('daily-' + daily);
 $('#titleSeed').textContent = `seed: ${initialSeed}${params.get('seed') ? '' : ' (daily — same board for everyone today)'}`;
-$('#startBtn').onclick = () => { ac(); if (!stageOpen(selWorld, selStage)) return; if (!bagValid()) { openBag(); return; } startRun(initialSeed, selWorld, selStage); };
+/* walk into the world: the menu falls away, the scene rushes closer, and the fight opens out of the dark */
+let entering = false;
+async function enterStage(go) {
+  if (entering) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+  entering = true; const t = $('#title'), nav = $('#titleNav'), v = document.createElement('div'), F = 'forwards', done = [];
+  v.id = 'veil'; app.append(v);                                                     // also catches stray taps on the way in
+  const move = (el, k, o) => { const a = el.animate(k, { fill: F, ...o }); done.push(a); return a; };
+  sfx.whoosh();
+  try {
+    for (const el of t.children) move(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.12)' }], { duration: 240, easing: 'ease-in' });
+    move(nav, [{ transform: 'none' }, { transform: 'translateY(130%)' }], { duration: 260, easing: 'ease-in' });
+    move(t, [{ transform: 'none' }, { transform: 'scale(1.7)' }], { duration: 620, easing: 'cubic-bezier(.5,0,.8,.4)' });
+    await Promise.race([v.animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], { duration: 600, fill: F }).finished, wait(900)]);   // never wait on a paused animation
+    go();
+  } finally { done.forEach(a => a.cancel()); entering = false; }
+  v.style.pointerEvents = 'none';
+  v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: F }); setTimeout(() => v.remove(), 340);
+}
+$('#startBtn').onclick = () => { ac(); if (!stageOpen(selWorld, selStage)) return; if (!bagValid()) { openBag(); return; } enterStage(() => startRun(initialSeed, selWorld, selStage)); };
 $('#wPrev').onclick = () => stepWorld(-1);
 $('#wNext').onclick = () => stepWorld(1);
 renderWorldSel();
@@ -2675,7 +2794,6 @@ function openSettings() {
   o.innerHTML = `<h2>Settings</h2>
     <button class="btn alt" id="sSound">${sfxLabel()}</button>
     <button class="btn alt" id="sMusic">${musicLabel()}</button>
-    <button class="btn alt" id="sHow">HOW TO PLAY</button>
     <button class="btn alt" id="sReplay">REPLAY TUTORIAL</button>
     <button class="btn" id="sBack">BACK</button>
     <button class="dbgbtn" id="sDebug" aria-expanded="false">Debug</button>
@@ -2694,6 +2812,7 @@ function openSettings() {
   };
   $('#sUnlock').onclick = e => { prog.unlocked = WORLDS.length - 1; prog.stage = WORLDS.map(() => 2); saveProg(); renderWorldSel(); navLocks(); e.currentTarget.textContent = 'ALL STAGES UNLOCKED'; };
   $('#sGems').onclick = e => { setGems(gems + 1000); e.currentTarget.textContent = `ADD 1000 GEMS (${gems})`; };
+  $('#sReplay').onclick = () => { tut.replay(); o.classList.add('hidden'); selWorld = 0; selStage = 0; startRun(randomSeed(), 0, 0); };
   $('#sBack').onclick = () => o.classList.add('hidden');
 }
 /* ---- bottom tab bar: home (fight) + sub-screens; shown whenever the title screen is up ---- */

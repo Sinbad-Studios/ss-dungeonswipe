@@ -20,10 +20,10 @@
 [data-help]{cursor:pointer}
 #helpTip{position:absolute;z-index:55;width:max-content;max-width:250px;background:var(--bone);color:#231d1a;border:2px solid #231d1a;border-radius:6px;padding:8px 11px;font-size:13px;line-height:1.35}
 #helpTip b{display:block}
-#traitCard{z-index:46}#howTo{z-index:58;justify-content:flex-start;overflow-y:auto}
+#traitCard{z-index:46}
 .tcard{max-width:320px;width:100%;margin:6px 0;padding:12px 14px;text-align:left;background:var(--bone);color:#231d1a;border-radius:6px;font-size:14px;line-height:1.4}
 .tcard b{display:block;font-size:16px}
-#howTo dl{max-width:330px;margin:8px 0 16px;text-align:left;font-size:14px;line-height:1.4}
-#howTo dt{font-weight:800;color:var(--bone);margin-top:10px}#howTo dd{margin:0;color:var(--dim)}
 @media (max-height:700px){:root{--bw:min(calc(100vw - 24px), calc(100dvh - 396px))}#stage{min-height:134px}#hint{height:48px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.coach-ring{animation:none}}
+#hint.off{height:0;padding:0;margin:4px 12px;position:relative;z-index:30;display:block}
+#hint.off span{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:max-content;max-width:100%;padding:8px 14px;border:3px solid var(--ol);border-radius:14px;background:var(--panel2)}

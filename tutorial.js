@@ -76,7 +76,7 @@ const LESSONS = {
 };
 /* the one thing a guided step wants, said again when the player tries something else */
 const DO = { arm: () => 'Tap Smash.', smash: () => 'Tap the boulder.', swipe: v => `Swipe ${v}.`, pair: v => `Tap ${v === 'sword' ? 'Blades' : 'Potions'}.` };
-const RECAP = {   // shown when the lesson has already been learned
+const RECAP = {   // shown when a tutorial stage is restarted after this lesson was learned
   swipe: 'Match swords to hit the ant.', attack: 'Win before the countdown wears you down.', potion: 'Merge potions to heal.',
   weak: 'Weak to fire.', resist: 'Weak to ice, resists fire.', smash: 'Smash the boulder to clear the way.', pairs: 'Blades and Potions are free in this fight.',
   relic: 'Win to choose a relic.', relicuse: 'Relics last until the stage ends.', gear: 'Beat the beetle to borrow its armor.', gearuse: 'Armor takes damage off every hit.', boss: 'She hits harder after every attack.',
@@ -101,6 +101,18 @@ const TRAITS = {
   clock:    ['Clock blocks', 'They block the way for 3 swipes, then vanish.'],
   pool:     ['Whirlpools', 'Each swipe, a whirlpool swallows the first tile that slides into it. Keep your best tiles away.'],
 };
+/* the same mechanics in a few words: stays above the board during the first fight that has them */
+const SHORT = {
+  armored: '<b>Armored:</b> only the number shown, or higher, hurts it.', poison: '<b>Poison</b> drains you every swipe. Merge potions to cure it.',
+  curse: '<b>Curse</b> weakens your best attack tile when it strikes.', drain: '<b>Drain:</b> it heals from the damage it deals you.',
+  enrage: '<b>Enrage:</b> every attack hits harder. Finish it quickly.', burn: '<b>Burn</b> hurts for 3 swipes. Merge potions to put it out.',
+  regen: '<b>Regrowth</b> heals it every swipe. Venom stops it.', ward: '<b>Ward</b> soaks your hits. Storm ignores it.',
+  spikes: '<b>Spikes:</b> each hit costs you 1 health. Hit big.', summon: '<b>Boulders</b> drop on every third attack.',
+  dodge: '<b>Dodge:</b> it avoids 1 hit in 5. Storm never misses.', manaburn: '<b>Mana burn</b> empties your mana. Cast your bolt first.',
+  clockwork: '<b>Clockwork</b> jams your board with gears for 3 swipes.', ice: '<b>Ice blocks</b> break after 3 bumps, or 1 fire hit.',
+  boulder: '<b>Boulders</b> slide but never merge. Smash them.', clock: '<b>Clock blocks</b> vanish after 3 swipes.',
+  pool: '<b>Whirlpools</b> swallow the first tile that slides in.',
+};
 const HELP = {
   weak: ['Weakness', 'Hits of this element do 3 times the damage.'],
   resist: ['Resistance', 'Hits of this element do half the damage.'],
@@ -110,16 +122,6 @@ const HELP = {
   poisoned: ['Poisoned or burning', 'You lose health every swipe. Merge potions to cure it.'],
   defence: ['Protection', 'Active effects from your defensive tiles.'],
 };
-const HOWTO = [
-  ['Swipe', 'Every tile slides. Two tiles that match in picture and number merge into the next number.'],
-  ['Attack', 'A sword merge hits the enemy. Bigger numbers hit harder. Merging on swipe after swipe builds a combo.'],
-  ['Watch the countdown', 'Each swipe brings the enemy closer to attacking.'],
-  ['Heal', 'A potion merge heals you. Healing past full soaks the next hit.'],
-  ['Weak and resist', 'Icons under the enemy name show what does triple damage and what does half.'],
-  ['Smash, Blades, Potions', 'Use these when you are stuck. They never use up a swipe.'],
-  ['Relics', 'Choose one after a fight. It works until the stage ends.'],
-  ['Gear', 'Dropped by enemies in the last stage of a world. You keep it, except the piece you borrow in the tutorial.'],
-];
 
 function create(api) {
   const { $, store, hint } = api, KEY = 'dswipe_tut';
@@ -162,10 +164,13 @@ function create(api) {
     /* has this lesson been reached? decides which controls are on screen */
     reached: (l, room) => learned(l) || !room?.lesson || ORDER.indexOf(room.lesson) >= ORDER.indexOf(l),
     shopOpen: () => tut.open || api.stage2Done(),
-    start(room) {
+    start(room, seen = []) {
       lesson = room.lesson || null; i = 0; count = 0;
       steps = lesson && !learned(lesson) ? LESSONS[lesson] : null;
-      if (steps) show(); else { clearMarks(); hint(room.tip || RECAP[lesson] || ''); armIdle(); }
+      if (steps) show(); else {
+        const fresh = seen.filter(k => SHORT[k] && !tut.traits.includes(k)).slice(0, 2);     // two lines at most
+        clearMarks(); hint(fresh.map(k => SHORT[k]).join('<br>') || active() && RECAP[lesson] || ''); armIdle();
+      }
     },
     stop() { steps = null; lesson = null; modal = false; clearMarks(); },
     allow(kind, val) {
@@ -206,12 +211,6 @@ function create(api) {
       clearTimeout(tipTimer); tipTimer = setTimeout(() => tip.classList.add('hidden'), 4500);
     },
     hideTip() { $('#helpTip').classList.add('hidden'); },
-    openHowTo() {
-      const o = $('#howTo');
-      o.innerHTML = `<h2>How to play</h2><dl>${HOWTO.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><button class="btn" id="hBack">BACK</button>`;
-      o.classList.remove('hidden'); o.scrollTop = 0;
-      $('#hBack').onclick = () => o.classList.add('hidden');
-    },
   };
 }
 return { STAGES, LESSONS, TRAITS, create };
